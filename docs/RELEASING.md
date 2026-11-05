@@ -32,7 +32,9 @@ cd ios && bundle install      # and the same in android/
 1. Create the app record in App Store Connect with bundle id
    `com.naamjapcounter.smaran` (the name is `JaapMitra`).
 2. Users and Access → Integrations → App Store Connect API → generate a key
-   with the **App Manager** role. Download the `.p8` (only offered once).
+   with the **Admin** role. Download the `.p8` (only offered once).
+   App Manager is not enough: exporting the build uses Xcode cloud signing,
+   which fails with "Cloud signing permission error" without Admin.
 3. Export, e.g. in your shell profile:
 
    ```sh
@@ -93,11 +95,16 @@ Run from `ios/` or `android/`:
 | --- | --- |
 | `bundle exec fastlane beta` (iOS) | build, upload to TestFlight |
 | `bundle exec fastlane release` (iOS) | build, upload binary + text + screenshots; **not** submitted for review |
+| `bundle exec fastlane listing` (iOS) | text + screenshots to the `pubspec.yaml` version, no rebuild |
 | `bundle exec fastlane metadata` (iOS) | store text only |
 | `bundle exec fastlane screenshots` (iOS) | screenshots only |
 | `bundle exec fastlane internal` (Android) | build, upload to the internal testing track |
 | `bundle exec fastlane release` (Android) | build, upload to production as a **draft**, with listing and screenshots |
 | `bundle exec fastlane metadata` (Android) | listing text and images only |
+
+fastlane only attaches a build to the App Store version when it submits for
+review, so after `beta` + `listing` pick the build on the version page (or let
+`release` do it all) before submitting.
 
 Submitting for review (iOS) and rolling out the draft (Android) stay manual,
 so nothing reaches users without a last look.

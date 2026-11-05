@@ -94,6 +94,25 @@ platform :ios do
     )
   end
 
+  desc "Send text + screenshots to the pubspec version without rebuilding; build:N also attaches that build, attach_only:true skips text and screenshots (not submitted)"
+  lane :listing do |options|
+    version = File.read("#{PROJECT_ROOT}/pubspec.yaml")[/^version:\s*([\d.]+)/, 1]
+    attach_only = options[:attach_only].to_s == "true"
+    upload_to_app_store(
+      api_key: api_key,
+      app_version: version,
+      build_number: options[:build]&.to_s,
+      skip_binary_upload: true,
+      skip_metadata: attach_only,
+      skip_screenshots: attach_only,
+      force: true,
+      submit_for_review: false,
+      automatic_release: false,
+      overwrite_screenshots: true,
+      precheck_include_in_app_purchases: false,
+    )
+  end
+
   desc "Upload store text only (fastlane/metadata)"
   lane :metadata do
     upload_to_app_store(
