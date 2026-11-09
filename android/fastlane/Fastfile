@@ -44,6 +44,16 @@ platform :android do
     end
   end
 
+  # Listing-only uploads still need a release to attach to: use the newest
+  # build on the most public track that has one (Play rejects an empty track).
+  def listing_release
+    %w[production beta alpha internal].each do |track|
+      codes = google_play_track_version_codes(track: track) rescue []
+      return { track: track, version_code: codes.max } unless codes.empty?
+    end
+    UI.user_error!("No build on any track yet: upload the first bundle in Play Console")
+  end
+
   METADATA = File.expand_path("metadata/android", __dir__)
 
   # Play's limits, checked before anything is sent.
@@ -96,6 +106,7 @@ platform :android do
     check_listing
     upload_to_play_store(
       validate_only: true,
+      **listing_release,
       skip_upload_apk: true,
       skip_upload_aab: true,
       skip_upload_changelogs: true,
@@ -111,6 +122,7 @@ platform :android do
       skip_upload_metadata: true,
       skip_upload_changelogs: true,
       sync_image_upload: true, # skip images already on Play
+      **listing_release,
       **(options[:locales] ? { metadata_path: filtered_metadata(options[:locales]) } : {}),
     )
   end
@@ -157,6 +169,7 @@ platform :android do
   lane :metadata do
     check_listing
     upload_to_play_store(
+      **listing_release,
       skip_upload_apk: true,
       skip_upload_aab: true,
       skip_upload_changelogs: true,
