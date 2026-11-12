@@ -1,6 +1,6 @@
 """Play Store feature graphics (1024x500), one per listing language.
 
-Uses the English graphic's background and the face-focused icon, then writes
+Uses the English graphic's background and the app icon, then writes
 the slogan and tagline in each language. Run from the repo root:
   python3 tool/make_feature_graphics.py
 """

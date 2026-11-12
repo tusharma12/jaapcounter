@@ -198,7 +198,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 }
 
-/// JaapMitra's companion, a young bhakt with his mala, on every onboarding
+/// JaapMitra's companion, a smiling elder with his mala, on every onboarding
 /// page so the app introduces itself once and consistently.
 class _Companion extends StatelessWidget {
   const _Companion({this.height = 96});
@@ -239,7 +239,8 @@ class _CompanionCounter extends StatelessWidget {
             const Positioned(
               left: 0,
               bottom: 0,
-              child: _Companion(height: _height),
+              // The companion art is wider than tall; keep it clear of the ring.
+              child: _Companion(height: _height * 0.82),
             ),
             Positioned(
               right: 0,

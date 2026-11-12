@@ -1,7 +1,7 @@
 name: japmala
 description: "JaapMitra: your peaceful digital mala for daily Naam Jap."
 publish_to: 'none'
-version: 1.0.4+9
+version: 1.0.5+10
 
 environment:
   sdk: ^3.12.0
