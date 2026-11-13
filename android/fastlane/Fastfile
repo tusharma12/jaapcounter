@@ -37,10 +37,14 @@ platform :android do
 
   def build_bundle
     UI.user_error!("android/key.properties is missing: Play rejects debug-signed bundles") unless File.exist?("#{PROJECT_ROOT}/android/key.properties")
+    # Ask Play before leaving android/: the Appfile (and so the key) is only
+    # found from here, and a failed lookup would fall back to version code 1.
+    code = next_version_code
+    UI.user_error!("Could not read version codes from Play (check the JSON key)") if code <= 1
     Dir.chdir(PROJECT_ROOT) do
       sh("flutter", "pub", "get")
       sh("flutter", "build", "appbundle", "--release",
-         "--build-number=#{next_version_code}")
+         "--build-number=#{code}")
     end
   end
 
