@@ -170,13 +170,14 @@ class _AppLifecycleState extends ConsumerState<_AppLifecycle>
     if (!_remindersSynced) {
       _remindersSynced = true;
       final l10n = AppL10n.of(context);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref
-            .read(remindersProvider.notifier)
-            .reschedule(RemindersScreen.copyFrom(l10n));
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         final shortcuts = ref.read(shortcutServiceProvider);
         shortcuts.initialize(_openShortcut);
         _publishShortcuts(l10n);
+        final reminders = ref.read(remindersProvider.notifier);
+        // First launch only: the permission prompt and the default reminder.
+        await reminders.setUpOnFirstLaunch();
+        await reminders.reschedule(RemindersScreen.copyFrom(l10n));
       });
     }
     return widget.child;

@@ -24,6 +24,8 @@ import '../../mantras/presentation/mantra_editor_sheet.dart';
 import '../../mantras/presentation/mantra_tile.dart';
 import '../../sadhana/presentation/daily_goal_picker.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../reminders/presentation/reminder_controllers.dart';
+import '../../reminders/presentation/reminders_screen.dart';
 import '../../../core/constants/app_languages.dart';
 
 /// One welcome, one tour of the features, then three that make the app the user's own:
@@ -40,6 +42,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _page = 0;
   int? _goal;
   bool _companionPrecached = false;
+
+  /// The daily reminder set as onboarding finishes; null when switched off.
+  TimeOfDay? _reminder = const TimeOfDay(
+    hour: RemindersController.defaultMinutes ~/ 60,
+    minute: RemindersController.defaultMinutes % 60,
+  );
 
   @override
   void didChangeDependencies() {
@@ -60,9 +68,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _finish() async {
     // A goal the user set is kept; skipping keeps the default.
+    final reminderCopy = RemindersScreen.copyFrom(AppL10n.of(context));
     final goal = _goal;
     if (goal != null) {
       await ref.read(settingsProvider.notifier).setFallbackDailyGoal(goal);
+    }
+    final reminder = _reminder;
+    if (reminder != null) {
+      await ref
+          .read(remindersProvider.notifier)
+          .setOnboardingReminder(
+            reminder.hour * 60 + reminder.minute,
+            reminderCopy,
+          );
     }
     await ref.read(settingsProvider.notifier).completeOnboarding();
     if (mounted) context.go('/jaap');
@@ -117,6 +135,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         goal: _goal ?? ref.watch(settingsProvider).fallbackDailyGoal,
         malaSize: mantra?.malaSize ?? AppConstants.defaultMalaSize,
         onChanged: (goal) => setState(() => _goal = goal),
+        reminder: _reminder,
+        onReminderChanged: (time) => setState(() => _reminder = time),
       ),
     ];
 
@@ -687,15 +707,23 @@ class _GoalPage extends StatelessWidget {
     required this.goal,
     required this.malaSize,
     required this.onChanged,
+    required this.reminder,
+    required this.onReminderChanged,
   });
 
   final int goal;
   final int malaSize;
   final ValueChanged<int> onChanged;
 
+  /// The daily reminder time, or null when the switch is off.
+  final TimeOfDay? reminder;
+  final ValueChanged<TimeOfDay?> onReminderChanged;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
+    final palette = context.palette;
+    final time = reminder;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: Insets.page),
       child: Column(
@@ -709,6 +737,64 @@ class _GoalPage extends StatelessWidget {
             value: goal,
             malaSize: malaSize,
             onChanged: onChanged,
+          ),
+          const SizedBox(height: Insets.xl),
+          Material(
+            key: const ValueKey('onboarding-reminder'),
+            color: palette.card,
+            borderRadius: BorderRadius.circular(Radii.md),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(Radii.md),
+              onTap: time == null
+                  ? null
+                  : () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: time,
+                        helpText: l10n.reminderTime,
+                      );
+                      if (picked != null) onReminderChanged(picked);
+                    },
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 56),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Insets.lg,
+                  vertical: Insets.sm,
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.alarm_rounded, color: palette.saffron),
+                    const SizedBox(width: Insets.md),
+                    Expanded(
+                      child: Text(
+                        l10n.reminder,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      time == null ? l10n.off : time.format(context),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: time == null
+                            ? palette.secondaryText
+                            : palette.saffron,
+                      ),
+                    ),
+                    const SizedBox(width: Insets.sm),
+                    Switch(
+                      value: time != null,
+                      onChanged: (on) => onReminderChanged(
+                        on
+                            ? const TimeOfDay(
+                                hour: RemindersController.defaultMinutes ~/ 60,
+                                minute: RemindersController.defaultMinutes % 60,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ],
       ),

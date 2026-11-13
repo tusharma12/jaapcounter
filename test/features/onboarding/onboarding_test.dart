@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:japmala/app/theme/app_theme.dart';
+import 'package:japmala/core/providers.dart';
+import 'package:japmala/core/services/notification_service.dart';
 import 'package:japmala/app/theme/app_themes.dart';
 import 'package:japmala/features/jaap/presentation/counter_prefs.dart';
 import 'package:japmala/features/onboarding/presentation/onboarding_screen.dart';
@@ -12,10 +14,33 @@ import 'package:japmala/l10n/app_localizations.dart';
 
 import '../../support/test_harness.dart';
 
+/// Stands in for the platform plugin, which does not answer in tests.
+class _FakeNotifications extends NotificationService {
+  List<ScheduledReminder> synced = const [];
+
+  @override
+  Future<void> sync(List<ScheduledReminder> reminders) async {
+    synced = reminders;
+  }
+
+  @override
+  Future<bool> requestPermission() async => true;
+}
+
+Future<ProviderContainer> _container([_FakeNotifications? notifications]) =>
+    createTestContainer(
+      overrides: [
+        notificationServiceProvider.overrideWithValue(
+          notifications ?? _FakeNotifications(),
+        ),
+      ],
+    );
+
 void main() {
   testWidgets('onboarding ends on the chosen mantra and goal', (tester) async {
     await usePhoneSurface(tester);
-    final container = await createTestContainer();
+    final notifications = _FakeNotifications();
+    final container = await _container(notifications);
     final router = GoRouter(
       initialLocation: '/onboarding',
       routes: [
@@ -100,6 +125,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Your daily goal'), findsOneWidget);
+    // A daily reminder is offered on the goal page, at 7:00 PM by default.
+    expect(find.text('7:00 PM'), findsOneWidget);
     await tester.tap(find.text('11 malas'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Start Jap'));
@@ -110,12 +137,15 @@ void main() {
     expect(settings.onboardingComplete, isTrue);
     expect(settings.activeMantraId, 'builtin.radha');
     expect(settings.fallbackDailyGoal, 1188);
+    final jaap = notifications.synced.where((r) => r.date == null).toList();
+    expect(jaap, hasLength(1));
+    expect((jaap.single.hour, jaap.single.minute), (19, 0));
   });
 
   group('the mantra page', () {
     Future<ProviderContainer> pumpMantraPage(WidgetTester tester) async {
       await usePhoneSurface(tester);
-      final container = await createTestContainer();
+      final container = await _container();
       final router = GoRouter(
         initialLocation: '/onboarding',
         routes: [
@@ -206,7 +236,7 @@ void main() {
   group('moving around', () {
     Future<ProviderContainer> pumpOnboarding(WidgetTester tester) async {
       await usePhoneSurface(tester);
-      final container = await createTestContainer();
+      final container = await _container();
       final router = GoRouter(
         initialLocation: '/onboarding',
         routes: [

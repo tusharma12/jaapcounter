@@ -146,4 +146,30 @@ class RemindersController extends AsyncNotifier<List<Reminder>> {
   /// True when the platform let us post notifications.
   Future<bool> requestPermission() =>
       ref.read(notificationServiceProvider).requestPermission();
+
+  static const String _kLaunchSetupDone = 'reminders.launchSetupDone';
+
+  /// The daily Jaap reminder time onboarding offers, 7:00 PM.
+  static const int defaultMinutes = 19 * 60;
+
+  /// Runs once, on the first launch after install (or after the update that
+  /// added it): asks for notification permission. It never asks again.
+  Future<void> setUpOnFirstLaunch() async {
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (prefs.getBool(_kLaunchSetupDone) ?? false) return;
+    await prefs.setBool(_kLaunchSetupDone, true);
+    await requestPermission();
+  }
+
+  /// The reminder chosen in onboarding, set once as onboarding finishes. A
+  /// Jaap reminder that already exists is left as it is.
+  Future<void> setOnboardingReminder(int minutes, ReminderCopy copy) async {
+    final existing = await future;
+    if (existing.any((r) => r.kind == ReminderKind.jaap)) return;
+    // No prompt if the launch prompt was already answered.
+    await requestPermission();
+    await add(minutes);
+    await future;
+    await reschedule(copy);
+  }
 }
