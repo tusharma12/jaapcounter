@@ -1,5 +1,5 @@
 {
-  "source": "Drik Panchang (drikpanchang.com), geoname-id=1261481 (New Delhi). Ekadashi: /vrats/ekadashidates.html?year=YYYY. Festivals: /festivals/month/festivals-<month>.html?year=YYYY, /navratri/ashwin-shardiya-navratri-dates.html, /navratri/chaitra-vasant-navratri-dates.html, /festivals/holi/festivals-holika-dahan-timings.html, /dashavatara/lord-krishna/krishna-janmashtami-date-time.html. Cross-checked with mPanchang Ekadashi list (New Delhi), AstroSage Indian Calendar (2026-2028), and Prokerala Hindu Calendar (2026-2027). Fetched 2026-10-01.",
+  "source": "Drik Panchang (drikpanchang.com), geoname-id=1261481 (New Delhi). Ekadashi: /vrats/ekadashidates.html?year=YYYY. Festivals: /festivals/month/festivals-<month>.html?year=YYYY, /navratri/ashwin-shardiya-navratri-dates.html, /navratri/chaitra-vasant-navratri-dates.html, /festivals/holi/festivals-holika-dahan-timings.html, /dashavatara/lord-krishna/krishna-janmashtami-date-time.html. Cross-checked with mPanchang Ekadashi list (New Delhi), AstroSage Indian Calendar (2026-2028), and Prokerala Hindu Calendar (2026-2027). Fetched 2026-10-01. Monthly vrat days (fetched 2026-11-14): /vrats/purnimasidates.html, /vrats/amavasyadates.html, /vrats/pradoshdates.html, /vrats/sankashti-chaturthi-dates.html, /vrats/masik-shivaratri-dates.html (?year=YYYY). Purnima is the Purnima day (not the Vrat date); Amavasya the month-named Amavasya (not Darsha). Every date was recomputed with the Swiss Ephemeris for New Delhi (Purnima/Amavasya at sunrise, Trayodashi at Pradosh, Krishna Chaturthi at moonrise, Krishna Chaturdashi at Nishita); the 8 that differ are kshaya or boundary days where Drik's own rule applies, and its date was kept. More festivals of every faith, and national days (fetched 2026-11-14): /calendars/indian/indiancalendar.html?year=YYYY and /festivals/month/festivals-<month>.html?year=YYYY, taken as published (verified: false); Islamic dates are Drik's calculated dates and can move by a day with the moon sighting in India.",
   "location": "New Delhi",
   "range": {
     "from": "2026-10-01",
@@ -465,12 +465,36 @@
   ],
   "festivals": [
     {
+      "id": "gandhi-jayanti",
+      "name": "Gandhi Jayanti",
+      "start": "2026-10-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "pitru-amavasya",
+      "name": "Sarva Pitru Amavasya",
+      "start": "2026-10-10",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "sharad-navratri",
       "name": "Sharad Navratri",
       "start": "2026-10-11",
       "end": "2026-10-19",
       "verified": true,
       "note": "Ghatasthapana 10-11; Maha Navami 10-19 (Drik Navratri calendar). Navratri Parana 10-20. AstroSage agrees."
+    },
+    {
+      "id": "durga-ashtami",
+      "name": "Durga Ashtami",
+      "start": "2026-10-19",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "dussehra",
@@ -481,6 +505,14 @@
       "note": "AstroSage and Prokerala agree."
     },
     {
+      "id": "sharad-purnima",
+      "name": "Sharad Purnima",
+      "start": "2026-10-25",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "kartik-month",
       "name": "Kartik Month (Purnimanta, North)",
       "start": "2026-10-27",
@@ -489,12 +521,68 @@
       "note": "Start = 'Kartika Begins *North' on Drik; end = Kartika Purnima."
     },
     {
+      "id": "karva-chauth",
+      "name": "Karva Chauth",
+      "start": "2026-10-29",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "ahoi-ashtami",
+      "name": "Ahoi Ashtami",
+      "start": "2026-11-01",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dhanteras",
+      "name": "Dhanteras",
+      "start": "2026-11-06",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "diwali",
       "name": "Diwali (Lakshmi Puja)",
       "start": "2026-11-08",
       "end": null,
       "verified": true,
       "note": "AstroSage and Prokerala agree."
+    },
+    {
+      "id": "narak-chaturdashi",
+      "name": "Narak Chaturdashi (Chhoti Diwali)",
+      "start": "2026-11-08",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "govardhan-puja",
+      "name": "Govardhan Puja",
+      "start": "2026-11-10",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "bhai-dooj",
+      "name": "Bhai Dooj",
+      "start": "2026-11-11",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "chhath-puja",
+      "name": "Chhath Puja",
+      "start": "2026-11-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "kartik-purnima",
@@ -512,12 +600,84 @@
       "note": "Prokerala agrees."
     },
     {
+      "id": "dev-diwali",
+      "name": "Dev Diwali",
+      "start": "2026-11-24",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "gita-jayanti",
+      "name": "Gita Jayanti",
+      "start": "2026-12-20",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dattatreya-jayanti",
+      "name": "Dattatreya Jayanti",
+      "start": "2026-12-23",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "start": "2026-12-25",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "lohri",
+      "name": "Lohri",
+      "start": "2027-01-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "makar-sankranti",
       "name": "Makar Sankranti",
       "start": "2027-01-15",
       "end": null,
       "verified": true,
       "note": "Drik and AstroSage: 01-15. Prokerala lists 01-14 (disagreement)."
+    },
+    {
+      "id": "pongal",
+      "name": "Pongal",
+      "start": "2027-01-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "magh-bihu",
+      "name": "Magh Bihu",
+      "start": "2027-01-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "guru-gobind-singh-jayanti",
+      "name": "Guru Gobind Singh Jayanti",
+      "start": "2027-01-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "republic-day",
+      "name": "Republic Day",
+      "start": "2027-01-26",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "vasant-panchami",
@@ -528,12 +688,44 @@
       "note": "AstroSage and Prokerala agree."
     },
     {
+      "id": "guru-ravidas-jayanti",
+      "name": "Guru Ravidas Jayanti",
+      "start": "2027-02-20",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "maha-shivaratri",
       "name": "Maha Shivaratri",
       "start": "2027-03-06",
       "end": null,
       "verified": true,
       "note": "AstroSage and Prokerala agree."
+    },
+    {
+      "id": "eid-al-fitr",
+      "name": "Eid al-Fitr",
+      "start": "2027-03-10",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "holika-dahan",
+      "name": "Holika Dahan",
+      "start": "2027-03-21",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "parsi-new-year",
+      "name": "Parsi New Year",
+      "start": "2027-03-21",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "holi",
@@ -544,6 +736,22 @@
       "note": "Drik: Holika Dahan 03-21, Rangwali Holi 03-22 (Purnima ends 04:13 PM on 03-22, so no Purnima at Pradosh that evening). AstroSage and Prokerala both list Holika Dahan 03-22 and Holi 03-23 (disagreement)."
     },
     {
+      "id": "good-friday",
+      "name": "Good Friday",
+      "start": "2027-03-26",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "easter",
+      "name": "Easter",
+      "start": "2027-03-28",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "chaitra-navratri",
       "name": "Chaitra Navratri",
       "start": "2027-04-07",
@@ -552,12 +760,36 @@
       "note": "Ghatasthapana 04-07; Navami/Rama Navami 04-15 (Drik Chaitra Navratri calendar). AstroSage agrees."
     },
     {
+      "id": "ugadi",
+      "name": "Ugadi / Gudi Padwa",
+      "start": "2027-04-07",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "baisakhi",
+      "name": "Baisakhi",
+      "start": "2027-04-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "ram-navami",
       "name": "Ram Navami",
       "start": "2027-04-15",
       "end": null,
       "verified": true,
       "note": "AstroSage and Prokerala agree."
+    },
+    {
+      "id": "vishu",
+      "name": "Vishu",
+      "start": "2027-04-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "mahavir-jayanti",
@@ -576,6 +808,86 @@
       "note": "AstroSage agrees."
     },
     {
+      "id": "parashurama-jayanti",
+      "name": "Parashurama Jayanti",
+      "start": "2027-05-08",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "akshaya-tritiya",
+      "name": "Akshaya Tritiya",
+      "start": "2027-05-09",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "sita-navami",
+      "name": "Sita Navami",
+      "start": "2027-05-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "eid-al-adha",
+      "name": "Eid al-Adha (Bakrid)",
+      "start": "2027-05-17",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "narasimha-jayanti",
+      "name": "Narasimha Jayanti",
+      "start": "2027-05-18",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "buddha-purnima",
+      "name": "Buddha Purnima",
+      "start": "2027-05-20",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "vat-savitri",
+      "name": "Vat Savitri Vrat",
+      "start": "2027-06-04",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "ganga-dussehra",
+      "name": "Ganga Dussehra",
+      "start": "2027-06-13",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "muharram",
+      "name": "Muharram",
+      "start": "2027-06-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "rath-yatra",
+      "name": "Jagannath Rath Yatra",
+      "start": "2027-07-05",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "guru-purnima",
       "name": "Guru Purnima",
       "start": "2027-07-18",
@@ -590,6 +902,38 @@
       "end": "2027-08-17",
       "verified": true,
       "note": "Start = 'Shravana Begins *North' on Drik; end = Shravana Purnima (Drik lists Shravana Purnima Vrat on 08-16, Shravana Purnima 08-17)."
+    },
+    {
+      "id": "hariyali-teej",
+      "name": "Hariyali Teej",
+      "start": "2027-08-04",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "nag-panchami",
+      "name": "Nag Panchami",
+      "start": "2027-08-06",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "milad-un-nabi",
+      "name": "Milad un-Nabi",
+      "start": "2027-08-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "independence-day",
+      "name": "Independence Day",
+      "start": "2027-08-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "raksha-bandhan",
@@ -608,12 +952,52 @@
       "note": "Drik lists a single date (Smarta and Vaishnava same). AstroSage and Prokerala agree."
     },
     {
+      "id": "hartalika-teej",
+      "name": "Hartalika Teej",
+      "start": "2027-09-03",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "ganesh-chaturthi",
       "name": "Ganesh Chaturthi",
       "start": "2027-09-04",
       "end": null,
       "verified": true,
       "note": "AstroSage and Prokerala agree."
+    },
+    {
+      "id": "radha-ashtami",
+      "name": "Radha Ashtami",
+      "start": "2027-09-08",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "onam",
+      "name": "Onam",
+      "start": "2027-09-12",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "anant-chaturdashi",
+      "name": "Anant Chaturdashi",
+      "start": "2027-09-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "pitru-amavasya",
+      "name": "Sarva Pitru Amavasya",
+      "start": "2027-09-29",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "sharad-navratri",
@@ -624,12 +1008,36 @@
       "note": "Ghatasthapana 09-30; Maha Navami 10-08 (Drik). Navratri Parana 10-09."
     },
     {
+      "id": "gandhi-jayanti",
+      "name": "Gandhi Jayanti",
+      "start": "2027-10-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "durga-ashtami",
+      "name": "Durga Ashtami",
+      "start": "2027-10-07",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "dussehra",
       "name": "Dussehra / Vijayadashami",
       "start": "2027-10-09",
       "end": null,
       "verified": true,
       "note": "Drik and Prokerala: 10-09. AstroSage lists Dussehra on 10-10 (disagreement)."
+    },
+    {
+      "id": "sharad-purnima",
+      "name": "Sharad Purnima",
+      "start": "2027-10-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "kartik-month",
@@ -640,12 +1048,76 @@
       "note": "Start = 'Kartika Begins *North'; end = Kartika Purnima."
     },
     {
+      "id": "karva-chauth",
+      "name": "Karva Chauth",
+      "start": "2027-10-18",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "ahoi-ashtami",
+      "name": "Ahoi Ashtami",
+      "start": "2027-10-22",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dhanteras",
+      "name": "Dhanteras",
+      "start": "2027-10-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "narak-chaturdashi",
+      "name": "Narak Chaturdashi (Chhoti Diwali)",
+      "start": "2027-10-28",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "diwali",
       "name": "Diwali (Lakshmi Puja)",
       "start": "2027-10-29",
       "end": null,
       "verified": true,
       "note": "AstroSage and Prokerala agree."
+    },
+    {
+      "id": "govardhan-puja",
+      "name": "Govardhan Puja",
+      "start": "2027-10-30",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "bhai-dooj",
+      "name": "Bhai Dooj",
+      "start": "2027-10-31",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "chhath-puja",
+      "name": "Chhath Puja",
+      "start": "2027-11-04",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dev-diwali",
+      "name": "Dev Diwali",
+      "start": "2027-11-13",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "kartik-purnima",
@@ -664,12 +1136,76 @@
       "note": "Prokerala agrees."
     },
     {
+      "id": "gita-jayanti",
+      "name": "Gita Jayanti",
+      "start": "2027-12-09",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dattatreya-jayanti",
+      "name": "Dattatreya Jayanti",
+      "start": "2027-12-13",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "start": "2027-12-25",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "guru-gobind-singh-jayanti",
+      "name": "Guru Gobind Singh Jayanti",
+      "start": "2028-01-04",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "lohri",
+      "name": "Lohri",
+      "start": "2028-01-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "makar-sankranti",
       "name": "Makar Sankranti",
       "start": "2028-01-15",
       "end": null,
       "verified": true,
       "note": "AstroSage agrees."
+    },
+    {
+      "id": "pongal",
+      "name": "Pongal",
+      "start": "2028-01-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "magh-bihu",
+      "name": "Magh Bihu",
+      "start": "2028-01-16",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "republic-day",
+      "name": "Republic Day",
+      "start": "2028-01-26",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "vasant-panchami",
@@ -680,12 +1216,36 @@
       "note": "AstroSage agrees."
     },
     {
+      "id": "guru-ravidas-jayanti",
+      "name": "Guru Ravidas Jayanti",
+      "start": "2028-02-10",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "maha-shivaratri",
       "name": "Maha Shivaratri",
       "start": "2028-02-23",
       "end": null,
       "verified": true,
       "note": "AstroSage agrees."
+    },
+    {
+      "id": "eid-al-fitr",
+      "name": "Eid al-Fitr",
+      "start": "2028-02-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "holika-dahan",
+      "name": "Holika Dahan",
+      "start": "2028-03-10",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "holi",
@@ -696,12 +1256,28 @@
       "note": "Holika Dahan 03-10. AstroSage agrees."
     },
     {
+      "id": "parsi-new-year",
+      "name": "Parsi New Year",
+      "start": "2028-03-20",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "chaitra-navratri",
       "name": "Chaitra Navratri",
       "start": "2028-03-27",
       "end": "2028-04-03",
       "verified": true,
       "note": "Ghatasthapana 03-27; Ashtami and Rama Navami both on 04-03 per Drik (8-day Navratri, a tithi is skipped). Navratri Parana 04-04."
+    },
+    {
+      "id": "ugadi",
+      "name": "Ugadi / Gudi Padwa",
+      "start": "2028-03-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "ram-navami",
@@ -728,6 +1304,118 @@
       "note": "AstroSage agrees."
     },
     {
+      "id": "baisakhi",
+      "name": "Baisakhi",
+      "start": "2028-04-13",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "vishu",
+      "name": "Vishu",
+      "start": "2028-04-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "good-friday",
+      "name": "Good Friday",
+      "start": "2028-04-14",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "easter",
+      "name": "Easter",
+      "start": "2028-04-16",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "akshaya-tritiya",
+      "name": "Akshaya Tritiya",
+      "start": "2028-04-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "parashurama-jayanti",
+      "name": "Parashurama Jayanti",
+      "start": "2028-04-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "sita-navami",
+      "name": "Sita Navami",
+      "start": "2028-05-03",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "eid-al-adha",
+      "name": "Eid al-Adha (Bakrid)",
+      "start": "2028-05-05",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "narasimha-jayanti",
+      "name": "Narasimha Jayanti",
+      "start": "2028-05-07",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "buddha-purnima",
+      "name": "Buddha Purnima",
+      "start": "2028-05-08",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "vat-savitri",
+      "name": "Vat Savitri Vrat",
+      "start": "2028-05-24",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "ganga-dussehra",
+      "name": "Ganga Dussehra",
+      "start": "2028-06-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "muharram",
+      "name": "Muharram",
+      "start": "2028-06-03",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
+    },
+    {
+      "id": "rath-yatra",
+      "name": "Jagannath Rath Yatra",
+      "start": "2028-06-24",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "guru-purnima",
       "name": "Guru Purnima",
       "start": "2028-07-06",
@@ -742,6 +1430,30 @@
       "end": "2028-08-05",
       "verified": true,
       "note": "Start = 'Shravana Begins *North' on Drik; end = Shravana Purnima (Drik lists Shravana Purnima Vrat 08-04, Shravana Purnima 08-05)."
+    },
+    {
+      "id": "hariyali-teej",
+      "name": "Hariyali Teej",
+      "start": "2028-07-24",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "nag-panchami",
+      "name": "Nag Panchami",
+      "start": "2028-07-26",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "milad-un-nabi",
+      "name": "Milad un-Nabi",
+      "start": "2028-08-03",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi. Islamic date: calculated, may move a day with moon sighting."
     },
     {
       "id": "raksha-bandhan",
@@ -760,12 +1472,60 @@
       "note": "Drik lists a single date (Smarta and Vaishnava same). AstroSage agrees."
     },
     {
+      "id": "independence-day",
+      "name": "Independence Day",
+      "start": "2028-08-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "hartalika-teej",
+      "name": "Hartalika Teej",
+      "start": "2028-08-22",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "ganesh-chaturthi",
       "name": "Ganesh Chaturthi",
       "start": "2028-08-23",
       "end": null,
       "verified": true,
       "note": "AstroSage agrees."
+    },
+    {
+      "id": "radha-ashtami",
+      "name": "Radha Ashtami",
+      "start": "2028-08-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "onam",
+      "name": "Onam",
+      "start": "2028-09-01",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "anant-chaturdashi",
+      "name": "Anant Chaturdashi",
+      "start": "2028-09-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "pitru-amavasya",
+      "name": "Sarva Pitru Amavasya",
+      "start": "2028-09-18",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "sharad-navratri",
@@ -776,12 +1536,36 @@
       "note": "Ghatasthapana 09-19; Durga Ashtami and Maha Navami both on 09-26 per Drik (8-day Navratri). Navratri Parana 09-27. AstroSage agrees."
     },
     {
+      "id": "durga-ashtami",
+      "name": "Durga Ashtami",
+      "start": "2028-09-26",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "dussehra",
       "name": "Dussehra / Vijayadashami",
       "start": "2028-09-27",
       "end": null,
       "verified": true,
       "note": "AstroSage agrees."
+    },
+    {
+      "id": "sharad-purnima",
+      "name": "Sharad Purnima",
+      "start": "2028-10-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "gandhi-jayanti",
+      "name": "Gandhi Jayanti",
+      "start": "2028-10-02",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "kartik-month",
@@ -792,12 +1576,76 @@
       "note": "Start = 'Kartika Begins *North'; end = Kartika Purnima."
     },
     {
+      "id": "karva-chauth",
+      "name": "Karva Chauth",
+      "start": "2028-10-07",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "ahoi-ashtami",
+      "name": "Ahoi Ashtami",
+      "start": "2028-10-11",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dhanteras",
+      "name": "Dhanteras",
+      "start": "2028-10-15",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
       "id": "diwali",
       "name": "Diwali (Lakshmi Puja)",
       "start": "2028-10-17",
       "end": null,
       "verified": true,
       "note": "AstroSage agrees."
+    },
+    {
+      "id": "narak-chaturdashi",
+      "name": "Narak Chaturdashi (Chhoti Diwali)",
+      "start": "2028-10-17",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "govardhan-puja",
+      "name": "Govardhan Puja",
+      "start": "2028-10-18",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "bhai-dooj",
+      "name": "Bhai Dooj",
+      "start": "2028-10-19",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "chhath-puja",
+      "name": "Chhath Puja",
+      "start": "2028-10-23",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dev-diwali",
+      "name": "Dev Diwali",
+      "start": "2028-11-01",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
     },
     {
       "id": "kartik-purnima",
@@ -814,6 +1662,661 @@
       "end": null,
       "verified": true,
       "note": "Only Drik checked; no second source."
+    },
+    {
+      "id": "gita-jayanti",
+      "name": "Gita Jayanti",
+      "start": "2028-11-27",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "dattatreya-jayanti",
+      "name": "Dattatreya Jayanti",
+      "start": "2028-12-01",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "guru-gobind-singh-jayanti",
+      "name": "Guru Gobind Singh Jayanti",
+      "start": "2028-12-23",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "start": "2028-12-25",
+      "end": null,
+      "verified": false,
+      "note": "Drik Indian calendar / monthly festival page, New Delhi."
+    }
+  ],
+  "purnima": [
+    {
+      "date": "2026-10-26",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2026-11-24",
+      "month": "Kartika"
+    },
+    {
+      "date": "2026-12-23",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2027-01-22",
+      "month": "Pausha"
+    },
+    {
+      "date": "2027-02-20",
+      "month": "Magha"
+    },
+    {
+      "date": "2027-03-22",
+      "month": "Phalguna"
+    },
+    {
+      "date": "2027-04-20",
+      "month": "Chaitra"
+    },
+    {
+      "date": "2027-05-20",
+      "month": "Vaishakha"
+    },
+    {
+      "date": "2027-06-18",
+      "month": "Jyeshtha"
+    },
+    {
+      "date": "2027-07-18",
+      "month": "Ashadha"
+    },
+    {
+      "date": "2027-08-17",
+      "month": "Shravana"
+    },
+    {
+      "date": "2027-09-15",
+      "month": "Bhadrapada"
+    },
+    {
+      "date": "2027-10-15",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2027-11-14",
+      "month": "Kartika"
+    },
+    {
+      "date": "2027-12-13",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2028-01-12",
+      "month": "Pausha"
+    },
+    {
+      "date": "2028-02-10",
+      "month": "Magha"
+    },
+    {
+      "date": "2028-03-10",
+      "month": "Phalguna"
+    },
+    {
+      "date": "2028-04-09",
+      "month": "Chaitra"
+    },
+    {
+      "date": "2028-05-08",
+      "month": "Vaishakha"
+    },
+    {
+      "date": "2028-06-07",
+      "month": "Jyeshtha"
+    },
+    {
+      "date": "2028-07-06",
+      "month": "Ashadha"
+    },
+    {
+      "date": "2028-08-05",
+      "month": "Shravana"
+    },
+    {
+      "date": "2028-09-03",
+      "month": "Bhadrapada"
+    },
+    {
+      "date": "2028-10-03",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2028-11-02",
+      "month": "Kartika"
+    },
+    {
+      "date": "2028-12-01",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2028-12-31",
+      "month": "Pausha"
+    }
+  ],
+  "amavasya": [
+    {
+      "date": "2026-10-10",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2026-11-09",
+      "month": "Kartika"
+    },
+    {
+      "date": "2026-12-08",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2027-01-07",
+      "month": "Pausha"
+    },
+    {
+      "date": "2027-02-06",
+      "month": "Magha"
+    },
+    {
+      "date": "2027-03-08",
+      "month": "Phalguna"
+    },
+    {
+      "date": "2027-04-06",
+      "month": "Chaitra"
+    },
+    {
+      "date": "2027-05-06",
+      "month": "Vaishakha"
+    },
+    {
+      "date": "2027-06-04",
+      "month": "Jyeshtha"
+    },
+    {
+      "date": "2027-07-04",
+      "month": "Ashadha"
+    },
+    {
+      "date": "2027-08-02",
+      "month": "Shravana"
+    },
+    {
+      "date": "2027-08-31",
+      "month": "Bhadrapada"
+    },
+    {
+      "date": "2027-09-30",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2027-10-29",
+      "month": "Kartika"
+    },
+    {
+      "date": "2027-11-28",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2027-12-27",
+      "month": "Pausha"
+    },
+    {
+      "date": "2028-01-26",
+      "month": "Magha"
+    },
+    {
+      "date": "2028-02-25",
+      "month": "Phalguna"
+    },
+    {
+      "date": "2028-03-26",
+      "month": "Chaitra"
+    },
+    {
+      "date": "2028-04-24",
+      "month": "Vaishakha"
+    },
+    {
+      "date": "2028-05-24",
+      "month": "Jyeshtha"
+    },
+    {
+      "date": "2028-06-22",
+      "month": "Ashadha"
+    },
+    {
+      "date": "2028-07-22",
+      "month": "Shravana"
+    },
+    {
+      "date": "2028-08-20",
+      "month": "Bhadrapada"
+    },
+    {
+      "date": "2028-09-18",
+      "month": "Ashwina"
+    },
+    {
+      "date": "2028-10-18",
+      "month": "Kartika"
+    },
+    {
+      "date": "2028-11-16",
+      "month": "Margashirsha"
+    },
+    {
+      "date": "2028-12-16",
+      "month": "Pausha"
+    }
+  ],
+  "pradosh": [
+    {
+      "date": "2026-10-08",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2026-10-23",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2026-11-06",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2026-11-22",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2026-12-06",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2026-12-21",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-01-05",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-01-20",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-02-03",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-02-18",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-03-05",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-03-20",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-04-04",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-04-18",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-05-03",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-05-17",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-06-02",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-06-16",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-07-01",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-07-15",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-07-31",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-08-14",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-08-29",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-09-13",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-09-27",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-10-12",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-10-27",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-11-11",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-11-25",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2027-12-11",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2027-12-25",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-01-09",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-01-23",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-02-08",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-02-22",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-03-08",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-03-23",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-04-07",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-04-22",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-05-06",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-05-21",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-06-04",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-06-20",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-07-04",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-07-19",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-08-02",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-08-18",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-09-01",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-09-16",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-09-30",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-10-15",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-10-30",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-11-14",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-11-29",
+      "paksha": "Shukla"
+    },
+    {
+      "date": "2028-12-13",
+      "paksha": "Krishna"
+    },
+    {
+      "date": "2028-12-29",
+      "paksha": "Shukla"
+    }
+  ],
+  "sankashti": [
+    {
+      "date": "2026-10-29"
+    },
+    {
+      "date": "2026-11-27"
+    },
+    {
+      "date": "2026-12-26"
+    },
+    {
+      "date": "2027-01-25"
+    },
+    {
+      "date": "2027-02-24"
+    },
+    {
+      "date": "2027-03-25"
+    },
+    {
+      "date": "2027-04-24"
+    },
+    {
+      "date": "2027-05-23"
+    },
+    {
+      "date": "2027-06-22"
+    },
+    {
+      "date": "2027-07-22"
+    },
+    {
+      "date": "2027-08-20"
+    },
+    {
+      "date": "2027-09-19"
+    },
+    {
+      "date": "2027-10-18"
+    },
+    {
+      "date": "2027-11-17"
+    },
+    {
+      "date": "2027-12-16"
+    },
+    {
+      "date": "2028-01-15"
+    },
+    {
+      "date": "2028-02-13"
+    },
+    {
+      "date": "2028-03-13"
+    },
+    {
+      "date": "2028-04-12"
+    },
+    {
+      "date": "2028-05-11"
+    },
+    {
+      "date": "2028-06-10"
+    },
+    {
+      "date": "2028-07-10"
+    },
+    {
+      "date": "2028-08-08"
+    },
+    {
+      "date": "2028-09-07"
+    },
+    {
+      "date": "2028-10-07"
+    },
+    {
+      "date": "2028-11-05"
+    },
+    {
+      "date": "2028-12-05"
+    }
+  ],
+  "shivaratri": [
+    {
+      "date": "2026-10-08"
+    },
+    {
+      "date": "2026-11-07"
+    },
+    {
+      "date": "2026-12-07"
+    },
+    {
+      "date": "2027-01-05"
+    },
+    {
+      "date": "2027-02-04"
+    },
+    {
+      "date": "2027-03-06"
+    },
+    {
+      "date": "2027-04-05"
+    },
+    {
+      "date": "2027-05-04"
+    },
+    {
+      "date": "2027-06-03"
+    },
+    {
+      "date": "2027-07-02"
+    },
+    {
+      "date": "2027-07-31"
+    },
+    {
+      "date": "2027-08-30"
+    },
+    {
+      "date": "2027-09-28"
+    },
+    {
+      "date": "2027-10-27"
+    },
+    {
+      "date": "2027-11-26"
+    },
+    {
+      "date": "2027-12-25"
+    },
+    {
+      "date": "2028-01-24"
+    },
+    {
+      "date": "2028-02-23"
+    },
+    {
+      "date": "2028-03-24"
+    },
+    {
+      "date": "2028-04-22"
+    },
+    {
+      "date": "2028-05-22"
+    },
+    {
+      "date": "2028-06-21"
+    },
+    {
+      "date": "2028-07-20"
+    },
+    {
+      "date": "2028-08-18"
+    },
+    {
+      "date": "2028-09-17"
+    },
+    {
+      "date": "2028-10-16"
+    },
+    {
+      "date": "2028-11-15"
+    },
+    {
+      "date": "2028-12-14"
     }
   ]
 }

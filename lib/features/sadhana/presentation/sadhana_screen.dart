@@ -93,8 +93,6 @@ class SadhanaScreen extends ConsumerWidget {
           ScreenSectionTitle(l10n.upcomingObservances),
           const ObservancesCard(),
           const SizedBox(height: Insets.xl),
-          const _GoalRow(),
-          const SizedBox(height: Insets.md),
           if (streak.best > 0)
             AppCard(
               child: Row(
@@ -320,57 +318,6 @@ class _NoSankalp extends StatelessWidget {
           onPressed: onCreate,
           child: Text(l10n.createNewSankalp),
         ),
-      ),
-    );
-  }
-}
-
-/// Standing daily goal, for people who would rather not take a fixed-length
-/// vow. Editing it here changes what "today's goal" means everywhere.
-class _GoalRow extends ConsumerWidget {
-  const _GoalRow();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final settings = ref.watch(settingsProvider);
-
-    return AppCard(
-      onTap: () async {
-        final value = await showDailyGoalSheet(
-          context,
-          initial: settings.fallbackDailyGoal,
-          malaSize:
-              ref.read(activeMantraProvider)?.malaSize ??
-              AppConstants.defaultMalaSize,
-        );
-        if (value == null) return;
-        await ref.read(settingsProvider.notifier).setFallbackDailyGoal(value);
-        final sadhana = ref.read(activeSadhanaProvider).value;
-        if (sadhana != null) {
-          await ref
-              .read(activeSadhanaProvider.notifier)
-              .save(sadhana.copyWith(dailyGoal: value));
-        }
-      },
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.setDailyGoal,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ),
-          Text(
-            l10n.jaapCount(ref.watch(dailyGoalProvider)),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(width: Insets.sm),
-          Icon(
-            Icons.chevron_right_rounded,
-            color: context.palette.tertiaryText,
-          ),
-        ],
       ),
     );
   }

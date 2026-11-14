@@ -17,14 +17,19 @@ import 'observance_providers.dart';
 
 /// The next few Ekadashis and festivals, each a way into a Sankalp for it.
 class ObservancesCard extends ConsumerWidget {
-  const ObservancesCard({this.limit = 5, super.key});
+  const ObservancesCard({this.limit = 5, this.observances, super.key});
 
   final int limit;
+
+  /// What to list, in order; the coming weeks when null.
+  final List<Observance>? observances;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final upcoming = ref.watch(upcomingObservancesProvider).take(limit);
+    final List<Observance> source =
+        observances ?? ref.watch(upcomingObservancesProvider);
+    final upcoming = source.take(limit);
 
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: Insets.sm),
@@ -63,6 +68,11 @@ class _ObservanceRow extends ConsumerWidget {
           ObservanceKind.ekadashi => Icons.nightlight_outlined,
           ObservanceKind.festival => Icons.local_florist_outlined,
           ObservanceKind.period => Icons.calendar_month_outlined,
+          ObservanceKind.purnima => Icons.circle_outlined,
+          ObservanceKind.amavasya => Icons.circle,
+          ObservanceKind.pradosh => Icons.wb_twilight_rounded,
+          ObservanceKind.sankashti => Icons.brightness_3_outlined,
+          ObservanceKind.shivaratri => Icons.nights_stay_outlined,
         },
         size: 20,
         color: until <= 0 ? palette.saffron : null,
@@ -152,20 +162,22 @@ Future<void> showObservanceSheet(BuildContext context, Observance observance) {
                     color: palette.secondaryText,
                   ),
                 ),
-                const SizedBox(height: Insets.xxl),
-                FilledButton(
-                  onPressed: () {
-                    Navigator.of(sheetContext).pop();
-                    showCreateSankalp(
-                      outer,
-                      mantraId: suggestedMantraFor(observance),
-                      durationDays: days,
-                      startAt: startAt == today ? null : startAt,
-                      title: l10n.observanceSankalpTitle(name),
-                    );
-                  },
-                  child: Text(l10n.observanceTakeSankalp),
-                ),
+                if (!noSankalpObservances.contains(observance.id)) ...[
+                  const SizedBox(height: Insets.xxl),
+                  FilledButton(
+                    onPressed: () {
+                      Navigator.of(sheetContext).pop();
+                      showCreateSankalp(
+                        outer,
+                        mantraId: suggestedMantraFor(observance),
+                        durationDays: days,
+                        startAt: startAt == today ? null : startAt,
+                        title: l10n.observanceSankalpTitle(name),
+                      );
+                    },
+                    child: Text(l10n.observanceTakeSankalp),
+                  ),
+                ],
               ],
             ),
           ),

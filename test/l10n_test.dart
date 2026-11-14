@@ -86,12 +86,6 @@ void main() {
     expect(ram.nameIn('en'), 'Ram Ram');
   });
 
-  test('stories fall back to the telling a reader can read', () {
-    expect(AppLanguages.storyLanguage('mr'), 'hi');
-    expect(AppLanguages.storyLanguage('hi'), 'hi');
-    expect(AppLanguages.storyLanguage('ta'), 'ta');
-  });
-
   test('dictation asks for the Indian variant of each language', () {
     expect(AppLanguages.dictationLocale('en'), 'en_US');
     expect(AppLanguages.dictationLocale('te'), 'te_IN');

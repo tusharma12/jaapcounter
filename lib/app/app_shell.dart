@@ -29,9 +29,9 @@ class AppShell extends StatelessWidget {
         activeIcon: Icons.insights_rounded,
       ),
       _Destination(
-        label: l10n.navStories,
-        icon: Icons.menu_book_outlined,
-        activeIcon: Icons.menu_book_rounded,
+        label: l10n.navDates,
+        icon: Icons.event_note_outlined,
+        activeIcon: Icons.event_note_rounded,
       ),
       _Destination(
         label: l10n.navSettings,

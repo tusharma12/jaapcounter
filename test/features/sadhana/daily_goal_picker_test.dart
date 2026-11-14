@@ -51,14 +51,38 @@ void main() {
     expect(find.text('11 malas a day · 1,188 Jaap'), findsOneWidget);
   });
 
-  testWidgets('switching an odd Jaap goal to malas rounds it up', (
+  testWidgets('a goal that is not a preset shows as a custom goal', (
+    tester,
+  ) async {
+    await pump(tester, 500, 108);
+
+    expect(find.text('Custom goal'), findsOneWidget);
+    expect(find.text('500 Jaap per day'), findsOneWidget);
+    expect(find.text('Beginner'), findsOneWidget);
+    expect(find.text('Devoted'), findsOneWidget);
+  });
+
+  testWidgets('Jaap shows its own cards, and Malas rounds an odd goal up', (
     tester,
   ) async {
     final changes = await pump(tester, 500, 108);
 
-    expect(find.text('500 Jaap per day'), findsOneWidget, reason: 'in Jaap');
+    // 500 is not whole malas, so the picker opens in Jaap.
+    expect(find.text('324 Jaap'), findsOneWidget);
+    await tester.tap(find.text('324 Jaap'));
+    await tester.pump();
+    expect(changes.last, 324);
+
     await tester.tap(find.text('Malas'));
     await tester.pump();
-    expect(changes.last, 540, reason: '500 is 4.6 malas, so 5');
+    expect(changes.last, 324, reason: '324 is 3 whole malas');
+    expect(find.text('3 malas'), findsOneWidget);
+  });
+
+  testWidgets('malas are the default unit', (tester) async {
+    await pump(tester, 108, 108);
+
+    expect(find.text('11 malas'), findsOneWidget);
+    expect(find.text('324 Jaap'), findsNothing);
   });
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +11,8 @@ import '../features/meditation/presentation/music_playback.dart';
 import '../features/reminders/presentation/reminder_controllers.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/settings/presentation/settings_controller.dart';
+import '../features/support/data/demo_purchase_gateway.dart';
+import '../features/support/presentation/support_controller.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -86,10 +89,16 @@ class _AppLifecycleState extends ConsumerState<_AppLifecycle>
         controller.flushPendingWrites();
       case AppLifecycleState.resumed:
         controller.refreshForResume();
+        // A new day: lay out the streak and goal notes again.
+        if (_remindersSynced) _rescheduleReminders();
       case AppLifecycleState.inactive:
         break;
     }
   }
+
+  Future<void> _rescheduleReminders() => ref
+      .read(remindersProvider.notifier)
+      .reschedule(RemindersScreen.copyFrom(AppL10n.of(context)));
 
   void _publishShortcuts(AppL10n l10n) {
     final playing = ref.read(musicPlaybackProvider).playing;
@@ -148,6 +157,21 @@ class _AppLifecycleState extends ConsumerState<_AppLifecycle>
     ref.listen(musicPlaybackProvider.select((m) => m.playing), (_, _) {
       if (_remindersSynced) _publishShortcuts(AppL10n.of(context));
     });
+    // The streak reminder is for a day with no Jaap and the goal reminder for
+    // a day with the goal unmet, so both follow today's count.
+    ref.listen(
+      jaapControllerProvider.select((s) {
+        final state = s.value;
+        if (state == null) return (false, false);
+        return (
+          state.todayTotal > 0,
+          state.dailyGoal > 0 && state.todayTotal >= state.dailyGoal,
+        );
+      }),
+      (before, now) {
+        if (_remindersSynced && before != now) _rescheduleReminders();
+      },
+    );
     ref.listen(autoJaapProvider.select((s) => s.awaitingGoalChoice), (
       was,
       now,
@@ -176,8 +200,12 @@ class _AppLifecycleState extends ConsumerState<_AppLifecycle>
         _publishShortcuts(l10n);
         final reminders = ref.read(remindersProvider.notifier);
         // First launch only: the permission prompt and the default reminder.
-        await reminders.setUpOnFirstLaunch();
+        // Not for the demo store, which is only for screenshots.
+        if (!(kDebugMode && supportDemo)) await reminders.setUpOnFirstLaunch();
         await reminders.reschedule(RemindersScreen.copyFrom(l10n));
+        // Listens for purchases from here on, so one approved later or left
+        // unfinished is still thanked and completed.
+        ref.read(supportProvider);
       });
     }
     return widget.child;

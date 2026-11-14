@@ -111,9 +111,6 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setFallbackDailyGoal(int goal) =>
       _save(state.copyWith(fallbackDailyGoal: goal));
 
-  Future<void> setStoryTextScale(double scale) =>
-      _save(state.copyWith(storyTextScale: scale.clamp(0.8, 1.8)));
-
   Future<void> setMalaStyle(MalaStyle style) =>
       _save(state.copyWith(malaStyle: style));
 
@@ -137,14 +134,11 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setGraceDays(bool enabled) =>
       _save(state.copyWith(graceDaysEnabled: enabled));
 
-  Future<void> setFestivalReminders(bool enabled) =>
-      _save(state.copyWith(festivalReminders: enabled));
+  Future<void> setDateReminders(bool enabled) =>
+      _save(state.copyWith(dateReminders: enabled));
 
-  Future<void> setObservanceReminderMinutes(int minutes) =>
-      _save(state.copyWith(observanceReminderMinutes: minutes));
-
-  Future<void> setObservanceEveReminder(bool enabled) =>
-      _save(state.copyWith(observanceEveReminder: enabled));
+  Future<void> setFestivalDateReminders(bool enabled) =>
+      _save(state.copyWith(festivalDateReminders: enabled));
 
   Future<void> setLockScreenCounter(bool enabled) =>
       _save(state.copyWith(lockScreenCounter: enabled));

@@ -35,29 +35,32 @@ class MantrasScreen extends ConsumerWidget {
       body: AsyncView<List<Mantra>>(
         value: mantras,
         onRetry: () => ref.invalidate(mantraListProvider),
-        builder: (context, list) => ListView.separated(
-          padding: const EdgeInsets.fromLTRB(
-            Insets.page,
-            Insets.sm,
-            Insets.page,
-            Insets.xl,
-          ),
-          itemCount: list.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Insets.md),
-          itemBuilder: (context, index) {
-            final mantra = list[index];
-            return MantraTile(
-              mantra: mantra,
-              isActive: mantra.id == active?.id,
-              onTap: () =>
-                  ref.read(mantraListProvider.notifier).setActive(mantra.id),
-              onEdit: () => showMantraEditor(context, existing: mantra),
-              onDelete: mantra.isBuiltIn
-                  ? null
-                  : () => _confirmDelete(context, ref, mantra),
-            );
-          },
-        ),
+        builder: (context, mantras) {
+          final list = customFirst(mantras);
+          return ListView.separated(
+            padding: const EdgeInsets.fromLTRB(
+              Insets.page,
+              Insets.sm,
+              Insets.page,
+              Insets.xl,
+            ),
+            itemCount: list.length,
+            separatorBuilder: (_, _) => const SizedBox(height: Insets.md),
+            itemBuilder: (context, index) {
+              final mantra = list[index];
+              return MantraTile(
+                mantra: mantra,
+                isActive: mantra.id == active?.id,
+                onTap: () =>
+                    ref.read(mantraListProvider.notifier).setActive(mantra.id),
+                onEdit: () => showMantraEditor(context, existing: mantra),
+                onDelete: mantra.isBuiltIn
+                    ? null
+                    : () => _confirmDelete(context, ref, mantra),
+              );
+            },
+          );
+        },
       ),
     );
   }
@@ -89,7 +92,9 @@ class MantraPickerSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final theme = Theme.of(context);
-    final list = ref.watch(mantraListProvider).value ?? const <Mantra>[];
+    final list = customFirst(
+      ref.watch(mantraListProvider).value ?? const <Mantra>[],
+    );
     final active = ref.watch(activeMantraProvider);
 
     return SafeArea(
@@ -132,10 +137,10 @@ class MantraPickerSheet extends ConsumerWidget {
               itemCount: list.length + 1,
               separatorBuilder: (_, _) => const SizedBox(height: Insets.md),
               itemBuilder: (context, index) {
-                if (index == list.length) {
+                if (index == 0) {
                   return AddOwnMantraTile(onTap: () => _addOwn(context, ref));
                 }
-                final mantra = list[index];
+                final mantra = list[index - 1];
                 return MantraTile(
                   mantra: mantra,
                   isActive: mantra.id == active?.id,

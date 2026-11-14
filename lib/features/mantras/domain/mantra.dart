@@ -140,4 +140,11 @@ class Mantra {
   String toString() => 'Mantra($id, $name, mala $malaSize, base $malaBase)';
 }
 
+/// [mantras] with the user's own first, in their existing order, then the
+/// built-in ones: what someone wrote themselves is what they look for.
+List<Mantra> customFirst(List<Mantra> mantras) => [
+  ...mantras.where((m) => !m.isBuiltIn),
+  ...mantras.where((m) => m.isBuiltIn),
+];
+
 const Object _sentinel = Object();

@@ -23,11 +23,15 @@ import '../../mantras/presentation/mantra_controllers.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../reminders/presentation/reminder_controllers.dart';
 import '../../reminders/presentation/reminders_screen.dart';
+import '../../sadhana/presentation/daily_goal_picker.dart';
 import '../../sadhana/presentation/sadhana_controllers.dart';
+import '../../support/presentation/social_links_row.dart';
+import '../../support/presentation/support_controller.dart';
 import '../../jaap/presentation/widgets/hardware_count_keys.dart';
 import '../domain/app_settings.dart';
 import '../domain/mala_style.dart';
 import 'appearance_sheets.dart';
+import 'language_picker.dart';
 import 'settings_controller.dart';
 import '../../../core/constants/app_languages.dart';
 
@@ -98,6 +102,11 @@ class SettingsScreen extends ConsumerWidget {
           Insets.xxxl,
         ),
         children: [
+          // First thing on the main page: supporting the developer.
+          if (section == null) ...[
+            const _SupportRow(),
+            const SizedBox(height: Insets.lg),
+          ],
           if (section == null || section == SettingsSection.jaap) ...[
             if (section == null)
               _SectionHeader(SettingsSection.jaap.header(l10n)),
@@ -107,6 +116,19 @@ class SettingsScreen extends ConsumerWidget {
                   label: l10n.sadhanaGoals,
                   icon: Icons.auto_awesome_outlined,
                   onTap: () => context.push('/sadhana'),
+                ),
+                _NavRow(
+                  key: const ValueKey('settings-daily-goal'),
+                  label: l10n.setDailyGoal,
+                  icon: Icons.flag_outlined,
+                  value: l10n.jaapCount(ref.watch(dailyGoalProvider)),
+                  onTap: () => editDailyGoal(
+                    context,
+                    ref,
+                    malaSize:
+                        ref.read(activeMantraProvider)?.malaSize ??
+                        AppConstants.defaultMalaSize,
+                  ),
                 ),
                 _NavRow(
                   label: l10n.myMantras,
@@ -142,24 +164,17 @@ class SettingsScreen extends ConsumerWidget {
                 _SingletonReminderRow(
                   kind: ReminderKind.streak,
                   label: l10n.streakReminder,
-                  defaultMinutes: 20 * 60,
+                  defaultMinutes: RemindersController.streakMinutes,
                 ),
                 _SingletonReminderRow(
                   kind: ReminderKind.goal,
                   label: l10n.goalReminder,
-                  defaultMinutes: 19 * 60,
+                  defaultMinutes: RemindersController.goalMinutes,
                 ),
-                _SwitchRow(
-                  label: l10n.festivalReminders,
-                  subtitle: l10n.festivalRemindersHint,
+                _NavRow(
+                  label: l10n.navDates,
                   icon: Icons.nightlight_outlined,
-                  value: settings.festivalReminders,
-                  onChanged: (on) => ref
-                      .read(remindersProvider.notifier)
-                      .setObservanceReminders(
-                        on,
-                        RemindersScreen.copyFrom(AppL10n.of(context)),
-                      ),
+                  onTap: () => context.push('/festivals'),
                 ),
               ],
             ),
@@ -224,11 +239,6 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: controller.setFallingMantra,
                 ),
                 _NavRow(
-                  label: l10n.blackoutMode,
-                  icon: Icons.dark_mode_outlined,
-                  onTap: () => context.push('/blackout'),
-                ),
-                _NavRow(
                   label: l10n.homeScreenWidget,
                   icon: Icons.widgets_outlined,
                   onTap: () => _showWidgetInfo(context, ref),
@@ -266,7 +276,7 @@ class SettingsScreen extends ConsumerWidget {
                   value:
                       AppLanguages.names[settings.localeCode] ??
                       l10n.languageSystem,
-                  onTap: () => _pickLanguage(context, ref),
+                  onTap: () => showLanguagePicker(context, ref),
                 ),
               ],
             ),
@@ -347,6 +357,16 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.push('/about'),
                 ),
               ],
+            ),
+            const SizedBox(height: Insets.lg),
+            if (section == null) _SectionHeader(l10n.followUs.toUpperCase()),
+            const AppCard(
+              key: ValueKey('settings-follow-us'),
+              padding: EdgeInsets.symmetric(
+                horizontal: Insets.sm,
+                vertical: Insets.md,
+              ),
+              child: SocialLinksRow(),
             ),
             const SizedBox(height: Insets.lg),
           ],
@@ -446,48 +466,6 @@ class SettingsScreen extends ConsumerWidget {
                       .read(settingsProvider.notifier)
                       .setBeadMarkerInterval(interval);
                   Navigator.of(sheetContext).pop();
-                },
-              ),
-            const SizedBox(height: Insets.lg),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
-    final l10n = AppL10n.of(context);
-    final current = ref.read(settingsProvider).localeCode;
-    await showAppSheet<void>(
-      context,
-      builder: (sheetContext) => SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final entry in <String?, String>{
-              null: l10n.languageSystem,
-              ...AppLanguages.names,
-            }.entries)
-              ListTile(
-                title: Text(entry.value),
-                trailing: entry.key == current
-                    ? const Icon(Icons.check_rounded)
-                    : null,
-                onTap: () async {
-                  Navigator.of(sheetContext).pop();
-                  await ref
-                      .read(settingsProvider.notifier)
-                      .setLocale(entry.key);
-                  // Notification copy is baked in at schedule time, so a new
-                  // language means rewriting what is already scheduled.
-                  if (context.mounted) {
-                    await ref
-                        .read(remindersProvider.notifier)
-                        .reschedule(
-                          RemindersScreen.copyFrom(AppL10n.of(context)),
-                        );
-                  }
                 },
               ),
             const SizedBox(height: Insets.lg),
@@ -646,6 +624,7 @@ class SettingsScreen extends ConsumerWidget {
 
 class _NavRow extends StatelessWidget {
   const _NavRow({
+    super.key,
     required this.label,
     required this.icon,
     required this.onTap,
@@ -666,23 +645,34 @@ class _NavRow extends StatelessWidget {
       leading: Icon(icon, size: 20),
       title: Text(label),
       onTap: onTap,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (value != null)
-            Text(
-              value!,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: palette.secondaryText,
+      // A long value (a language name, at a large text size) gives way with
+      // an ellipsis rather than pushing the tile past its width.
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (value != null)
+              Flexible(
+                child: Text(
+                  value!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: palette.secondaryText,
+                  ),
+                ),
               ),
+            const SizedBox(width: Insets.xs),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: palette.tertiaryText,
             ),
-          const SizedBox(width: Insets.xs),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: 20,
-            color: palette.tertiaryText,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -811,6 +801,62 @@ class _SectionHeader extends StatelessWidget {
           color: context.palette.secondaryText,
           letterSpacing: 1,
         ),
+      ),
+    );
+  }
+}
+
+/// "Support the developer", in the app's gold, at the head of Settings.
+class _SupportRow extends ConsumerWidget {
+  const _SupportRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final theme = Theme.of(context);
+    final palette = context.palette;
+    final supporter = ref.watch(supporterProvider);
+
+    return AppCard(
+      key: const ValueKey('settings-support'),
+      accented: true,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Insets.lg,
+        vertical: Insets.md,
+      ),
+      onTap: () => context.push('/support'),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: palette.saffron.withValues(alpha: 0.28),
+            ),
+            child: Icon(
+              Icons.favorite_rounded,
+              size: 20,
+              color: palette.saffronDeep,
+            ),
+          ),
+          const SizedBox(width: Insets.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.supportTitle, style: theme.textTheme.titleMedium),
+                Text(
+                  supporter ? l10n.supportThankYou : l10n.supportRowHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: palette.secondaryText,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: palette.saffronDeep),
+        ],
       ),
     );
   }

@@ -27,7 +27,7 @@ class JapMalaWidgetProvider : HomeWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.japmala_widget)
 
             val mantra = widgetData.getString("mantra", null)
-                ?: context.getString(R.string.app_name)
+                ?: context.getString(R.string.short_app_name)
             val beads = widgetData.getInt("beads", 0)
             val malaSize = widgetData.getInt("malaSize", 108).coerceAtLeast(1)
             val todayTotal = widgetData.getInt("todayTotal", 0)

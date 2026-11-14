@@ -1,51 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:japmala/app/theme/app_theme.dart';
-import 'package:japmala/app/theme/app_themes.dart';
-import 'package:japmala/features/mantras/domain/mantra.dart';
-import 'package:japmala/features/sadhana/domain/sadhana.dart';
+import 'package:japmala/core/constants/built_in_mantras.dart';
 import 'package:japmala/features/share/presentation/share_card.dart';
-import 'package:japmala/l10n/app_localizations.dart';
+
+import '../../support/test_harness.dart';
 
 void main() {
-  final data = ShareCardData(
-    streak: 18,
-    lifetimeJaap: 43200,
-    lifetimeMalas: 400,
-    today: DateTime(2026, 9, 3),
-    mantra: const Mantra(
-      id: 'm',
-      name:
-          'हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे\nहरे राम हरे राम राम राम हरे हरे',
-      malaSize: 108,
-    ),
-    sadhana: Sadhana(
-      id: 's',
-      mantraId: 'm',
-      dailyGoal: 1728,
-      startDay: '2026-08-17',
-      durationDays: 40,
-    ),
-    sankalpCompletedDays: 17,
-  );
-
-  for (final (locale, theme) in [
-    (const Locale('en'), AppTheme.light()),
-    (const Locale('hi'), AppTheme.forId(AppThemeId.lavender)),
-  ]) {
-    testWidgets('the card fits its frame in $locale', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
+  for (final style in ShareCardStyle.values) {
+    for (final locale in const [Locale('en'), Locale('hi')]) {
+      testWidgets('the ${style.name} card carries the brand ($locale)', (
+        tester,
+      ) async {
+        await usePhoneSurface(tester);
+        final container = await createTestContainer();
+        await pumpScreen(
+          tester,
+          container,
+          Center(
+            child: ShareCard(
+              style: style,
+              data: ShareCardData(
+                streak: 108,
+                lifetimeJaap: 1250000,
+                lifetimeMalas: 11574,
+                today: DateTime(2026, 9, 3),
+                mantra: BuiltInMantras.fallback,
+              ),
+            ),
+          ),
           locale: locale,
-          theme: theme,
-          localizationsDelegates: AppL10n.localizationsDelegates,
-          supportedLocales: AppL10n.supportedLocales,
-          home: Center(child: ShareCard(data: data)),
-        ),
-      );
-      expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(ShareCard)), ShareCard.size);
-      expect(find.text('18'), findsOneWidget);
-    });
+        );
+        await tester.pumpAndSettle();
+
+        final en = locale.languageCode == 'en';
+        expect(find.text(en ? 'JaapMitra' : 'जापमित्र'), findsOneWidget);
+        expect(
+          find.text(en ? 'Bhakti Ka Sathi' : 'भक्ति का साथी'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull, reason: 'nothing overflows');
+      });
+    }
   }
 }

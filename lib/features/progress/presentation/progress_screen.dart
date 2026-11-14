@@ -25,11 +25,10 @@ import '../domain/progress_models.dart';
 import 'progress_providers.dart';
 import 'widgets/jaap_bar_chart.dart';
 import 'widgets/milestones_card.dart';
-import 'widgets/weekly_habit_grid.dart';
 
 /// "Am I becoming more consistent?" - that is the only question this screen
-/// is built to answer, so it leads with the streak and today, and keeps the
-/// rest to four figures, one chart and a calendar.
+/// is built to answer, so it leads with the streak and milestones, then one
+/// chart for the chosen period. Today's count is on the counter itself.
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
 
@@ -108,28 +107,10 @@ class _ProgressBody extends ConsumerWidget {
         ],
         const SizedBox(height: Insets.xl),
 
-        _TodayCard(data: data),
-        const SizedBox(height: Insets.xl),
-
-        PillTabs<ProgressPeriod>(
-          items: ProgressPeriod.values,
-          selected: period,
-          onSelected: ref.read(progressPeriodProvider.notifier).select,
-          labelOf: (value) => switch (value) {
-            ProgressPeriod.daily => l10n.filterDaily,
-            ProgressPeriod.weekly => l10n.filterWeekly,
-            ProgressPeriod.monthly => l10n.filterMonthly,
-            ProgressPeriod.yearly => l10n.filterYearly,
-          },
-        ),
+        // What has been achieved, all time.
+        ScreenSectionTitle(l10n.milestones),
+        MilestonesCard(streak: streak),
         const SizedBox(height: Insets.md),
-
-        _PeriodBar(data: data, mantras: mantras),
-        const SizedBox(height: Insets.md),
-
-        _ChartCard(data: data, bridgedDays: streak.bridgedDays),
-        const SizedBox(height: Insets.lg),
-
         Row(
           children: [
             Expanded(
@@ -147,6 +128,26 @@ class _ProgressBody extends ConsumerWidget {
             ),
           ],
         ),
+        const SizedBox(height: Insets.xxl),
+
+        // The chosen period: the chart and the figures that follow it.
+        PillTabs<ProgressPeriod>(
+          items: ProgressPeriod.values,
+          selected: period,
+          onSelected: ref.read(progressPeriodProvider.notifier).select,
+          labelOf: (value) => switch (value) {
+            ProgressPeriod.daily => l10n.filterDaily,
+            ProgressPeriod.weekly => l10n.filterWeekly,
+            ProgressPeriod.monthly => l10n.filterMonthly,
+            ProgressPeriod.yearly => l10n.filterYearly,
+          },
+        ),
+        const SizedBox(height: Insets.md),
+
+        _PeriodBar(data: data, mantras: mantras),
+        const SizedBox(height: Insets.md),
+
+        _ChartCard(data: data, bridgedDays: streak.bridgedDays),
         const SizedBox(height: Insets.md),
         Row(
           children: [
@@ -165,10 +166,6 @@ class _ProgressBody extends ConsumerWidget {
             ),
           ],
         ),
-
-        const SizedBox(height: Insets.xxl),
-        ScreenSectionTitle(l10n.milestones),
-        MilestonesCard(streak: streak),
 
         if (data.mantraId == null && data.totalsByMantra.length > 1) ...[
           const SizedBox(height: Insets.xxl),
@@ -341,8 +338,7 @@ class _PeriodBar extends ConsumerWidget {
   }
 }
 
-/// The period's chart - the week grid for Weekly, bars for the rest - and a
-/// line under it saying what the selected day or month holds.
+/// The period's bar chart and a line under it saying what the selected day or month holds.
 class _ChartCard extends StatefulWidget {
   const _ChartCard({required this.data, required this.bridgedDays});
 
@@ -376,7 +372,6 @@ class _ChartCardState extends State<_ChartCard> {
     final theme = Theme.of(context);
     final palette = context.palette;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final isWeekly = data.period == ProgressPeriod.weekly;
 
     final focus =
         data.buckets[data.focusIndex.clamp(0, data.buckets.length - 1)];
@@ -419,23 +414,11 @@ class _ChartCardState extends State<_ChartCard> {
             ],
           ),
           const SizedBox(height: Insets.lg),
-          if (isWeekly)
-            WeeklyHabitGrid(
-              totalsByDay: data.totalsByDay,
-              bridgedDays: widget.bridgedDays,
-              goal: data.dailyGoal,
-              today: data.today,
-              anchor: data.anchor,
-              selected: selected,
-              onSelect: (day) => setState(() => _selected = day),
-            )
-          else
-            JaapBarChart(
-              buckets: data.buckets,
-              selectedIndex: selectedIndex,
-              onSelect: (i) =>
-                  setState(() => _selected = data.buckets[i].start),
-            ),
+          JaapBarChart(
+            buckets: data.buckets,
+            selectedIndex: selectedIndex,
+            onSelect: (i) => setState(() => _selected = data.buckets[i].start),
+          ),
           const SizedBox(height: Insets.md),
           Center(
             child: Container(
@@ -456,69 +439,6 @@ class _ChartCardState extends State<_ChartCard> {
                 ),
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.data});
-
-  final ProgressSummary data;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppL10n.of(context);
-    final theme = Theme.of(context);
-    final palette = context.palette;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final reached = data.dailyGoal > 0 && data.todayTotal >= data.dailyGoal;
-
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.todaysJaap, style: theme.textTheme.bodySmall),
-          const SizedBox(height: Insets.md),
-          // A four-figure total beside a four-figure goal is wider than a
-          // small phone, so the pair scales down together rather than clipping.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  Fmt.count(data.todayTotal, locale),
-                  style: theme.textTheme.displaySmall,
-                ),
-                const SizedBox(width: Insets.sm),
-                Text(
-                  l10n.ofGoal(data.dailyGoal),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: palette.tertiaryText,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: Insets.lg),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(Radii.pill),
-            child: LinearProgressIndicator(
-              value: data.goalFraction,
-              minHeight: 8,
-              backgroundColor: palette.track,
-              color: reached ? palette.success : palette.saffron,
-            ),
-          ),
-          const SizedBox(height: Insets.md),
-          Text(
-            l10n.malasCompleted(data.todayMalas),
-            style: theme.textTheme.bodyMedium,
           ),
         ],
       ),

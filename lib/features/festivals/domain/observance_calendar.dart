@@ -40,8 +40,17 @@ class ObservanceCalendar {
 /// The mantra a Sankalp for this observance starts on, if the library has
 /// one that fits. The user can always choose another.
 String? suggestedMantraFor(Observance observance) {
-  if (observance.kind == ObservanceKind.ekadashi) {
-    return 'builtin.om-namo-bhagavate-vasudevaya';
+  switch (observance.kind) {
+    case ObservanceKind.ekadashi:
+      return 'builtin.om-namo-bhagavate-vasudevaya';
+    case ObservanceKind.pradosh || ObservanceKind.shivaratri:
+      return 'builtin.om-namah-shivaya';
+    case ObservanceKind.sankashti:
+      return 'builtin.om-gam-ganapataye-namah';
+    case ObservanceKind.purnima:
+      return 'builtin.om-namo-narayanaya';
+    default:
+      break;
   }
   return switch (observance.id) {
     'dussehra' || 'ram-navami' => 'builtin.ram',
@@ -54,7 +63,43 @@ String? suggestedMantraFor(Observance observance) {
     'holi' => 'builtin.radhe-krishna',
     'hanuman-jayanti' => 'builtin.om-hanumate-namah',
     'krishna-janmashtami' => 'builtin.hare-krishna-mahamantra',
-    'ganesh-chaturthi' => 'builtin.om-gam-ganapataye-namah',
+    'ganesh-chaturthi' ||
+    'anant-chaturdashi' => 'builtin.om-gam-ganapataye-namah',
+    'dhanteras' ||
+    'narak-chaturdashi' ||
+    'sharad-purnima' => 'builtin.om-shri-mahalakshmyai-namah',
+    'govardhan-puja' || 'radha-ashtami' => 'builtin.radhe-krishna',
+    'gita-jayanti' => 'builtin.hare-krishna-mahamantra',
+    'sita-navami' => 'builtin.sita-ram',
+    'karva-chauth' ||
+    'hariyali-teej' ||
+    'hartalika-teej' ||
+    'vat-savitri' ||
+    'nag-panchami' => 'builtin.om-namah-shivaya',
+    'dev-diwali' ||
+    'akshaya-tritiya' ||
+    'narasimha-jayanti' ||
+    'parashurama-jayanti' ||
+    'rath-yatra' ||
+    'pitru-amavasya' => 'builtin.om-namo-narayanaya',
+    'guru-gobind-singh-jayanti' => 'builtin.waheguru',
+    'pongal' || 'chhath-puja' || 'lohri' => 'builtin.gayatri',
     _ => null,
   };
 }
+
+/// Days of other faiths and national days: listed and reminded of, but a
+/// Sankalp with a mantra is not offered for them.
+const Set<String> noSankalpObservances = {
+  'christmas',
+  'good-friday',
+  'easter',
+  'eid-al-fitr',
+  'eid-al-adha',
+  'muharram',
+  'milad-un-nabi',
+  'parsi-new-year',
+  'republic-day',
+  'independence-day',
+  'gandhi-jayanti',
+};

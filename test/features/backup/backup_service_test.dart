@@ -61,7 +61,6 @@ void main() {
       durationDays: 40,
     );
     await reminders.create(minutes: 7 * 60);
-    await settings.setFavouriteStoryIds(['squirrel-and-shri-ram']);
   }
 
   test('a backup contains every kind of record', () async {
@@ -76,7 +75,6 @@ void main() {
     expect((data['mantras'] as List).length, BuiltInMantras.all.length + 1);
     expect((data['sadhanas'] as List).length, 1);
     expect((data['reminders'] as List).length, 1);
-    expect(data['favouriteStories'], ['squirrel-and-shri-ram']);
     expect(data['settings'], isA<Map<String, Object?>>());
   });
 
@@ -95,7 +93,6 @@ void main() {
     expect(await jaap.lifetimeFor('builtin.radha'), 54);
     expect((await sadhanas.active())!.dailyGoal, 216);
     expect((await reminders.all()).single.minutes, 420);
-    expect(settings.favouriteStoryIds(), ['squirrel-and-shri-ram']);
     expect(
       (await mantras.all()).any(
         (m) => m.name == 'सीता राम' && m.description == 'Sita Ram',

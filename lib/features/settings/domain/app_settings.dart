@@ -15,7 +15,6 @@ class AppSettings {
     this.onboardingComplete = false,
     this.activeMantraId,
     this.fallbackDailyGoal = AppConstants.defaultDailyGoal,
-    this.storyTextScale = 1.0,
     this.keepScreenOnInMeditation = true,
     this.background = CounterBackground.none,
     this.backgroundPhotoPath,
@@ -25,9 +24,8 @@ class AppSettings {
     this.hardwareKeyCounting = false,
     this.beadMarkerInterval = 0,
     this.graceDaysEnabled = true,
-    this.festivalReminders = false,
-    this.observanceReminderMinutes = defaultObservanceReminderMinutes,
-    this.observanceEveReminder = true,
+    this.dateReminders = false,
+    this.festivalDateReminders = false,
     this.lockScreenCounter = false,
     this.usageStats = true,
   });
@@ -37,11 +35,9 @@ class AppSettings {
 
   static const double defaultBackgroundDim = 0.45;
 
-  /// Ekadashi and festival notes come at 6:00 AM unless the user moves them.
-  static const int defaultObservanceReminderMinutes = 6 * 60;
-
-  /// The note the evening before an observance comes at 7:00 PM.
+  /// A date's notes: 7:00 PM the evening before, and 6:00 AM on the day.
   static const int observanceEveMinutes = 19 * 60;
+  static const int observanceDayMinutes = 6 * 60;
   static const double minBackgroundDim = 0.0;
   static const double maxBackgroundDim = 0.85;
 
@@ -60,7 +56,6 @@ class AppSettings {
   /// Daily goal used when no Sadhana is active.
   final int fallbackDailyGoal;
 
-  final double storyTextScale;
   final bool keepScreenOnInMeditation;
 
   /// What is drawn behind the counter.
@@ -91,15 +86,12 @@ class AppSettings {
   /// Whether held grace days can bridge a missed day in the streak.
   final bool graceDaysEnabled;
 
-  /// A notification on the morning of Ekadashi and other observances.
-  final bool festivalReminders;
+  /// Panchang reminders: a note the evening before and on the morning of
+  /// Ekadashi and the monthly vrat days.
+  final bool dateReminders;
 
-  /// Minutes after midnight for the note on the day itself.
-  final int observanceReminderMinutes;
-
-  /// A second note the evening before, to prepare for a fast. On unless an
-  /// existing user had the festival notes without it.
-  final bool observanceEveReminder;
+  /// The same for festivals and sacred months.
+  final bool festivalDateReminders;
 
   /// A +1 button on the lock screen, kept in step with the counter. A
   /// per-device choice, so it is not part of a backup.
@@ -126,7 +118,6 @@ class AppSettings {
     bool? onboardingComplete,
     Object? activeMantraId = _sentinel,
     int? fallbackDailyGoal,
-    double? storyTextScale,
     bool? keepScreenOnInMeditation,
     CounterBackground? background,
     Object? backgroundPhotoPath = _sentinel,
@@ -136,9 +127,8 @@ class AppSettings {
     bool? hardwareKeyCounting,
     int? beadMarkerInterval,
     bool? graceDaysEnabled,
-    bool? festivalReminders,
-    int? observanceReminderMinutes,
-    bool? observanceEveReminder,
+    bool? dateReminders,
+    bool? festivalDateReminders,
     bool? lockScreenCounter,
     bool? usageStats,
   }) {
@@ -154,7 +144,6 @@ class AppSettings {
           ? this.activeMantraId
           : activeMantraId as String?,
       fallbackDailyGoal: fallbackDailyGoal ?? this.fallbackDailyGoal,
-      storyTextScale: storyTextScale ?? this.storyTextScale,
       keepScreenOnInMeditation:
           keepScreenOnInMeditation ?? this.keepScreenOnInMeditation,
       background: background ?? this.background,
@@ -167,11 +156,9 @@ class AppSettings {
       hardwareKeyCounting: hardwareKeyCounting ?? this.hardwareKeyCounting,
       beadMarkerInterval: beadMarkerInterval ?? this.beadMarkerInterval,
       graceDaysEnabled: graceDaysEnabled ?? this.graceDaysEnabled,
-      festivalReminders: festivalReminders ?? this.festivalReminders,
-      observanceReminderMinutes:
-          observanceReminderMinutes ?? this.observanceReminderMinutes,
-      observanceEveReminder:
-          observanceEveReminder ?? this.observanceEveReminder,
+      dateReminders: dateReminders ?? this.dateReminders,
+      festivalDateReminders:
+          festivalDateReminders ?? this.festivalDateReminders,
       lockScreenCounter: lockScreenCounter ?? this.lockScreenCounter,
       usageStats: usageStats ?? this.usageStats,
     );
@@ -212,18 +199,24 @@ class AppSettings {
           ? read<String>('activeMantraId')
           : fallback.activeMantraId,
       fallbackDailyGoal: read<int>('fallbackDailyGoal'),
-      storyTextScale: read<num>('storyTextScale')?.toDouble(),
       keepScreenOnInMeditation: read<bool>('keepScreenOnInMeditation'),
       fallingMantra: read<bool>('fallingMantra'),
       malaStyle: MalaStyle.tryParse(read<String>('malaStyle')),
       hardwareKeyCounting: read<bool>('hardwareKeyCounting'),
       beadMarkerInterval: _validInterval(read<int>('beadMarkerInterval')),
       graceDaysEnabled: read<bool>('graceDaysEnabled'),
-      festivalReminders: read<bool>('festivalReminders'),
-      observanceReminderMinutes: validMinutes(
-        read<int>('observanceReminderMinutes'),
-      ),
-      observanceEveReminder: read<bool>('observanceEveReminder'),
+      // Older backups had separate Ekadashi and festival switches.
+      dateReminders:
+          read<bool>('dateReminders') ??
+          _anyTrue(
+            read<bool>('ekadashiReminders'),
+            read<bool>('festivalReminders'),
+          ),
+      // Before festivals had their own switch, the one switch covered them.
+      festivalDateReminders:
+          read<bool>('festivalDateReminders') ??
+          read<bool>('dateReminders') ??
+          read<bool>('festivalReminders'),
     );
   }
 
@@ -237,21 +230,19 @@ class AppSettings {
     'soundEnabled': soundEnabled,
     'activeMantraId': activeMantraId,
     'fallbackDailyGoal': fallbackDailyGoal,
-    'storyTextScale': storyTextScale,
     'keepScreenOnInMeditation': keepScreenOnInMeditation,
     'fallingMantra': fallingMantra,
     'malaStyle': malaStyle.name,
     'hardwareKeyCounting': hardwareKeyCounting,
     'beadMarkerInterval': beadMarkerInterval,
     'graceDaysEnabled': graceDaysEnabled,
-    'festivalReminders': festivalReminders,
-    'observanceReminderMinutes': observanceReminderMinutes,
-    'observanceEveReminder': observanceEveReminder,
+    'dateReminders': dateReminders,
+    'festivalDateReminders': festivalDateReminders,
   };
 
-  /// [value] when it is a time of day, else null.
-  static int? validMinutes(int? value) =>
-      value != null && value >= 0 && value < 24 * 60 ? value : null;
+  /// True if either is, null if both are unknown.
+  static bool? _anyTrue(bool? a, bool? b) =>
+      a == null && b == null ? null : (a ?? false) || (b ?? false);
 
   static int? _validInterval(int? value) =>
       beadMarkerIntervals.contains(value) ? value : null;
@@ -266,7 +257,6 @@ class AppSettings {
       other.onboardingComplete == onboardingComplete &&
       other.activeMantraId == activeMantraId &&
       other.fallbackDailyGoal == fallbackDailyGoal &&
-      other.storyTextScale == storyTextScale &&
       other.keepScreenOnInMeditation == keepScreenOnInMeditation &&
       other.background == background &&
       other.backgroundPhotoPath == backgroundPhotoPath &&
@@ -276,9 +266,8 @@ class AppSettings {
       other.hardwareKeyCounting == hardwareKeyCounting &&
       other.beadMarkerInterval == beadMarkerInterval &&
       other.graceDaysEnabled == graceDaysEnabled &&
-      other.festivalReminders == festivalReminders &&
-      other.observanceReminderMinutes == observanceReminderMinutes &&
-      other.observanceEveReminder == observanceEveReminder &&
+      other.dateReminders == dateReminders &&
+      other.festivalDateReminders == festivalDateReminders &&
       other.lockScreenCounter == lockScreenCounter &&
       other.usageStats == usageStats;
 
@@ -291,7 +280,6 @@ class AppSettings {
     onboardingComplete,
     activeMantraId,
     fallbackDailyGoal,
-    storyTextScale,
     keepScreenOnInMeditation,
     background,
     backgroundPhotoPath,
@@ -301,9 +289,8 @@ class AppSettings {
     hardwareKeyCounting,
     beadMarkerInterval,
     graceDaysEnabled,
-    festivalReminders,
-    observanceReminderMinutes,
-    observanceEveReminder,
+    dateReminders,
+    festivalDateReminders,
     lockScreenCounter,
     usageStats,
   ]);

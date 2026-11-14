@@ -15,6 +15,12 @@ class AppL10nMr extends AppL10n {
   String get tagline => 'भक्तीचा सोबती, दररोज';
 
   @override
+  String get brandName => 'जापमित्र';
+
+  @override
+  String get brandTagline => 'भक्तीचा सोबती';
+
+  @override
   String get navJaap => 'जप';
 
   @override
@@ -22,6 +28,9 @@ class AppL10nMr extends AppL10n {
 
   @override
   String get navStories => 'कथा';
+
+  @override
+  String get navDates => 'सण तिथी';
 
   @override
   String get navSettings => 'सेटिंग्ज';
@@ -98,7 +107,7 @@ class AppL10nMr extends AppL10n {
   }
 
   @override
-  String get resetCurrentMala => 'चालू माळ रीसेट करा';
+  String get resetCurrentMala => 'आजची माळा रीसेट करा';
 
   @override
   String get resetCurrentMalaBody =>
@@ -579,7 +588,7 @@ class AppL10nMr extends AppL10n {
   String get onb3Body => 'स्वच्छ, शांत काउंटरसह ध्यान मोडमध्ये जा.';
 
   @override
-  String get onbLookTitle => 'हे तुमचे करा';
+  String get onbLookTitle => 'कस्टमायझेशनमुळे सर्व सोपे';
 
   @override
   String get onbLookBody =>
@@ -604,6 +613,9 @@ class AppL10nMr extends AppL10n {
 
   @override
   String get blackout => 'अंधार';
+
+  @override
+  String get meditate => 'ध्यान';
 
   @override
   String get timer => 'टायमर';
@@ -660,6 +672,9 @@ class AppL10nMr extends AppL10n {
 
   @override
   String get music => 'संगीत';
+
+  @override
+  String get chooseMusic => 'संगीत निवडा';
 
   @override
   String get playMusic => 'संगीत सुरू करा';
@@ -738,6 +753,9 @@ class AppL10nMr extends AppL10n {
 
   @override
   String get chooseTheme => 'थीम निवडा';
+
+  @override
+  String get seeMore => 'आणखी पहा';
 
   @override
   String get themeAuto => 'स्वयंचलित';
@@ -934,6 +952,24 @@ class AppL10nMr extends AppL10n {
   String get malasPerDay => 'दररोज माळा';
 
   @override
+  String get goalBeginner => 'सुरुवात';
+
+  @override
+  String get goalSteady => 'नियमित';
+
+  @override
+  String get goalTraditional => 'पारंपरिक';
+
+  @override
+  String get goalDevoted => 'समर्पित';
+
+  @override
+  String get customGoal => 'स्वतःचे ध्येय';
+
+  @override
+  String get setJaapCount => 'जपांच्या संख्येने ठरवा';
+
+  @override
   String goalMalasPerDay(int malas, String jaap) {
     String _temp0 = intl.Intl.pluralLogic(
       malas,
@@ -957,6 +993,13 @@ class AppL10nMr extends AppL10n {
   @override
   String get onbGoalBody =>
       'लहान सुरुवात करा: मोठ्या संख्येपेक्षा रोजचा नियम जास्त महत्त्वाचा. हे कधीही बदलता येईल.';
+
+  @override
+  String get onbRemindersTitle => 'स्मरणपत्रे';
+
+  @override
+  String get onbRemindersBody =>
+      'रोज जपाची हलकी आठवण, आणि एकादशी व सणांपूर्वी सूचना.';
 
   @override
   String get shareProgress => 'माझी प्रगती शेअर करा';
@@ -1193,6 +1236,53 @@ class AppL10nMr extends AppL10n {
       'rakshaBandhan': 'रक्षाबंधन',
       'krishnaJanmashtami': 'गोकुळाष्टमी',
       'ganeshChaturthi': 'गणेश चतुर्थी',
+      'karvaChauth': 'करवा चौथ',
+      'ahoiAshtami': 'अहोई अष्टमी',
+      'dhanteras': 'धनत्रयोदशी',
+      'narakChaturdashi': 'नरक चतुर्दशी',
+      'govardhanPuja': 'गोवर्धन पूजा',
+      'bhaiDooj': 'भाऊबीज',
+      'chhathPuja': 'छठ पूजा',
+      'sharadPurnima': 'कोजागिरी पौर्णिमा',
+      'durgaAshtami': 'दुर्गाष्टमी',
+      'devDiwali': 'देव दिवाळी',
+      'gitaJayanti': 'गीता जयंती',
+      'dattatreyaJayanti': 'दत्त जयंती',
+      'lohri': 'लोहडी',
+      'pongal': 'पोंगल',
+      'maghBihu': 'माघ बिहू',
+      'guruGobindSinghJayanti': 'गुरु गोबिंद सिंह जयंती',
+      'guruRavidasJayanti': 'गुरु रविदास जयंती',
+      'holikaDahan': 'होळी (होलिका दहन)',
+      'ugadi': 'गुढी पाडवा / उगादी',
+      'baisakhi': 'बैसाखी',
+      'vishu': 'विशु',
+      'akshayaTritiya': 'अक्षय तृतीया',
+      'parashuramaJayanti': 'परशुराम जयंती',
+      'sitaNavami': 'सीता नवमी',
+      'narasimhaJayanti': 'नृसिंह जयंती',
+      'buddhaPurnima': 'बुद्ध पौर्णिमा',
+      'vatSavitri': 'वटपौर्णिमा',
+      'gangaDussehra': 'गंगा दशहरा',
+      'rathYatra': 'रथयात्रा',
+      'hariyaliTeej': 'हरियाली तीज',
+      'nagPanchami': 'नागपंचमी',
+      'hartalikaTeej': 'हरतालिका',
+      'radhaAshtami': 'राधाष्टमी',
+      'anantChaturdashi': 'अनंत चतुर्दशी',
+      'onam': 'ओणम',
+      'pitruAmavasya': 'सर्वपित्री अमावस्या',
+      'christmas': 'नाताळ',
+      'goodFriday': 'गुड फ्रायडे',
+      'easter': 'ईस्टर',
+      'eidAlFitr': 'ईद-उल-फित्र',
+      'eidAlAdha': 'बकरी ईद',
+      'muharram': 'मोहरम',
+      'miladUnNabi': 'ईद-ए-मिलाद',
+      'parsiNewYear': 'पारशी नववर्ष',
+      'republicDay': 'प्रजासत्ताक दिन',
+      'independenceDay': 'स्वातंत्र्य दिन',
+      'gandhiJayanti': 'गांधी जयंती',
       'other': 'सण',
     });
     return '$_temp0';
@@ -1246,11 +1336,58 @@ class AppL10nMr extends AppL10n {
   String get observancesNone => 'पुढील काही आठवड्यांत काहीही नाही';
 
   @override
-  String get festivalReminders => 'एकादशी आणि सणांची आठवण';
+  String get festivalReminders => 'सणांची आठवण';
 
   @override
   String get festivalRemindersHint =>
-      'एकादशी आणि सणांच्या दिवशी सकाळी एक सूचना';
+      'दिवाळी, नवरात्री आणि इतर सण: आदल्या संध्याकाळी आणि त्याच दिवशी सकाळी';
+
+  @override
+  String get vratPurnima => 'पौर्णिमा';
+
+  @override
+  String get vratAmavasya => 'अमावस्या';
+
+  @override
+  String get vratPradosh => 'प्रदोष व्रत';
+
+  @override
+  String get vratSankashti => 'संकष्टी चतुर्थी';
+
+  @override
+  String get vratShivaratri => 'मासिक शिवरात्री';
+
+  @override
+  String get filterAll => 'सर्व';
+
+  @override
+  String get filterLabel => 'दाखवा';
+
+  @override
+  String get filterEkadashi => 'एकादशी';
+
+  @override
+  String get filterFestivals => 'सण';
+
+  @override
+  String get dateReminders => 'पंचांग आठवण';
+
+  @override
+  String get dateRemindersHint =>
+      'पंचांग म्हणजे हिंदू दिनदर्शिका. एकादशी, पौर्णिमा, अमावस्या, प्रदोष आणि इतर तिथींच्या आदल्या संध्याकाळी आणि त्याच दिवशी सकाळी सूचना.';
+
+  @override
+  String get ekadashiReminders => 'एकादशी आठवण';
+
+  @override
+  String get ekadashiRemindersHint =>
+      'प्रत्येक एकादशीला एक सूचना, महिन्यातून दोनदा';
+
+  @override
+  String get dailyJaapReminder => 'दैनिक जप आठवण';
+
+  @override
+  String get playMusicWhileChanting => 'जप करताना संगीत वाजवा';
 
   @override
   String festivalNotificationBody(String name) {
@@ -1296,4 +1433,139 @@ class AppL10nMr extends AppL10n {
   @override
   String get diagnosticsNoMail =>
       'कोणतेही मेल ॲप सापडले नाही. फाइल म्हणून शेअर करून पाहा.';
+
+  @override
+  String get supportTitle => 'डेव्हलपरला साथ द्या';
+
+  @override
+  String get supportRowHint => 'जापमित्र सर्वांसाठी मोफत ठेवा';
+
+  @override
+  String get supportThankYou => 'धन्यवाद ♥';
+
+  @override
+  String get supportHeroTitle => 'जापमित्र मोफत ठेवा';
+
+  @override
+  String get supportHeroBody =>
+      'जापमित्र एका स्वतंत्र डेव्हलपरने बनवले आहे. यात जाहिराती नाहीत आणि काहीही लॉक नाही. ते तुमच्या साधनेला मदत करत असेल, तर ते असेच ठेवण्यात तुम्ही साथ देऊ शकता.';
+
+  @override
+  String get supportThanksBody => 'यामुळे खरोखर फरक पडतो.';
+
+  @override
+  String get supportTiersTitle => 'सहयोगी व्हा';
+
+  @override
+  String get supportTiersSubtitle =>
+      'दीर्घकालीन विकास आणि नवीन सुविधांसाठी मदत होते.';
+
+  @override
+  String get supportTierSmall => 'सहयोगी';
+
+  @override
+  String get supportTierLarge => 'मोठे सहयोगी';
+
+  @override
+  String get supportTierLifetime => 'आजीवन सहयोगी';
+
+  @override
+  String get supportWeeklyNote => 'साप्ताहिक · केव्हाही रद्द करा';
+
+  @override
+  String get supportMonthlyNote => 'मासिक · केव्हाही रद्द करा';
+
+  @override
+  String get supportLifetimeNote => 'एकदाच भरणा';
+
+  @override
+  String get supportBestValue => 'सर्वोत्तम किंमत';
+
+  @override
+  String supportPerWeek(String price) {
+    return '$price / आठवडा';
+  }
+
+  @override
+  String supportPerMonth(String price) {
+    return '$price / महिना';
+  }
+
+  @override
+  String supportCtaWeekly(String price) {
+    return '$price / आठवड्याला साथ द्या';
+  }
+
+  @override
+  String supportCtaMonthly(String price) {
+    return '$price / महिन्याला साथ द्या';
+  }
+
+  @override
+  String supportCtaLifetime(String price) {
+    return '$price मध्ये साथ द्या, एकदाच';
+  }
+
+  @override
+  String get supportTipsTitle => 'टिप द्या';
+
+  @override
+  String get supportTipsSubtitle => 'एकदाचे आभार. हवे तितक्या वेळा द्या.';
+
+  @override
+  String get supportTipCoffee => 'कॉफी टिप';
+
+  @override
+  String get supportTipGift => 'भेट टिप';
+
+  @override
+  String get supportTipGenerous => 'उदार टिप';
+
+  @override
+  String get supportUnlocksNothing =>
+      'साथ देणे पूर्णपणे ऐच्छिक आहे आणि त्यामुळे काहीही अनलॉक होत नाही. प्रत्येक सुविधा सर्वांसाठी मोफत राहते.';
+
+  @override
+  String get supportRenewalTermsApple =>
+      'साप्ताहिक आणि मासिक साथ रद्द करेपर्यंत आपोआप नूतनीकरण होते. पुष्टीच्या वेळी तुमच्या Apple ID मधून पैसे घेतले जातात. नूतनीकरणाच्या किमान 24 तास आधी तुमच्या App Store खात्याच्या सेटिंगमध्ये रद्द करा.';
+
+  @override
+  String get supportRenewalTermsGoogle =>
+      'साप्ताहिक आणि मासिक साथ रद्द करेपर्यंत आपोआप नूतनीकरण होते. पुष्टीच्या वेळी तुमच्या Google Play खात्यातून पैसे घेतले जातात. नूतनीकरणाच्या किमान 24 तास आधी Google Play सदस्यतांमध्ये रद्द करा.';
+
+  @override
+  String get supportRestored => 'तुमची साथ पुनर्संचयित झाली ♥';
+
+  @override
+  String get supportNothingToRestore =>
+      'पुनर्संचयित करण्यासाठी कोणतीही खरेदी नाही';
+
+  @override
+  String get supportManage => 'साथ व्यवस्थापित करा';
+
+  @override
+  String get supportThanksToast => 'जापमित्रला साथ दिल्याबद्दल धन्यवाद ♥';
+
+  @override
+  String get supportPendingToast => 'तुमची खरेदी मंजुरीची वाट पाहत आहे';
+
+  @override
+  String get supportFailedToast =>
+      'खरेदी पूर्ण होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get supportUnavailable =>
+      'सध्या खरेदी उपलब्ध नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get supportRestore => 'खरेदी पुनर्संचयित करा';
+
+  @override
+  String get followUs => 'आम्हाला फॉलो करा';
+
+  @override
+  String get socialWebsite => 'वेबसाइट';
+
+  @override
+  String get socialDeveloper => 'डेव्हलपर';
 }

@@ -28,17 +28,17 @@ class SettingsService {
   static const _kOnboarding = 'settings.onboardingComplete';
   static const _kActiveMantra = 'settings.activeMantraId';
   static const _kDailyGoal = 'settings.fallbackDailyGoal';
-  static const _kStoryTextScale = 'settings.storyTextScale';
   static const _kKeepAwake = 'settings.keepScreenOnInMeditation';
   static const _kHardwareKeys = 'settings.hardwareKeyCounting';
   static const _kBeadMarker = 'settings.beadMarkerInterval';
   static const _kGraceDays = 'settings.graceDays';
+  static const _kDateReminders = 'settings.dateReminders';
+  static const _kFestivalDateReminders = 'settings.festivalDateReminders';
+  // Older versions' separate switches, read once so an upgrade keeps them.
   static const _kFestivalReminders = 'settings.festivalReminders';
-  static const _kObservanceMinutes = 'settings.observanceReminderMinutes';
-  static const _kObservanceEve = 'settings.observanceEveReminder';
+  static const _kEkadashiReminders = 'settings.ekadashiReminders';
   static const _kLockScreenCounter = 'settings.lockScreenCounter';
   static const _kUsageStats = 'settings.usageStats';
-  static const _kFavouriteStories = 'stories.favourites';
   static const _kAutoJaap = 'autoJaap.config';
   static const _kMeditationChant = 'meditation.chant';
   static const _kMeditationChantOn = 'meditation.chantOn';
@@ -47,6 +47,11 @@ class SettingsService {
   static const _kHideMantra = 'counter.hideMantra';
 
   AppSettings read() {
+    // The Panchang switch, which before the split also covered festivals.
+    final dateReminders =
+        _prefs.getBool(_kDateReminders) ??
+        (_prefs.getBool(_kEkadashiReminders) ?? false) ||
+            (_prefs.getBool(_kFestivalReminders) ?? false);
     return AppSettings(
       themeId:
           AppThemeId.tryParse(_prefs.getString(_kThemeId)) ??
@@ -61,7 +66,6 @@ class SettingsService {
       activeMantraId: _prefs.getString(_kActiveMantra),
       fallbackDailyGoal:
           _prefs.getInt(_kDailyGoal) ?? AppConstants.defaultDailyGoal,
-      storyTextScale: _prefs.getDouble(_kStoryTextScale) ?? 1.0,
       keepScreenOnInMeditation: _prefs.getBool(_kKeepAwake) ?? true,
       background:
           CounterBackground.tryParse(_prefs.getString(_kBackground)) ??
@@ -83,15 +87,9 @@ class SettingsService {
         _ => 0,
       },
       graceDaysEnabled: _prefs.getBool(_kGraceDays) ?? true,
-      festivalReminders: _prefs.getBool(_kFestivalReminders) ?? false,
-      observanceReminderMinutes:
-          AppSettings.validMinutes(_prefs.getInt(_kObservanceMinutes)) ??
-          AppSettings.defaultObservanceReminderMinutes,
-      // Someone who already had the festival notes on keeps them as they
-      // were; everyone else gets the note the evening before too.
-      observanceEveReminder:
-          _prefs.getBool(_kObservanceEve) ??
-          !(_prefs.getBool(_kFestivalReminders) ?? false),
+      dateReminders: dateReminders,
+      festivalDateReminders:
+          _prefs.getBool(_kFestivalDateReminders) ?? dateReminders,
       lockScreenCounter: _prefs.getBool(_kLockScreenCounter) ?? false,
       usageStats: _prefs.getBool(_kUsageStats) ?? true,
     );
@@ -114,7 +112,6 @@ class SettingsService {
       await _prefs.setString(_kActiveMantra, settings.activeMantraId!);
     }
     await _prefs.setInt(_kDailyGoal, settings.fallbackDailyGoal);
-    await _prefs.setDouble(_kStoryTextScale, settings.storyTextScale);
     await _prefs.setBool(_kKeepAwake, settings.keepScreenOnInMeditation);
     await _prefs.setString(_kBackground, settings.background.name);
     if (settings.backgroundPhotoPath == null) {
@@ -128,21 +125,14 @@ class SettingsService {
     await _prefs.setBool(_kHardwareKeys, settings.hardwareKeyCounting);
     await _prefs.setInt(_kBeadMarker, settings.beadMarkerInterval);
     await _prefs.setBool(_kGraceDays, settings.graceDaysEnabled);
-    await _prefs.setBool(_kFestivalReminders, settings.festivalReminders);
-    await _prefs.setInt(
-      _kObservanceMinutes,
-      settings.observanceReminderMinutes,
+    await _prefs.setBool(_kDateReminders, settings.dateReminders);
+    await _prefs.setBool(
+      _kFestivalDateReminders,
+      settings.festivalDateReminders,
     );
-    await _prefs.setBool(_kObservanceEve, settings.observanceEveReminder);
     await _prefs.setBool(_kLockScreenCounter, settings.lockScreenCounter);
     await _prefs.setBool(_kUsageStats, settings.usageStats);
   }
-
-  List<String> favouriteStoryIds() =>
-      _prefs.getStringList(_kFavouriteStories) ?? const [];
-
-  Future<void> setFavouriteStoryIds(List<String> ids) =>
-      _prefs.setStringList(_kFavouriteStories, ids);
 
   /// Automatic Jaap preferences, stored as `[intervalMs, _, stopAfter, ...]`.
   /// The user's own recordings and uploads, as JSON objects.

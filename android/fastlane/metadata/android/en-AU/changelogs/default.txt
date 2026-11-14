@@ -1,1 +1,6 @@
-A brighter, clearer app icon. You can now set a daily jaap reminder while setting up the app. Thank you for chanting with JaapMitra.
+More festivals: Christmas, Eid, Guru Nanak Jayanti, Republic Day and many more Indian festivals now appear in Dates, with an easier filter.
+Smarter reminders: the streak reminder only comes if you haven't chanted yet that day, and a goal reminder can nudge you to finish.
+Progress is easier to read, with milestones at the top.
+New share card styles.
+Set your daily goal from Settings or the menu.
+You can now support JaapMitra if you wish. The app stays free.

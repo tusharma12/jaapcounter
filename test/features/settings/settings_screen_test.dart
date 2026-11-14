@@ -1,5 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:japmala/features/settings/presentation/settings_controller.dart';
 import 'package:japmala/core/providers.dart';
 import 'package:japmala/core/services/widget_service.dart';
 import 'package:japmala/features/settings/presentation/settings_screen.dart';
@@ -159,6 +161,21 @@ void main() {
     // The settings themselves are right there, nothing a page deeper.
     expect(find.text('My Mantras'), findsOneWidget);
     expect(find.text('Sadhana Goals'), findsOneWidget);
+    expect(find.text('Set daily goal'), findsOneWidget);
+  });
+
+  testWidgets('the daily goal can be set from Settings', (tester) async {
+    final container = await createTestContainer();
+    await pumpSettings(tester, container: container);
+
+    await tester.tap(find.byKey(const ValueKey('settings-daily-goal')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('11 malas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(settingsProvider).fallbackDailyGoal, 1188);
   });
 
   testWidgets('Support holds backup, rating and inviting', (tester) async {

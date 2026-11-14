@@ -8,9 +8,6 @@ import '../../../core/widgets/app_feedback.dart';
 import '../../../core/widgets/async_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../festivals/presentation/observance_names.dart';
-import '../../festivals/presentation/observance_providers.dart';
-import '../../festivals/presentation/observances_card.dart';
-import '../../settings/presentation/settings_controller.dart';
 import '../domain/reminder.dart';
 import 'reminder_controllers.dart';
 
@@ -81,9 +78,6 @@ class RemindersScreen extends ConsumerWidget {
                       _ReminderRow(reminder: reminder),
                   ],
                 ),
-              const SizedBox(height: Insets.xl),
-              _Header(l10n.upcomingObservances),
-              const _ObservanceReminders(),
             ],
           );
         },
@@ -136,95 +130,6 @@ class _Header extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// The switch for Ekadashi and festival notes, when they come, and the next
-/// few days they will come on.
-class _ObservanceReminders extends ConsumerWidget {
-  const _ObservanceReminders();
-
-  static const int _shown = 3;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final palette = context.palette;
-    final settings = ref.watch(settingsProvider);
-    final upcoming = ref.watch(upcomingObservancesProvider).take(_shown);
-    final controller = ref.read(remindersProvider.notifier);
-    final on = settings.festivalReminders;
-    final minutes = settings.observanceReminderMinutes;
-    final time = TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
-
-    Future<void> reschedule() =>
-        controller.reschedule(RemindersScreen.copyFrom(l10n));
-
-    return AppCardGroup(
-      children: [
-        SwitchListTile(
-          key: const ValueKey('observance-reminders'),
-          secondary: Icon(Icons.nightlight_outlined, color: palette.saffron),
-          title: Text(l10n.festivalReminders),
-          subtitle: Text(l10n.festivalRemindersHint),
-          value: on,
-          onChanged: (enabled) async {
-            final granted = await controller.setObservanceReminders(
-              enabled,
-              RemindersScreen.copyFrom(l10n),
-            );
-            if (!granted && context.mounted) _showBlocked(context);
-          },
-        ),
-        if (on) ...[
-          ListTile(
-            key: const ValueKey('observance-time'),
-            leading: Icon(Icons.wb_twilight_rounded, color: palette.saffron),
-            title: Text(l10n.observanceReminderOnTheDay),
-            trailing: Text(
-              time.format(context),
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(color: palette.saffron),
-            ),
-            onTap: () async {
-              final picked = await showTimePicker(
-                context: context,
-                initialTime: time,
-                helpText: l10n.reminderTime,
-              );
-              if (picked == null) return;
-              await ref
-                  .read(settingsProvider.notifier)
-                  .setObservanceReminderMinutes(
-                    picked.hour * 60 + picked.minute,
-                  );
-              await reschedule();
-            },
-          ),
-          SwitchListTile(
-            key: const ValueKey('observance-eve'),
-            secondary: Icon(Icons.bedtime_outlined, color: palette.saffron),
-            title: Text(l10n.observanceEveReminder),
-            subtitle: Text(l10n.observanceEveReminderHint),
-            value: settings.observanceEveReminder,
-            onChanged: (enabled) async {
-              await ref
-                  .read(settingsProvider.notifier)
-                  .setObservanceEveReminder(enabled);
-              await reschedule();
-            },
-          ),
-        ],
-        for (final observance in upcoming)
-          ListTile(
-            dense: true,
-            leading: Icon(Icons.event_outlined, color: palette.tertiaryText),
-            title: Text(observanceName(l10n, observance)),
-            subtitle: Text(observanceDates(context, observance)),
-          ),
-      ],
-    );
-  }
 }
 
 class _ReminderRow extends ConsumerWidget {

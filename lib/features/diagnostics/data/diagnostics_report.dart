@@ -64,7 +64,8 @@ class DiagnosticsReport {
       'Settings: theme ${s.themeId.name}, haptics ${_onOff(s.hapticsEnabled)}, '
           'sound ${_onOff(s.soundEnabled)}, buttons ${_onOff(s.hardwareKeyCounting)}, '
           'marker ${s.beadMarkerInterval}, grace ${_onOff(s.graceDaysEnabled)}, '
-          'festival reminders ${_onOff(s.festivalReminders)}, '
+          'panchang reminders ${_onOff(s.dateReminders)}, '
+          'festival reminders ${_onOff(s.festivalDateReminders)}, '
           'mala ${s.malaStyle.name}, background ${s.background.name}',
       '',
       '--- This session (${recent.length}) ---',

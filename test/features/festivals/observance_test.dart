@@ -149,47 +149,8 @@ void main() {
       expect(notifications.synced, isEmpty);
     });
 
-    test('the next observances are scheduled once, at 6 am', () async {
-      final settings = container.read(settingsProvider.notifier);
-      await settings.setFestivalReminders(true);
-      await settings.setObservanceEveReminder(false);
-      await reschedule();
-
-      final first = notifications.synced.first;
-      expect(
-        notifications.synced,
-        hasLength(RemindersController.observancesAhead),
-      );
-      expect(first.title, 'Indira Ekadashi');
-      expect(first.body, contains('Indira Ekadashi'));
-      expect(first.date, DateTime(2026, 10, 6));
-      expect((first.hour, first.minute), (6, 0));
-      expect(
-        notifications.synced.map((r) => r.id).toSet(),
-        hasLength(notifications.synced.length),
-        reason: 'ids never collide',
-      );
-    });
-
-    test('the evening before is on unless switched off', () async {
-      await container
-          .read(settingsProvider.notifier)
-          .setFestivalReminders(true);
-      await reschedule();
-
-      expect(
-        notifications.synced
-            .where((r) => r.title == 'Indira Ekadashi')
-            .map((r) => r.date),
-        [DateTime(2026, 10, 5), DateTime(2026, 10, 6)],
-      );
-    });
-
-    test('come at the chosen time, and the evening before if asked', () async {
-      final settings = container.read(settingsProvider.notifier);
-      await settings.setFestivalReminders(true);
-      await settings.setObservanceReminderMinutes(5 * 60 + 30);
-      await settings.setObservanceEveReminder(true);
+    test('each date rings the evening before and on the morning', () async {
+      await container.read(settingsProvider.notifier).setDateReminders(true);
       await reschedule();
 
       final indira = notifications.synced
@@ -201,7 +162,9 @@ void main() {
       expect((eve.hour, eve.minute), (19, 0));
       expect(eve.body, startsWith('Tomorrow is Indira Ekadashi'));
       expect(day.date, DateTime(2026, 10, 6));
-      expect((day.hour, day.minute), (5, 30));
+      expect((day.hour, day.minute), (6, 0));
+      expect(day.body, contains('Indira Ekadashi'));
+
       expect(
         notifications.synced,
         hasLength(RemindersController.observancesAhead * 2),
@@ -210,6 +173,83 @@ void main() {
         notifications.synced.map((r) => r.id).toSet(),
         hasLength(notifications.synced.length),
         reason: 'ids never collide',
+      );
+    });
+
+    test('the monthly vrat days are reminded too', () async {
+      await container.read(settingsProvider.notifier).setDateReminders(true);
+      await reschedule();
+
+      final titles = notifications.synced.map((r) => r.title).toSet();
+      expect(titles, contains('Amavasya'));
+      expect(titles, contains('Sankashti Chaturthi'));
+    });
+
+    test('festivals have their own switch', () async {
+      final settings = container.read(settingsProvider.notifier);
+      await settings.setDateReminders(true);
+      await settings.setFestivalDateReminders(false);
+      await reschedule();
+      final titles = notifications.synced.map((r) => r.title).join('|');
+      expect(titles, isNot(contains('Navratri')));
+
+      await settings.setDateReminders(false);
+      await settings.setFestivalDateReminders(true);
+      await reschedule();
+      expect(
+        notifications.synced.map((r) => r.title),
+        everyElement(isNot(contains('Ekadashi'))),
+      );
+      expect(
+        notifications.synced.map((r) => r.title).join('|'),
+        contains('Navratri'),
+      );
+    });
+
+    test('two observances on one day share one note', () async {
+      await container.read(settingsProvider.notifier).setDateReminders(true);
+      await reschedule();
+
+      // Pradosh and Masik Shivaratri both fall on 8 October 2026.
+      final morning = notifications.synced
+          .where((r) => r.date == DateTime(2026, 10, 8))
+          .toList();
+      expect(morning, hasLength(1));
+      expect(morning.single.title, 'Pradosh Vrat · Masik Shivaratri');
+    });
+  });
+
+  group('the monthly vrat days', () {
+    const calendar = ObservanceCalendar();
+
+    test('are in the calendar for every month', () {
+      for (final kind in [
+        ObservanceKind.purnima,
+        ObservanceKind.amavasya,
+        ObservanceKind.sankashti,
+        ObservanceKind.shivaratri,
+      ]) {
+        final days = calendar.all.where((o) => o.kind == kind).toList();
+        // October 2026 to December 2028 is 27 months; a few Purnimas,
+        // Amavasyas and Shivaratris are named festivals instead.
+        expect(days.length, inInclusiveRange(18, 28), reason: '$kind');
+      }
+      final pradosh = calendar.all.where(
+        (o) => o.kind == ObservanceKind.pradosh,
+      );
+      expect(pradosh.length, inInclusiveRange(52, 56));
+    });
+
+    test('a named festival is not listed twice', () {
+      expect(
+        calendar.on('2027-03-06').map((o) => o.id),
+        isNot(contains('shivaratri')),
+        reason: 'Maha Shivaratri',
+      );
+      expect(
+        calendar.on('2027-07-18').map((o) => o.id),
+        isNot(contains('purnima')),
+        reason: 'Guru Purnima',
       );
     });
   });

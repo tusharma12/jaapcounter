@@ -17,7 +17,6 @@ import '../../mantras/presentation/mantra_controllers.dart';
 import '../../reminders/presentation/reminder_controllers.dart';
 import '../../sadhana/presentation/sadhana_controllers.dart';
 import '../../settings/presentation/settings_controller.dart';
-import '../../stories/presentation/story_controllers.dart';
 import '../data/backup_service.dart';
 import 'backup_controllers.dart';
 
@@ -100,7 +99,6 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     ref.invalidate(mantraListProvider);
     ref.invalidate(activeSadhanaProvider);
     ref.invalidate(remindersProvider);
-    ref.invalidate(favouriteStoriesProvider);
     ref.invalidate(jaapControllerProvider);
     ref.read(ledgerRevisionProvider.notifier).bump();
   }

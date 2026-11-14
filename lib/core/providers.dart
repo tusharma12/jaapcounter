@@ -6,7 +6,6 @@ import '../features/jaap/data/jaap_repository.dart';
 import '../features/mantras/data/mantra_repository.dart';
 import '../features/reminders/data/reminder_repository.dart';
 import '../features/sadhana/data/sadhana_repository.dart';
-import '../features/stories/data/story_repository.dart';
 import 'services/analytics_service.dart';
 import 'services/dictation_service.dart';
 import 'services/lock_screen_counter_service.dart';
@@ -16,7 +15,6 @@ import 'services/review_prompt_service.dart';
 import 'services/notification_service.dart';
 import 'services/settings_service.dart';
 import 'services/shortcut_service.dart';
-import 'services/speech_service.dart';
 import 'services/user_music_store.dart';
 import 'services/widget_service.dart';
 import 'utils/day_key.dart';
@@ -70,20 +68,9 @@ final reminderRepositoryProvider = Provider<ReminderRepository>(
   (ref) => ReminderRepository(ref.watch(databaseProvider)),
 );
 
-final storyRepositoryProvider = Provider<StoryRepository>(
-  (ref) => StoryRepository(),
-);
-
 final notificationServiceProvider = Provider<NotificationService>(
   (ref) => NotificationService(),
 );
-
-/// Story read-aloud; one instance, so only one story speaks at a time.
-final speechServiceProvider = Provider<SpeechService>((ref) {
-  final service = SpeechService();
-  ref.onDispose(service.stop);
-  return service;
-});
 
 final widgetServiceProvider = Provider<WidgetService>((ref) => WidgetService());
 
@@ -108,9 +95,8 @@ final reviewPromptProvider = Provider<ReviewPromptService>(
   (ref) => ReviewPromptService(
     prefs: ref.watch(sharedPreferencesProvider),
     repository: ref.watch(jaapRepositoryProvider),
-    onAsked: (times) => ref.read(analyticsProvider).reviewPromptShown(
-      times: times,
-    ),
+    onAsked: (times) =>
+        ref.read(analyticsProvider).reviewPromptShown(times: times),
   ),
 );
 

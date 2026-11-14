@@ -26,6 +26,16 @@ abstract final class AppConstants {
   static const String privacyPolicyUrl =
       'https://jaapmitra.codivolabs.com/privacy';
   static const String termsUrl = 'https://jaapmitra.codivolabs.com/terms';
+
+  /// Where to follow the app and its developer.
+  static const String instagramUrl = 'https://www.instagram.com/jaapmitra.app/';
+  static const String instagramHandle = '@jaapmitra.app';
+  static const String facebookUrl = 'https://www.facebook.com/jaapmitra.app';
+  static const String facebookHandle = 'jaapmitra.app';
+  static const String websiteUrl = 'https://jaapmitra.codivolabs.com/';
+  static const String websiteHandle = 'jaapmitra.codivolabs.com';
+  static const String developerUrl = 'https://codivolabs.com/';
+  static const String developerHandle = 'codivolabs.com';
   static const String androidStoreUrl =
       'https://play.google.com/store/apps/details?id=com.naamjapcounter.smaran';
   static const String iosStoreUrl =

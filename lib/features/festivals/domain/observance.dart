@@ -11,6 +11,24 @@ enum ObservanceKind {
 
   /// A sacred month, such as Shravan or Kartik.
   period,
+
+  /// The full moon, once a month.
+  purnima,
+
+  /// The new moon, once a month.
+  amavasya,
+
+  /// Trayodashi evening, twice a month: a vrat for Shiva.
+  pradosh,
+
+  /// Krishna Chaturthi, once a month: a vrat for Ganesha.
+  sankashti,
+
+  /// Krishna Chaturdashi night, once a month.
+  shivaratri;
+
+  /// The monthly vrat days, as opposed to Ekadashi and the festivals.
+  bool get isMonthlyVrat => index >= purnima.index;
 }
 
 /// A day, or a run of days, in the observance calendar.

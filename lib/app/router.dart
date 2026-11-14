@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -12,13 +13,14 @@ import '../features/meditation/presentation/blackout_screen.dart';
 import '../features/meditation/presentation/meditation_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/festivals/presentation/festivals_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
+import '../features/support/data/demo_purchase_gateway.dart';
+import '../features/support/presentation/support_screen.dart';
 import '../features/sadhana/presentation/sadhana_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../features/settings/presentation/settings_screen.dart';
-import '../features/stories/presentation/stories_screen.dart';
-import '../features/stories/presentation/story_screen.dart';
 import 'app_shell.dart';
 import '../features/progress/presentation/year_review_screen.dart';
 
@@ -27,10 +29,12 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final router = GoRouter(
     navigatorKey: rootKey,
-    initialLocation: '/jaap',
+    // The demo store opens straight on Support, for its review screenshot.
+    initialLocation: kDebugMode && supportDemo ? '/support' : '/jaap',
     // Read, not watch: the router is built once, and the check runs on every
     // navigation, so a completed onboarding takes effect without rebuilding it.
     redirect: (context, state) {
+      if (kDebugMode && supportDemo) return null;
       final onboarded = ref.read(settingsProvider).onboardingComplete;
       final atOnboarding = state.matchedLocation == '/onboarding';
       if (!onboarded && !atOnboarding) return '/onboarding';
@@ -68,6 +72,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/reminders',
         parentNavigatorKey: rootKey,
         builder: (context, state) => const RemindersScreen(),
+      ),
+      GoRoute(
+        path: '/festivals',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const FestivalsScreen(),
+      ),
+      GoRoute(
+        path: '/support',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const SupportScreen(),
       ),
       GoRoute(
         path: '/backup',
@@ -108,19 +122,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/stories',
-                builder: (context, state) => const StoriesScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'favourites',
-                    builder: (context, state) => const FavouriteStoriesScreen(),
-                  ),
-                  GoRoute(
-                    path: ':storyId',
-                    builder: (context, state) =>
-                        StoryScreen(storyId: state.pathParameters['storyId']!),
-                  ),
-                ],
+                path: '/dates',
+                builder: (context, state) => const FestivalsScreen(),
               ),
             ],
           ),
@@ -147,7 +150,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 
-  // Each screen once per visit, by its route pattern (`/stories/:storyId`),
+  // Each screen once per visit, by its route pattern (`/settings/:section`),
   // so no story or setting id is ever sent.
   String? lastScreen;
   void reportScreen() {

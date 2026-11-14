@@ -81,7 +81,6 @@ class BackupService {
       'sadhanas': sadhanas,
       'sessions': sessions,
       'reminders': reminders,
-      'favouriteStories': _settings.favouriteStoryIds(),
       'settings': _settings.read().toJson(),
     };
   }
@@ -166,11 +165,6 @@ class BackupService {
         AppSettings.fromJson(restoredSettings, fallback: _settings.read()),
       );
     }
-
-    final favourites = (data['favouriteStories'] as List<Object?>? ?? const [])
-        .map((id) => id.toString())
-        .toList();
-    await _settings.setFavouriteStoryIds(favourites);
 
     final jaap = entries.fold<int>(0, (sum, entry) => sum + entry.count);
     AppLogger.i('Restored ${entries.length} entries ($jaap Jaap)');

@@ -6,6 +6,7 @@ import 'package:japmala/features/jaap/presentation/counter_prefs.dart';
 import 'package:japmala/features/jaap/presentation/widgets/falling_mantra.dart';
 import 'package:japmala/features/settings/domain/mala_style.dart';
 import 'package:japmala/features/jaap/presentation/jaap_controller.dart';
+import 'package:japmala/features/meditation/presentation/music_sheet.dart';
 import 'package:japmala/features/meditation/presentation/music_playback.dart';
 import 'package:japmala/features/jaap/presentation/jaap_screen.dart';
 import 'package:japmala/features/jaap/presentation/widgets/mala_complete_overlay.dart';
@@ -205,27 +206,35 @@ void main() {
   ) async {
     await pumpJaap(tester);
 
-    expect(find.byIcon(Icons.self_improvement_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.dark_mode_outlined), findsNothing);
+    // The main actions are labelled pills under the top bar.
+    for (final label in ['Auto Jaap', 'Music', 'Blackout', 'Meditate']) {
+      expect(find.text(label), findsOneWidget, reason: '$label pill');
+    }
 
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
 
-    // What is used while chanting stays; looks that are set once are in
-    // onboarding and Settings.
+    // The menu is an action sheet with only what the pills do not cover.
     for (final label in [
-      'Auto Jaap',
-      'Play music',
       'Start session',
-      'Meditation mode',
-      'Blackout mode',
-      'Add count manually',
-      'Reset current mala',
+      'Choose music',
+      'Set daily goal',
+      "Reset today's mala",
       'My Mantras',
       'My Sadhana',
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
+    // Everything the pills already do is not repeated in the menu.
+    for (final label in [
+      'Play music',
+      'Meditation mode',
+      'Blackout mode',
+      'Add count manually',
+    ]) {
+      expect(find.text(label), findsNothing, reason: '$label is a pill');
+    }
+    expect(find.text('Auto Jaap'), findsOneWidget, reason: 'the pill only');
     for (final label in [
       'Falling mantra',
       'Hide mantra',
@@ -250,31 +259,35 @@ void main() {
     expect(find.byTooltip('Play music'), findsOneWidget);
   });
 
-  testWidgets('the menu plays and stops music directly', (tester) async {
+  testWidgets('the menu opens the music list', (tester) async {
     await pumpJaap(tester);
-    final music = container.read(musicPlaybackProvider.notifier);
 
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play music'));
+    await tester.tap(find.text('Choose music'));
     await tester.pumpAndSettle();
-    expect(container.read(musicPlaybackProvider).playing, isTrue);
+
+    expect(find.byType(MusicSheet), findsOneWidget);
+  });
+
+  testWidgets('the menu sets the daily goal', (tester) async {
+    await pumpJaap(tester);
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Set daily goal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('11 malas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(settingsProvider).fallbackDailyGoal, 1188);
     expect(
-      container.read(musicPlaybackProvider).selectedId,
-      isNotNull,
-      reason: 'the first sound plays when none was chosen yet',
+      container.read(jaapControllerProvider).value!.dailyGoal,
+      1188,
+      reason: 'the counter follows it at once',
     );
-
-    await tester.tap(find.byIcon(Icons.menu_rounded));
-    await tester.pumpAndSettle();
-    expect(find.text('Stop music'), findsOneWidget);
-    expect(find.text('Play music'), findsNothing);
-    await tester.tap(find.text('Stop music'));
-    await tester.pumpAndSettle();
-    expect(container.read(musicPlaybackProvider).playing, isFalse);
-    // The sound stays chosen, so Play brings it back.
-    expect(container.read(musicPlaybackProvider).selectedId, isNotNull);
-    await music.stop();
   });
 
   group('counting with buttons', () {

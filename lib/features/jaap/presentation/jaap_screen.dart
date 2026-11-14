@@ -18,11 +18,13 @@ import '../../../l10n/app_localizations.dart';
 import '../../mantras/presentation/mantra_editor_sheet.dart';
 import '../../mantras/domain/mantra_names.dart';
 import '../../mantras/presentation/mantras_screen.dart';
+import '../../sadhana/presentation/daily_goal_picker.dart';
 import '../../sadhana/presentation/sadhana_controllers.dart';
 import '../../settings/domain/mala_style.dart';
 import '../../settings/presentation/appearance_sheets.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../meditation/presentation/music_playback.dart';
+import '../../meditation/presentation/music_sheet.dart';
 import 'auto_jaap_actions.dart';
 import 'auto_jaap_controller.dart';
 import 'counter_prefs.dart';
@@ -162,6 +164,20 @@ class _JaapScreenState extends ConsumerState<JaapScreen> {
     await ref.read(jaapControllerProvider.notifier).addManualCount(amount);
   }
 
+  /// The music list: the bundled sounds and the user's own. A pick plays at
+  /// once, so the Music pill then stops and starts it.
+  Future<void> _chooseMusic() {
+    final notifier = ref.read(musicPlaybackProvider.notifier);
+    return showAppSheet<void>(
+      context,
+      builder: (_) => MusicSheet(
+        selected: () => ref.read(musicPlaybackProvider).selectedId,
+        playing: () => ref.read(musicPlaybackProvider).playing,
+        onChoose: (id, {required play}) => notifier.choose(id, play: play),
+      ),
+    );
+  }
+
   Future<void> _resetMala() async {
     final l10n = AppL10n.of(context);
     final confirmed = await confirm(
@@ -205,6 +221,10 @@ class _JaapScreenState extends ConsumerState<JaapScreen> {
         await context.push('/blackout');
       case _MenuAction.addCount:
         await _addManualCount(state);
+      case _MenuAction.chooseMusic:
+        await _chooseMusic();
+      case _MenuAction.dailyGoal:
+        await editDailyGoal(context, ref, malaSize: state.mantra.malaSize);
       case _MenuAction.resetMala:
         await _resetMala();
       case _MenuAction.mantras:
@@ -302,6 +322,8 @@ enum _MenuAction {
   meditation,
   blackout,
   addCount,
+  chooseMusic,
+  dailyGoal,
   resetMala,
   mantras,
   sadhana,
@@ -352,7 +374,8 @@ class _CounterBody extends StatelessWidget {
           ),
         Column(
           children: [
-            _TopBar(state: state, autoRunning: autoRunning, onMenu: onMenu),
+            _TopBar(state: state, onMenu: onMenu),
+            _ActionPills(autoRunning: autoRunning, onMenu: onMenu),
             Expanded(
               child: Semantics(
                 button: true,
@@ -509,15 +532,164 @@ class _CounterBody extends StatelessWidget {
   }
 }
 
-class _TopBar extends ConsumerWidget {
-  const _TopBar({
-    required this.state,
-    required this.autoRunning,
-    required this.onMenu,
+/// The counter's main actions as labelled pills under the top bar, so a new
+/// user can read what each one does instead of guessing at an icon. The row
+/// scrolls sideways if the phone is too narrow for all of them.
+class _ActionPills extends ConsumerWidget {
+  const _ActionPills({required this.autoRunning, required this.onMenu});
+
+  final bool autoRunning;
+  final ValueChanged<_MenuAction> onMenu;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final musicPlaying = ref.watch(
+      musicPlaybackProvider.select((m) => m.playing),
+    );
+
+    final pills = [
+      _ActionPill(
+        key: const ValueKey('counter-auto-jaap'),
+        icon: autoRunning
+            ? Icons.pause_circle_outline_rounded
+            : Icons.play_circle_outline_rounded,
+        label: l10n.autoJaap,
+        tooltip: autoRunning ? l10n.autoJaapStopAction : l10n.autoJaap,
+        active: autoRunning,
+        onTap: () => onMenu(_MenuAction.autoJaap),
+      ),
+      _ActionPill(
+        key: const ValueKey('counter-music'),
+        icon: musicPlaying
+            ? Icons.music_note_rounded
+            : Icons.music_off_outlined,
+        label: l10n.music,
+        tooltip: musicPlaying ? l10n.stopMusic : l10n.playMusic,
+        active: musicPlaying,
+        onTap: () => onMenu(_MenuAction.music),
+      ),
+      _ActionPill(
+        key: const ValueKey('counter-blackout'),
+        icon: Icons.dark_mode_outlined,
+        label: l10n.blackout,
+        tooltip: l10n.blackoutMode,
+        onTap: () => onMenu(_MenuAction.blackout),
+      ),
+      _ActionPill(
+        key: const ValueKey('counter-meditation'),
+        icon: Icons.self_improvement_rounded,
+        label: l10n.meditate,
+        tooltip: l10n.meditationMode,
+        onTap: () => onMenu(_MenuAction.meditation),
+      ),
+    ];
+
+    // Four equal pills share the row, so none is ever hidden off the edge.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Insets.page),
+      child: Row(
+        children: [
+          for (var i = 0; i < pills.length; i++) ...[
+            if (i > 0) const SizedBox(width: Insets.xs),
+            Expanded(child: pills[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ActionPill extends StatelessWidget {
+  const _ActionPill({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.tooltip,
+    this.active = false,
+    this.iconOnly = false,
+    super.key,
   });
 
+  final IconData icon;
+  final String label;
+  final String? tooltip;
+
+  /// Shows only the icon; the label stays as the tooltip and for screen
+  /// readers. For tight spots such as large text.
+  final bool iconOnly;
+
+  /// Lit in saffron while the action is running (auto Jaap, music).
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Tooltip(
+      message: tooltip ?? label,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const StadiumBorder(),
+          // The pill is drawn 32 high but the touch area is the full 48.
+          child: SizedBox(
+            height: 48,
+            width: iconOnly ? 48 : null,
+            child: Center(
+              child: Container(
+                height: 32,
+                padding: const EdgeInsets.symmetric(horizontal: Insets.sm),
+                alignment: Alignment.center,
+                decoration: ShapeDecoration(
+                  color: active ? palette.softSaffron : palette.card,
+                  shape: StadiumBorder(
+                    side: BorderSide(
+                      color: active ? palette.saffron : palette.divider,
+                    ),
+                  ),
+                ),
+                // A long word in a small language shrinks to fit its pill.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        icon,
+                        size: 14,
+                        color: active ? palette.saffron : palette.primaryText,
+                      ),
+                      if (!iconOnly) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: palette.primaryText,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopBar extends ConsumerWidget {
+  const _TopBar({required this.state, required this.onMenu});
+
   final JaapState state;
-  final bool autoRunning;
   final ValueChanged<_MenuAction> onMenu;
 
   @override
@@ -525,17 +697,11 @@ class _TopBar extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final palette = context.palette;
     final streak = ref.watch(streakProvider).value?.current ?? 0;
-    final musicPlaying = ref.watch(
-      musicPlaybackProvider.select((m) => m.playing),
-    );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Insets.sm,
-        Insets.sm,
-        Insets.xs,
-        Insets.sm,
-      ),
+      // No padding above or below: the buttons are already a full touch
+      // target tall, which is all the room the bar needs.
+      padding: const EdgeInsets.only(left: Insets.sm, right: Insets.xs),
       child: Row(
         children: [
           Expanded(
@@ -545,117 +711,88 @@ class _TopBar extends ConsumerWidget {
             ),
           ),
           _StreakChip(days: streak),
-          IconButton(
-            key: const ValueKey('counter-auto-jaap'),
-            onPressed: () => onMenu(_MenuAction.autoJaap),
-            tooltip: autoRunning ? l10n.autoJaapStopAction : l10n.autoJaap,
-            icon: Icon(
-              autoRunning
-                  ? Icons.pause_circle_outline_rounded
-                  : Icons.play_circle_outline_rounded,
+          const SizedBox(width: Insets.xs),
+          IntrinsicWidth(
+            child: _ActionPill(
+              key: const ValueKey('counter-add-count'),
+              icon: Icons.add_rounded,
+              label: l10n.addCount,
+              // With large text there is no room for the word.
+              iconOnly: MediaQuery.textScalerOf(context).scale(1) > 1.3,
+              tooltip: l10n.addCountManually,
+              onTap: () => onMenu(_MenuAction.addCount),
             ),
-            color: autoRunning ? palette.saffron : palette.secondaryText,
           ),
           IconButton(
-            key: const ValueKey('counter-music'),
-            onPressed: () => onMenu(_MenuAction.music),
-            tooltip: musicPlaying ? l10n.stopMusic : l10n.playMusic,
-            icon: Icon(
-              musicPlaying
-                  ? Icons.music_note_rounded
-                  : Icons.music_off_outlined,
-            ),
-            color: musicPlaying ? palette.saffron : palette.secondaryText,
-          ),
-          IconButton(
-            key: const ValueKey('counter-meditation'),
-            onPressed: () => onMenu(_MenuAction.meditation),
-            tooltip: l10n.meditationMode,
-            icon: const Icon(Icons.self_improvement_rounded),
-            color: palette.secondaryText,
-          ),
-          PopupMenuButton<_MenuAction>(
             tooltip: l10n.menu,
             icon: Icon(Icons.menu_rounded, color: palette.primaryText),
-            position: PopupMenuPosition.under,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Radii.lg),
-            ),
-            onSelected: onMenu,
-            itemBuilder: (context) => [
-              _item(
-                _MenuAction.autoJaap,
-                autoRunning
-                    ? Icons.pause_circle_outline_rounded
-                    : Icons.play_circle_outline_rounded,
-                autoRunning ? l10n.autoJaapStopAction : l10n.autoJaap,
-              ),
-              _item(
-                _MenuAction.music,
-                musicPlaying
-                    ? Icons.music_off_outlined
-                    : Icons.music_note_rounded,
-                musicPlaying ? l10n.stopMusic : l10n.playMusic,
-              ),
-              _item(
-                _MenuAction.session,
-                state.sessionRunning
-                    ? Icons.stop_circle_outlined
-                    : Icons.timer_outlined,
-                state.sessionRunning ? l10n.endSession : l10n.startSession,
-              ),
-              _item(
-                _MenuAction.meditation,
-                Icons.self_improvement_rounded,
-                l10n.meditationMode,
-              ),
-              _item(
-                _MenuAction.blackout,
-                Icons.dark_mode_outlined,
-                l10n.blackoutMode,
-              ),
-              _item(
-                _MenuAction.addCount,
-                Icons.add_box_outlined,
-                l10n.addCountManually,
-              ),
-              _item(
-                _MenuAction.resetMala,
-                Icons.refresh_rounded,
-                l10n.resetCurrentMala,
-              ),
-              const PopupMenuDivider(),
-              _item(
-                _MenuAction.mantras,
-                Icons.format_list_bulleted_rounded,
-                l10n.myMantras,
-              ),
-              _item(
-                _MenuAction.sadhana,
-                Icons.auto_awesome_outlined,
-                l10n.mySadhana,
-              ),
-            ],
+            onPressed: () => _openMenu(context),
           ),
         ],
       ),
     );
   }
 
-  static PopupMenuItem<_MenuAction> _item(
-    _MenuAction value,
-    IconData icon,
-    String label,
-  ) {
-    return PopupMenuItem<_MenuAction>(
-      value: value,
-      child: Row(
-        children: [
-          Icon(icon, size: 22),
-          const SizedBox(width: Insets.md),
-          Flexible(child: Text(label)),
-        ],
-      ),
+  /// What the pills do not cover, as an action sheet.
+  Future<void> _openMenu(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    return showAppSheet<void>(
+      context,
+      builder: (sheetContext) {
+        Widget tile(IconData icon, String label, _MenuAction action) {
+          return ListTile(
+            leading: Icon(icon),
+            title: Text(label),
+            onTap: () {
+              Navigator.of(sheetContext).pop();
+              onMenu(action);
+            },
+          );
+        }
+
+        return SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              tile(
+                state.sessionRunning
+                    ? Icons.stop_circle_outlined
+                    : Icons.timer_outlined,
+                state.sessionRunning ? l10n.endSession : l10n.startSession,
+                _MenuAction.session,
+              ),
+              tile(
+                Icons.library_music_outlined,
+                l10n.chooseMusic,
+                _MenuAction.chooseMusic,
+              ),
+              tile(
+                Icons.flag_outlined,
+                l10n.setDailyGoal,
+                _MenuAction.dailyGoal,
+              ),
+              tile(
+                Icons.refresh_rounded,
+                l10n.resetCurrentMala,
+                _MenuAction.resetMala,
+              ),
+              const Divider(height: 1),
+              tile(
+                Icons.format_list_bulleted_rounded,
+                l10n.myMantras,
+                _MenuAction.mantras,
+              ),
+              tile(
+                Icons.auto_awesome_outlined,
+                l10n.mySadhana,
+                _MenuAction.sadhana,
+              ),
+              const SizedBox(height: Insets.lg),
+            ],
+          ),
+        );
+      },
     );
   }
 }

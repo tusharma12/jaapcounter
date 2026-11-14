@@ -127,6 +127,18 @@ abstract class AppL10n {
   /// **'Bhakti Ka Sathi, Har Din'**
   String get tagline;
 
+  /// No description provided for @brandName.
+  ///
+  /// In en, this message translates to:
+  /// **'JaapMitra'**
+  String get brandName;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhakti Ka Sathi'**
+  String get brandTagline;
+
   /// No description provided for @navJaap.
   ///
   /// In en, this message translates to:
@@ -144,6 +156,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Stories'**
   String get navStories;
+
+  /// No description provided for @navDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Festival Dates'**
+  String get navDates;
 
   /// No description provided for @navSettings.
   ///
@@ -268,7 +286,7 @@ abstract class AppL10n {
   /// No description provided for @resetCurrentMala.
   ///
   /// In en, this message translates to:
-  /// **'Reset current mala'**
+  /// **'Reset today\'s mala'**
   String get resetCurrentMala;
 
   /// No description provided for @resetCurrentMalaBody.
@@ -1132,7 +1150,7 @@ abstract class AppL10n {
   /// No description provided for @onbLookTitle.
   ///
   /// In en, this message translates to:
-  /// **'Make it yours'**
+  /// **'Customizations make it easy'**
   String get onbLookTitle;
 
   /// No description provided for @onbLookBody.
@@ -1176,6 +1194,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Blackout'**
   String get blackout;
+
+  /// No description provided for @meditate.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate'**
+  String get meditate;
 
   /// No description provided for @timer.
   ///
@@ -1278,6 +1302,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Music'**
   String get music;
+
+  /// No description provided for @chooseMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose music'**
+  String get chooseMusic;
 
   /// No description provided for @playMusic.
   ///
@@ -1410,6 +1440,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Choose Theme'**
   String get chooseTheme;
+
+  /// No description provided for @seeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get seeMore;
 
   /// No description provided for @themeAuto.
   ///
@@ -1771,6 +1807,42 @@ abstract class AppL10n {
   /// **'Malas a day'**
   String get malasPerDay;
 
+  /// No description provided for @goalBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get goalBeginner;
+
+  /// No description provided for @goalSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get goalSteady;
+
+  /// No description provided for @goalTraditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional'**
+  String get goalTraditional;
+
+  /// No description provided for @goalDevoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Devoted'**
+  String get goalDevoted;
+
+  /// No description provided for @customGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom goal'**
+  String get customGoal;
+
+  /// No description provided for @setJaapCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a Jaap count instead'**
+  String get setJaapCount;
+
   /// No description provided for @goalMalasPerDay.
   ///
   /// In en, this message translates to:
@@ -1800,6 +1872,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Start small: a steady practice matters more than a big number. You can change it any time.'**
   String get onbGoalBody;
+
+  /// No description provided for @onbRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get onbRemindersTitle;
+
+  /// No description provided for @onbRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge to chant each day, and a note before Ekadashi and festivals.'**
+  String get onbRemindersBody;
 
   /// No description provided for @shareProgress.
   ///
@@ -2086,7 +2170,7 @@ abstract class AppL10n {
   /// No description provided for @festivalName.
   ///
   /// In en, this message translates to:
-  /// **'{name, select, sharadNavratri{Sharad Navratri} chaitraNavratri{Chaitra Navratri} dussehra{Dussehra} diwali{Diwali} kartikMonth{Kartik month} kartikPurnima{Kartik Purnima} guruNanakJayanti{Guru Nanak Jayanti} makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ramNavami{Ram Navami} mahavirJayanti{Mahavir Jayanti} hanumanJayanti{Hanuman Jayanti} guruPurnima{Guru Purnima} shravanMonth{Shravan month} rakshaBandhan{Raksha Bandhan} krishnaJanmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} other{Festival}}'**
+  /// **'{name, select, sharadNavratri{Sharad Navratri} chaitraNavratri{Chaitra Navratri} dussehra{Dussehra} diwali{Diwali} kartikMonth{Kartik month} kartikPurnima{Kartik Purnima} guruNanakJayanti{Guru Nanak Jayanti} makarSankranti{Makar Sankranti} vasantPanchami{Vasant Panchami} mahaShivaratri{Maha Shivaratri} holi{Holi} ramNavami{Ram Navami} mahavirJayanti{Mahavir Jayanti} hanumanJayanti{Hanuman Jayanti} guruPurnima{Guru Purnima} shravanMonth{Shravan month} rakshaBandhan{Raksha Bandhan} krishnaJanmashtami{Krishna Janmashtami} ganeshChaturthi{Ganesh Chaturthi} karvaChauth{Karva Chauth} ahoiAshtami{Ahoi Ashtami} dhanteras{Dhanteras} narakChaturdashi{Chhoti Diwali} govardhanPuja{Govardhan Puja} bhaiDooj{Bhai Dooj} chhathPuja{Chhath Puja} sharadPurnima{Sharad Purnima} durgaAshtami{Durga Ashtami} devDiwali{Dev Diwali} gitaJayanti{Gita Jayanti} dattatreyaJayanti{Dattatreya Jayanti} lohri{Lohri} pongal{Pongal} maghBihu{Magh Bihu} guruGobindSinghJayanti{Guru Gobind Singh Jayanti} guruRavidasJayanti{Guru Ravidas Jayanti} holikaDahan{Holika Dahan} ugadi{Ugadi / Gudi Padwa} baisakhi{Baisakhi} vishu{Vishu} akshayaTritiya{Akshaya Tritiya} parashuramaJayanti{Parashurama Jayanti} sitaNavami{Sita Navami} narasimhaJayanti{Narasimha Jayanti} buddhaPurnima{Buddha Purnima} vatSavitri{Vat Savitri} gangaDussehra{Ganga Dussehra} rathYatra{Rath Yatra} hariyaliTeej{Hariyali Teej} nagPanchami{Nag Panchami} hartalikaTeej{Hartalika Teej} radhaAshtami{Radha Ashtami} anantChaturdashi{Anant Chaturdashi} onam{Onam} pitruAmavasya{Sarva Pitru Amavasya} christmas{Christmas} goodFriday{Good Friday} easter{Easter} eidAlFitr{Eid al-Fitr} eidAlAdha{Eid al-Adha} muharram{Muharram} miladUnNabi{Milad un-Nabi} parsiNewYear{Parsi New Year} republicDay{Republic Day} independenceDay{Independence Day} gandhiJayanti{Gandhi Jayanti} other{Festival}}'**
   String festivalName(String name);
 
   /// No description provided for @sankalpBegins.
@@ -2152,14 +2236,104 @@ abstract class AppL10n {
   /// No description provided for @festivalReminders.
   ///
   /// In en, this message translates to:
-  /// **'Ekadashi and festival reminders'**
+  /// **'Festival reminder'**
   String get festivalReminders;
 
   /// No description provided for @festivalRemindersHint.
   ///
   /// In en, this message translates to:
-  /// **'A note on the morning of Ekadashi and festival days'**
+  /// **'Diwali, Navratri and other festivals: the evening before and on the morning'**
   String get festivalRemindersHint;
+
+  /// No description provided for @vratPurnima.
+  ///
+  /// In en, this message translates to:
+  /// **'Purnima'**
+  String get vratPurnima;
+
+  /// No description provided for @vratAmavasya.
+  ///
+  /// In en, this message translates to:
+  /// **'Amavasya'**
+  String get vratAmavasya;
+
+  /// No description provided for @vratPradosh.
+  ///
+  /// In en, this message translates to:
+  /// **'Pradosh Vrat'**
+  String get vratPradosh;
+
+  /// No description provided for @vratSankashti.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankashti Chaturthi'**
+  String get vratSankashti;
+
+  /// No description provided for @vratShivaratri.
+  ///
+  /// In en, this message translates to:
+  /// **'Masik Shivaratri'**
+  String get vratShivaratri;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get filterLabel;
+
+  /// No description provided for @filterEkadashi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi'**
+  String get filterEkadashi;
+
+  /// No description provided for @filterFestivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals'**
+  String get filterFestivals;
+
+  /// No description provided for @dateReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang reminders'**
+  String get dateReminders;
+
+  /// No description provided for @dateRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang is the Hindu calendar. A note the evening before and on the morning of Ekadashi, Purnima, Amavasya, Pradosh and more.'**
+  String get dateRemindersHint;
+
+  /// No description provided for @ekadashiReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi reminder'**
+  String get ekadashiReminders;
+
+  /// No description provided for @ekadashiRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A note on each Ekadashi, twice a month'**
+  String get ekadashiRemindersHint;
+
+  /// No description provided for @dailyJaapReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Jaap reminder'**
+  String get dailyJaapReminder;
+
+  /// No description provided for @playMusicWhileChanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Play music while chanting'**
+  String get playMusicWhileChanting;
 
   /// No description provided for @festivalNotificationBody.
   ///
@@ -2232,6 +2406,240 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No mail app found. Try sharing it as a file.'**
   String get diagnosticsNoMail;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the developer'**
+  String get supportTitle;
+
+  /// No description provided for @supportRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep JaapMitra free for everyone'**
+  String get supportRowHint;
+
+  /// No description provided for @supportThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you ♥'**
+  String get supportThankYou;
+
+  /// No description provided for @supportHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep JaapMitra free'**
+  String get supportHeroTitle;
+
+  /// No description provided for @supportHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'JaapMitra is made by one independent developer. There are no ads and nothing is locked. If it helps your practice, you can help keep it that way.'**
+  String get supportHeroBody;
+
+  /// No description provided for @supportThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It genuinely makes a difference.'**
+  String get supportThanksBody;
+
+  /// No description provided for @supportTiersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a supporter'**
+  String get supportTiersTitle;
+
+  /// No description provided for @supportTiersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps pay for long-term development and new features.'**
+  String get supportTiersSubtitle;
+
+  /// No description provided for @supportTierSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporter'**
+  String get supportTierSmall;
+
+  /// No description provided for @supportTierLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Big supporter'**
+  String get supportTierLarge;
+
+  /// No description provided for @supportTierLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime supporter'**
+  String get supportTierLifetime;
+
+  /// No description provided for @supportWeeklyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly · cancel anytime'**
+  String get supportWeeklyNote;
+
+  /// No description provided for @supportMonthlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly · cancel anytime'**
+  String get supportMonthlyNote;
+
+  /// No description provided for @supportLifetimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time payment'**
+  String get supportLifetimeNote;
+
+  /// No description provided for @supportBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get supportBestValue;
+
+  /// No description provided for @supportPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / week'**
+  String supportPerWeek(String price);
+
+  /// No description provided for @supportPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String supportPerMonth(String price);
+
+  /// No description provided for @supportCtaWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Support for {price} / week'**
+  String supportCtaWeekly(String price);
+
+  /// No description provided for @supportCtaMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Support for {price} / month'**
+  String supportCtaMonthly(String price);
+
+  /// No description provided for @supportCtaLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Support for {price}, once'**
+  String supportCtaLifetime(String price);
+
+  /// No description provided for @supportTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a tip'**
+  String get supportTipsTitle;
+
+  /// No description provided for @supportTipsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-time thank-you. Give as often as you like.'**
+  String get supportTipsSubtitle;
+
+  /// No description provided for @supportTipCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee tip'**
+  String get supportTipCoffee;
+
+  /// No description provided for @supportTipGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift tip'**
+  String get supportTipGift;
+
+  /// No description provided for @supportTipGenerous.
+  ///
+  /// In en, this message translates to:
+  /// **'Generous tip'**
+  String get supportTipGenerous;
+
+  /// No description provided for @supportUnlocksNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Support is entirely optional and unlocks nothing. Every feature stays free for everyone.'**
+  String get supportUnlocksNothing;
+
+  /// No description provided for @supportRenewalTermsApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly and monthly support renew automatically until cancelled. Payment is charged to your Apple ID at confirmation. Cancel at least 24 hours before renewal in your App Store account settings.'**
+  String get supportRenewalTermsApple;
+
+  /// No description provided for @supportRenewalTermsGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly and monthly support renew automatically until cancelled. Payment is charged to your Google Play account at confirmation. Cancel at least 24 hours before renewal in Google Play subscriptions.'**
+  String get supportRenewalTermsGoogle;
+
+  /// No description provided for @supportRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your support has been restored ♥'**
+  String get supportRestored;
+
+  /// No description provided for @supportNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases to restore'**
+  String get supportNothingToRestore;
+
+  /// No description provided for @supportManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage support'**
+  String get supportManage;
+
+  /// No description provided for @supportThanksToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for supporting JaapMitra ♥'**
+  String get supportThanksToast;
+
+  /// No description provided for @supportPendingToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is waiting for approval'**
+  String get supportPendingToast;
+
+  /// No description provided for @supportFailedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be completed. Please try again.'**
+  String get supportFailedToast;
+
+  /// No description provided for @supportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are not available right now. Check your connection and try again.'**
+  String get supportUnavailable;
+
+  /// No description provided for @supportRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get supportRestore;
+
+  /// No description provided for @followUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow us'**
+  String get followUs;
+
+  /// No description provided for @socialWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get socialWebsite;
+
+  /// No description provided for @socialDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer'**
+  String get socialDeveloper;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

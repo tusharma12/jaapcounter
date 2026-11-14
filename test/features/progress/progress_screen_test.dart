@@ -5,7 +5,6 @@ import 'package:japmala/features/progress/domain/progress_models.dart';
 import 'package:japmala/features/progress/presentation/progress_providers.dart';
 import 'package:japmala/features/progress/presentation/progress_screen.dart';
 import 'package:japmala/features/progress/presentation/widgets/jaap_bar_chart.dart';
-import 'package:japmala/features/progress/presentation/widgets/weekly_habit_grid.dart';
 import 'package:japmala/features/settings/presentation/settings_controller.dart';
 
 import '../../support/test_harness.dart';
@@ -51,23 +50,28 @@ void main() {
     expect(find.byType(JaapBarChart), findsNothing);
   });
 
-  testWidgets('shows the streak, today and the lifetime figures', (
+  testWidgets('shows the streak, milestones and the lifetime figures', (
     tester,
   ) async {
     await seedWeek();
     await pumpProgress(tester);
 
     expect(find.text('4 Day Streak'), findsOneWidget);
-    expect(find.text('324'), findsWidgets, reason: "today's total");
-    expect(find.text('/ 108 Goal'), findsOneWidget);
+    // Today's count is on the counter; it is not repeated here.
+    expect(find.text("Today's Jaap"), findsNothing);
+    expect(find.text('/ 108 Goal'), findsNothing);
+    // Milestones come straight after the streak, above the chart.
+    expect(
+      tester.getTopLeft(find.text('Milestones')).dy,
+      lessThan(tester.getTopLeft(find.byType(JaapBarChart)).dy),
+    );
     expect(find.text('Total Jaap'), findsOneWidget);
     // The same figure is both the lifetime total and this week's total.
     expect(find.text('756'), findsWidgets, reason: 'lifetime Jaap');
     expect(find.text('Total Malas'), findsOneWidget);
     expect(find.text('7'), findsWidgets, reason: '756 / 108 malas');
-    // The weekly view is the week-by-week grid, not bars.
-    expect(find.byType(WeeklyHabitGrid), findsOneWidget);
-    expect(find.byType(JaapBarChart), findsNothing);
+    // The weekly view is bars for the week's seven days, like Daily and Yearly.
+    expect(find.byType(JaapBarChart), findsOneWidget);
 
     // Today, Thursday 3 September, is selected to begin with.
     expect(find.text('Thu, Sep 3 · 324 Jaap · 3 malas'), findsOneWidget);
@@ -153,14 +157,6 @@ void main() {
     expect(find.text('Radha Radha'), findsOneWidget);
   });
 
-  testWidgets('reflects a changed daily goal', (tester) async {
-    await seedWeek();
-    await container.read(settingsProvider.notifier).setFallbackDailyGoal(1008);
-    await pumpProgress(tester);
-
-    expect(find.text('/ 1,008 Goal'), findsOneWidget);
-  });
-
   testWidgets('the monthly chart is exactly the days of this month', (
     tester,
   ) async {
@@ -213,7 +209,6 @@ void main() {
     expect(summary.buckets.length, 7);
     expect(summary.buckets.last.start, DateTime(2026, 9, 3));
     expect(summary.buckets.last.isCurrent, isTrue);
-    expect(find.text("Today's Jaap"), findsWidgets);
   });
 
   testWidgets('the yearly chart names each month', (tester) async {

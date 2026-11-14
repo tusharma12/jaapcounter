@@ -40,7 +40,7 @@ class AnalyticsService {
     );
   }
 
-  /// [screen] is a route pattern such as `/stories/:storyId`, never a
+  /// [screen] is a route pattern such as `/settings/:section`, never a
   /// filled-in path.
   Future<void> screen(String screen) =>
       _log((a) => a.logScreenView(screenName: screen, screenClass: screen));

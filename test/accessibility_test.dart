@@ -9,13 +9,16 @@ import 'package:japmala/features/meditation/presentation/meditation_screen.dart'
 import 'package:japmala/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:japmala/features/progress/presentation/progress_screen.dart';
 import 'package:japmala/features/progress/presentation/year_review_screen.dart';
+import 'package:japmala/features/festivals/presentation/festivals_screen.dart';
 import 'package:japmala/features/reminders/presentation/reminders_screen.dart';
 import 'package:japmala/features/sadhana/presentation/sadhana_screen.dart';
 import 'package:japmala/features/settings/presentation/about_screen.dart';
 import 'package:japmala/features/settings/presentation/settings_controller.dart';
 import 'package:japmala/features/settings/presentation/settings_screen.dart';
-import 'package:japmala/features/stories/presentation/stories_screen.dart';
+import 'package:japmala/features/support/presentation/support_controller.dart';
+import 'package:japmala/features/support/presentation/support_screen.dart';
 
+import 'support/fake_purchase_gateway.dart';
 import 'support/test_harness.dart';
 
 /// Every screen, laid out the way an older user with large text sees it, and
@@ -38,9 +41,10 @@ void main() {
     'meditation': () => const MeditationScreen(),
     'blackout': () => const BlackoutScreen(),
     'reminders': () => const RemindersScreen(),
+    'dates': () => const FestivalsScreen(),
     'backup': () => const BackupScreen(),
     'about': () => const AboutScreen(),
-    'stories': () => const StoriesScreen(),
+    'support': () => const SupportScreen(),
     'onboarding': () => const OnboardingScreen(),
   };
 
@@ -52,7 +56,12 @@ void main() {
     String language = 'en',
   }) async {
     final clock = TestClock(DateTime(2026, 10, 15, 9));
-    final container = await createTestContainer(clock: clock);
+    final container = await createTestContainer(
+      clock: clock,
+      overrides: [
+        purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
+      ],
+    );
     await container.read(settingsProvider.notifier).setHaptics(false);
     final repo = container.read(jaapRepositoryProvider);
     for (var day = 1; day <= 14; day++) {

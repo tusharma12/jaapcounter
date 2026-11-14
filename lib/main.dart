@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show PlatformDispatcher;
@@ -8,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'features/support/data/demo_purchase_gateway.dart';
+import 'features/support/presentation/support_controller.dart';
 import 'app/app.dart';
 import 'core/database/app_database.dart';
 import 'core/providers.dart';
@@ -59,6 +62,8 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
         databaseProvider.overrideWithValue(database),
+        if (kDebugMode && supportDemo)
+          purchaseGatewayProvider.overrideWithValue(DemoPurchaseGateway()),
       ],
       child: const JapMalaApp(),
     ),

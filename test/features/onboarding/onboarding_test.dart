@@ -87,29 +87,32 @@ void main() {
     expect(find.text('Calming sounds'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Which mantra do you chant?'), findsOneWidget);
+    // Language, theme and sounds come first, so the mantras that follow are
+    // in the chosen language.
+    expect(find.text('Customizations make it easy'), findsOneWidget);
     expect(container.read(settingsProvider).localeCode, isNull);
-    await tester.tap(find.text('हिन्दी'));
-    await tester.pumpAndSettle();
+    expect(find.text('English'), findsOneWidget);
+    Future<void> chooseLanguage(String name) async {
+      await tester.tap(find.byKey(const ValueKey('onb-language')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(name).last);
+      await tester.pumpAndSettle();
+    }
+
+    await chooseLanguage('हिन्दी');
     expect(container.read(settingsProvider).localeCode, 'hi');
-    expect(find.text('राधा राधा'), findsOneWidget, reason: 'mantras follow');
-    await tester.tap(find.text('English'));
-    await tester.pumpAndSettle();
+    await chooseLanguage('English');
     expect(container.read(settingsProvider).localeCode, 'en');
-    expect(find.text('राधा राधा'), findsNothing);
-
-    await tester.tap(find.text('Radha Radha'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-
-    // How the counter looks and sounds is chosen before the goal.
-    expect(find.text('Make it yours'), findsOneWidget);
-    await tester.ensureVisible(find.text('Ocean'));
+    // The theme is one row; a tap opens the full list in a sheet.
+    expect(find.text('Theme'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('onb-theme')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ocean'));
     await tester.pumpAndSettle();
     expect(container.read(settingsProvider).themeId, AppThemeId.ocean);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ocean'), findsOneWidget, reason: 'the row shows it');
     for (final key in ['onb-show-mantra', 'onb-falling-mantra', 'onb-music']) {
       await tester.ensureVisible(find.byKey(ValueKey(key)));
       await tester.pumpAndSettle();
@@ -120,17 +123,42 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('onb-show-mantra')));
     await tester.pumpAndSettle();
     expect(container.read(hideMantraProvider), isTrue);
-    expect(find.text('Music'), findsOneWidget);
+    expect(find.text('Play music while chanting'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Which mantra do you chant?'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Radha Radha'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Radha Radha'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     expect(find.text('Your daily goal'), findsOneWidget);
-    // A daily reminder is offered on the goal page, at 7:00 PM by default.
-    expect(find.text('7:00 PM'), findsOneWidget);
-    // Ekadashi and festival notes are offered too, on by default.
-    expect(find.text('Ekadashi and festival reminders'), findsOneWidget);
+    expect(find.text('Daily Jaap reminder'), findsNothing);
+    await tester.ensureVisible(find.text('11 malas'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('11 malas'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    // The reminders have a page of their own, the last, all on by default:
+    // the daily one at 7:00 PM, the Panchang days, and festivals.
+    expect(find.text('Reminders'), findsOneWidget);
+    expect(find.text('Daily Jaap reminder'), findsOneWidget);
+    expect(find.text('7:00 PM'), findsOneWidget);
+    expect(find.text('Panchang reminders'), findsOneWidget);
+    expect(find.text('Festival reminder'), findsOneWidget);
+    // So is the streak reminder at 8:00 PM; the goal reminder starts off.
+    expect(find.text('Streak Reminder'), findsOneWidget);
+    expect(find.text('8:00 PM'), findsOneWidget);
+    expect(find.text('Goal Reminder'), findsOneWidget);
+    expect(find.text('9:00 PM'), findsNothing);
     await tester.tap(find.text('Start Jap'));
     await tester.pumpAndSettle();
 
@@ -142,9 +170,19 @@ void main() {
     final jaap = notifications.synced.where((r) => r.date == null).toList();
     expect(jaap, hasLength(1));
     expect((jaap.single.hour, jaap.single.minute), (19, 0));
-    expect(settings.festivalReminders, isTrue);
+    // The streak reminder is laid out day by day, 8:00 PM, so that today's
+    // can be dropped once there is Jaap.
+    final streak = notifications.synced
+        .where((r) => r.title == 'Keep your streak alive')
+        .toList();
+    expect(streak, isNotEmpty);
+    expect(streak.map((r) => (r.hour, r.minute)).toSet(), {(20, 0)});
+    expect(settings.dateReminders, isTrue);
+    expect(settings.festivalDateReminders, isTrue);
     expect(
-      notifications.synced.where((r) => r.date != null),
+      notifications.synced.where(
+        (r) => r.date != null && r.title != 'Keep your streak alive',
+      ),
       isNotEmpty,
       reason: 'the coming Ekadashis and festivals are scheduled',
     );
@@ -184,7 +222,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      for (var i = 0; i < 2; i++) {
+      for (var i = 0; i < 3; i++) {
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
       }
@@ -194,19 +232,29 @@ void main() {
     testWidgets('shows the mantras in the script of each language', (
       tester,
     ) async {
-      await pumpMantraPage(tester);
+      final container = await pumpMantraPage(tester);
 
-      for (final (chip, ram) in [
-        ('ગુજરાતી', 'રામ રામ'),
-        ('ਪੰਜਾਬੀ', 'ਰਾਮ ਰਾਮ'),
-        ('தமிழ்', 'ராம ராம'),
-        ('తెలుగు', 'రామ రామ'),
-        ('मराठी', 'राम राम'),
-        ('English', 'Ram Ram'),
+      for (final (code, ram) in [
+        ('gu', 'રામ રામ'),
+        ('pa', 'ਰਾਮ ਰਾਮ'),
+        ('ta', 'ராம ராம'),
+        ('te', 'రామ రామ'),
+        ('mr', 'राम राम'),
+        ('en', 'Ram Ram'),
       ]) {
-        await tester.tap(find.text(chip));
+        await container.read(settingsProvider.notifier).setLocale(code);
         await tester.pumpAndSettle();
-        expect(find.text(ram), findsOneWidget, reason: chip);
+        tester
+            .state<ScrollableState>(find.byType(Scrollable).last)
+            .position
+            .jumpTo(0);
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(ram),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        expect(find.text(ram), findsOneWidget, reason: code);
       }
     });
 
@@ -283,7 +331,7 @@ void main() {
       await tester.tap(find.text('Skip'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Which mantra do you chant?'), findsOneWidget);
+      expect(find.text('Customizations make it easy'), findsOneWidget);
       expect(
         container.read(settingsProvider).onboardingComplete,
         isFalse,
@@ -320,9 +368,7 @@ void main() {
     });
   });
 
-  testWidgets('Ekadashi reminders can be left off in onboarding', (
-    tester,
-  ) async {
+  testWidgets('date reminders can be left off in onboarding', (tester) async {
     await usePhoneSurface(tester);
     final notifications = _FakeNotifications();
     final container = await _container(notifications);
@@ -355,20 +401,31 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
     }
 
-    final row = find.byKey(const ValueKey('onboarding-observance-reminders'));
-    await tester.ensureVisible(row);
-    await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: row, matching: find.byType(Switch)));
-    await tester.pumpAndSettle();
+    for (final key in [
+      'onboarding-date-reminders',
+      'onboarding-festival-reminders',
+    ]) {
+      final row = find.byKey(ValueKey(key));
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: row, matching: find.byType(Switch)));
+      await tester.pumpAndSettle();
+    }
     await tester.tap(find.text('Start Jap'));
     await tester.pumpAndSettle();
 
-    expect(container.read(settingsProvider).festivalReminders, isFalse);
-    expect(notifications.synced.where((r) => r.date != null), isEmpty);
+    expect(container.read(settingsProvider).dateReminders, isFalse);
+    expect(container.read(settingsProvider).festivalDateReminders, isFalse);
+    expect(
+      notifications.synced.where(
+        (r) => r.date != null && r.title != 'Keep your streak alive',
+      ),
+      isEmpty,
+    );
   });
 }

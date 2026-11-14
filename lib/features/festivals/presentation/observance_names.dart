@@ -13,6 +13,16 @@ String observanceName(AppL10n l10n, Observance observance) {
     case ObservanceKind.festival:
     case ObservanceKind.period:
       return l10n.festivalName(_camel(observance.id));
+    case ObservanceKind.purnima:
+      return l10n.vratPurnima;
+    case ObservanceKind.amavasya:
+      return l10n.vratAmavasya;
+    case ObservanceKind.pradosh:
+      return l10n.vratPradosh;
+    case ObservanceKind.sankashti:
+      return l10n.vratSankashti;
+    case ObservanceKind.shivaratri:
+      return l10n.vratShivaratri;
   }
 }
 

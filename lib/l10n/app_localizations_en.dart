@@ -15,6 +15,12 @@ class AppL10nEn extends AppL10n {
   String get tagline => 'Bhakti Ka Sathi, Har Din';
 
   @override
+  String get brandName => 'JaapMitra';
+
+  @override
+  String get brandTagline => 'Bhakti Ka Sathi';
+
+  @override
   String get navJaap => 'Jaap';
 
   @override
@@ -22,6 +28,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get navStories => 'Stories';
+
+  @override
+  String get navDates => 'Festival Dates';
 
   @override
   String get navSettings => 'Settings';
@@ -98,7 +107,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get resetCurrentMala => 'Reset current mala';
+  String get resetCurrentMala => 'Reset today\'s mala';
 
   @override
   String get resetCurrentMalaBody =>
@@ -593,7 +602,7 @@ class AppL10nEn extends AppL10n {
       'Enter meditation mode with a clean, peaceful counter.';
 
   @override
-  String get onbLookTitle => 'Make it yours';
+  String get onbLookTitle => 'Customizations make it easy';
 
   @override
   String get onbLookBody =>
@@ -617,6 +626,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get blackout => 'Blackout';
+
+  @override
+  String get meditate => 'Meditate';
 
   @override
   String get timer => 'Timer';
@@ -673,6 +685,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get music => 'Music';
+
+  @override
+  String get chooseMusic => 'Choose music';
 
   @override
   String get playMusic => 'Play music';
@@ -756,6 +771,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get chooseTheme => 'Choose Theme';
+
+  @override
+  String get seeMore => 'See more';
 
   @override
   String get themeAuto => 'Auto';
@@ -953,6 +971,24 @@ class AppL10nEn extends AppL10n {
   String get malasPerDay => 'Malas a day';
 
   @override
+  String get goalBeginner => 'Beginner';
+
+  @override
+  String get goalSteady => 'Steady';
+
+  @override
+  String get goalTraditional => 'Traditional';
+
+  @override
+  String get goalDevoted => 'Devoted';
+
+  @override
+  String get customGoal => 'Custom goal';
+
+  @override
+  String get setJaapCount => 'Set a Jaap count instead';
+
+  @override
   String goalMalasPerDay(int malas, String jaap) {
     String _temp0 = intl.Intl.pluralLogic(
       malas,
@@ -976,6 +1012,13 @@ class AppL10nEn extends AppL10n {
   @override
   String get onbGoalBody =>
       'Start small: a steady practice matters more than a big number. You can change it any time.';
+
+  @override
+  String get onbRemindersTitle => 'Reminders';
+
+  @override
+  String get onbRemindersBody =>
+      'A gentle nudge to chant each day, and a note before Ekadashi and festivals.';
 
   @override
   String get shareProgress => 'Share my progress';
@@ -1224,6 +1267,53 @@ class AppL10nEn extends AppL10n {
       'rakshaBandhan': 'Raksha Bandhan',
       'krishnaJanmashtami': 'Krishna Janmashtami',
       'ganeshChaturthi': 'Ganesh Chaturthi',
+      'karvaChauth': 'Karva Chauth',
+      'ahoiAshtami': 'Ahoi Ashtami',
+      'dhanteras': 'Dhanteras',
+      'narakChaturdashi': 'Chhoti Diwali',
+      'govardhanPuja': 'Govardhan Puja',
+      'bhaiDooj': 'Bhai Dooj',
+      'chhathPuja': 'Chhath Puja',
+      'sharadPurnima': 'Sharad Purnima',
+      'durgaAshtami': 'Durga Ashtami',
+      'devDiwali': 'Dev Diwali',
+      'gitaJayanti': 'Gita Jayanti',
+      'dattatreyaJayanti': 'Dattatreya Jayanti',
+      'lohri': 'Lohri',
+      'pongal': 'Pongal',
+      'maghBihu': 'Magh Bihu',
+      'guruGobindSinghJayanti': 'Guru Gobind Singh Jayanti',
+      'guruRavidasJayanti': 'Guru Ravidas Jayanti',
+      'holikaDahan': 'Holika Dahan',
+      'ugadi': 'Ugadi / Gudi Padwa',
+      'baisakhi': 'Baisakhi',
+      'vishu': 'Vishu',
+      'akshayaTritiya': 'Akshaya Tritiya',
+      'parashuramaJayanti': 'Parashurama Jayanti',
+      'sitaNavami': 'Sita Navami',
+      'narasimhaJayanti': 'Narasimha Jayanti',
+      'buddhaPurnima': 'Buddha Purnima',
+      'vatSavitri': 'Vat Savitri',
+      'gangaDussehra': 'Ganga Dussehra',
+      'rathYatra': 'Rath Yatra',
+      'hariyaliTeej': 'Hariyali Teej',
+      'nagPanchami': 'Nag Panchami',
+      'hartalikaTeej': 'Hartalika Teej',
+      'radhaAshtami': 'Radha Ashtami',
+      'anantChaturdashi': 'Anant Chaturdashi',
+      'onam': 'Onam',
+      'pitruAmavasya': 'Sarva Pitru Amavasya',
+      'christmas': 'Christmas',
+      'goodFriday': 'Good Friday',
+      'easter': 'Easter',
+      'eidAlFitr': 'Eid al-Fitr',
+      'eidAlAdha': 'Eid al-Adha',
+      'muharram': 'Muharram',
+      'miladUnNabi': 'Milad un-Nabi',
+      'parsiNewYear': 'Parsi New Year',
+      'republicDay': 'Republic Day',
+      'independenceDay': 'Independence Day',
+      'gandhiJayanti': 'Gandhi Jayanti',
       'other': 'Festival',
     });
     return '$_temp0';
@@ -1277,11 +1367,57 @@ class AppL10nEn extends AppL10n {
   String get observancesNone => 'Nothing in the next few weeks';
 
   @override
-  String get festivalReminders => 'Ekadashi and festival reminders';
+  String get festivalReminders => 'Festival reminder';
 
   @override
   String get festivalRemindersHint =>
-      'A note on the morning of Ekadashi and festival days';
+      'Diwali, Navratri and other festivals: the evening before and on the morning';
+
+  @override
+  String get vratPurnima => 'Purnima';
+
+  @override
+  String get vratAmavasya => 'Amavasya';
+
+  @override
+  String get vratPradosh => 'Pradosh Vrat';
+
+  @override
+  String get vratSankashti => 'Sankashti Chaturthi';
+
+  @override
+  String get vratShivaratri => 'Masik Shivaratri';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterLabel => 'Show';
+
+  @override
+  String get filterEkadashi => 'Ekadashi';
+
+  @override
+  String get filterFestivals => 'Festivals';
+
+  @override
+  String get dateReminders => 'Panchang reminders';
+
+  @override
+  String get dateRemindersHint =>
+      'Panchang is the Hindu calendar. A note the evening before and on the morning of Ekadashi, Purnima, Amavasya, Pradosh and more.';
+
+  @override
+  String get ekadashiReminders => 'Ekadashi reminder';
+
+  @override
+  String get ekadashiRemindersHint => 'A note on each Ekadashi, twice a month';
+
+  @override
+  String get dailyJaapReminder => 'Daily Jaap reminder';
+
+  @override
+  String get playMusicWhileChanting => 'Play music while chanting';
 
   @override
   String festivalNotificationBody(String name) {
@@ -1326,4 +1462,139 @@ class AppL10nEn extends AppL10n {
   @override
   String get diagnosticsNoMail =>
       'No mail app found. Try sharing it as a file.';
+
+  @override
+  String get supportTitle => 'Support the developer';
+
+  @override
+  String get supportRowHint => 'Keep JaapMitra free for everyone';
+
+  @override
+  String get supportThankYou => 'Thank you ♥';
+
+  @override
+  String get supportHeroTitle => 'Keep JaapMitra free';
+
+  @override
+  String get supportHeroBody =>
+      'JaapMitra is made by one independent developer. There are no ads and nothing is locked. If it helps your practice, you can help keep it that way.';
+
+  @override
+  String get supportThanksBody => 'It genuinely makes a difference.';
+
+  @override
+  String get supportTiersTitle => 'Become a supporter';
+
+  @override
+  String get supportTiersSubtitle =>
+      'Helps pay for long-term development and new features.';
+
+  @override
+  String get supportTierSmall => 'Supporter';
+
+  @override
+  String get supportTierLarge => 'Big supporter';
+
+  @override
+  String get supportTierLifetime => 'Lifetime supporter';
+
+  @override
+  String get supportWeeklyNote => 'Weekly · cancel anytime';
+
+  @override
+  String get supportMonthlyNote => 'Monthly · cancel anytime';
+
+  @override
+  String get supportLifetimeNote => 'One-time payment';
+
+  @override
+  String get supportBestValue => 'BEST VALUE';
+
+  @override
+  String supportPerWeek(String price) {
+    return '$price / week';
+  }
+
+  @override
+  String supportPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String supportCtaWeekly(String price) {
+    return 'Support for $price / week';
+  }
+
+  @override
+  String supportCtaMonthly(String price) {
+    return 'Support for $price / month';
+  }
+
+  @override
+  String supportCtaLifetime(String price) {
+    return 'Support for $price, once';
+  }
+
+  @override
+  String get supportTipsTitle => 'Leave a tip';
+
+  @override
+  String get supportTipsSubtitle =>
+      'A one-time thank-you. Give as often as you like.';
+
+  @override
+  String get supportTipCoffee => 'Coffee tip';
+
+  @override
+  String get supportTipGift => 'Gift tip';
+
+  @override
+  String get supportTipGenerous => 'Generous tip';
+
+  @override
+  String get supportUnlocksNothing =>
+      'Support is entirely optional and unlocks nothing. Every feature stays free for everyone.';
+
+  @override
+  String get supportRenewalTermsApple =>
+      'Weekly and monthly support renew automatically until cancelled. Payment is charged to your Apple ID at confirmation. Cancel at least 24 hours before renewal in your App Store account settings.';
+
+  @override
+  String get supportRenewalTermsGoogle =>
+      'Weekly and monthly support renew automatically until cancelled. Payment is charged to your Google Play account at confirmation. Cancel at least 24 hours before renewal in Google Play subscriptions.';
+
+  @override
+  String get supportRestored => 'Your support has been restored ♥';
+
+  @override
+  String get supportNothingToRestore => 'No purchases to restore';
+
+  @override
+  String get supportManage => 'Manage support';
+
+  @override
+  String get supportThanksToast => 'Thank you for supporting JaapMitra ♥';
+
+  @override
+  String get supportPendingToast => 'Your purchase is waiting for approval';
+
+  @override
+  String get supportFailedToast =>
+      'The purchase could not be completed. Please try again.';
+
+  @override
+  String get supportUnavailable =>
+      'Purchases are not available right now. Check your connection and try again.';
+
+  @override
+  String get supportRestore => 'Restore purchases';
+
+  @override
+  String get followUs => 'Follow us';
+
+  @override
+  String get socialWebsite => 'Website';
+
+  @override
+  String get socialDeveloper => 'Developer';
 }

@@ -15,6 +15,12 @@ class AppL10nRu extends AppL10n {
   String get tagline => 'Спутник в бхакти — каждый день';
 
   @override
+  String get brandName => 'JaapMitra';
+
+  @override
+  String get brandTagline => 'Спутник в бхакти';
+
+  @override
   String get navJaap => 'Джапа';
 
   @override
@@ -22,6 +28,9 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get navStories => 'Истории';
+
+  @override
+  String get navDates => 'Даты праздников';
 
   @override
   String get navSettings => 'Настройки';
@@ -108,7 +117,7 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get resetCurrentMala => 'Сбросить текущий круг';
+  String get resetCurrentMala => 'Сбросить сегодняшний круг';
 
   @override
   String get resetCurrentMalaBody =>
@@ -648,7 +657,7 @@ class AppL10nRu extends AppL10n {
       'Включите режим медитации с чистым, спокойным счётчиком.';
 
   @override
-  String get onbLookTitle => 'Настройте под себя';
+  String get onbLookTitle => 'Настройки делают всё проще';
 
   @override
   String get onbLookBody =>
@@ -672,6 +681,9 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get blackout => 'Темнота';
+
+  @override
+  String get meditate => 'Медитация';
 
   @override
   String get timer => 'Таймер';
@@ -728,6 +740,9 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get music => 'Музыка';
+
+  @override
+  String get chooseMusic => 'Выбрать музыку';
 
   @override
   String get playMusic => 'Включить музыку';
@@ -814,6 +829,9 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get chooseTheme => 'Выберите тему';
+
+  @override
+  String get seeMore => 'Ещё';
 
   @override
   String get themeAuto => 'Авто';
@@ -1013,6 +1031,24 @@ class AppL10nRu extends AppL10n {
   String get malasPerDay => 'Кругов в день';
 
   @override
+  String get goalBeginner => 'Начало';
+
+  @override
+  String get goalSteady => 'Регулярно';
+
+  @override
+  String get goalTraditional => 'Традиционно';
+
+  @override
+  String get goalDevoted => 'Преданно';
+
+  @override
+  String get customGoal => 'Своя цель';
+
+  @override
+  String get setJaapCount => 'Задать числом джап';
+
+  @override
   String goalMalasPerDay(int malas, String jaap) {
     String _temp0 = intl.Intl.pluralLogic(
       malas,
@@ -1038,6 +1074,13 @@ class AppL10nRu extends AppL10n {
   @override
   String get onbGoalBody =>
       'Начните с малого: регулярность важнее большого числа. Цель можно изменить в любой момент.';
+
+  @override
+  String get onbRemindersTitle => 'Напоминания';
+
+  @override
+  String get onbRemindersBody =>
+      'Мягкое напоминание о джапе каждый день и заметка перед Экадаши и праздниками.';
 
   @override
   String get shareProgress => 'Поделиться прогрессом';
@@ -1300,6 +1343,53 @@ class AppL10nRu extends AppL10n {
       'rakshaBandhan': 'Ракша Бандхан',
       'krishnaJanmashtami': 'Кришна Джанмаштами',
       'ganeshChaturthi': 'Ганеша Чатуртхи',
+      'karvaChauth': 'Карва Чаутх',
+      'ahoiAshtami': 'Ахои Аштами',
+      'dhanteras': 'Дхантерас',
+      'narakChaturdashi': 'Нарака Чатурдаши',
+      'govardhanPuja': 'Говардхана-пуджа',
+      'bhaiDooj': 'Бхаи Додж',
+      'chhathPuja': 'Чхатх-пуджа',
+      'sharadPurnima': 'Шарад Пурнима',
+      'durgaAshtami': 'Дурга Аштами',
+      'devDiwali': 'Дев Дивали',
+      'gitaJayanti': 'Гита Джаянти',
+      'dattatreyaJayanti': 'Даттатрея Джаянти',
+      'lohri': 'Лохри',
+      'pongal': 'Понгал',
+      'maghBihu': 'Магх Биху',
+      'guruGobindSinghJayanti': 'Гуру Гобинд Сингх Джаянти',
+      'guruRavidasJayanti': 'Гуру Равидас Джаянти',
+      'holikaDahan': 'Холика Дахан',
+      'ugadi': 'Угади',
+      'baisakhi': 'Байсакхи',
+      'vishu': 'Вишу',
+      'akshayaTritiya': 'Акшая Трития',
+      'parashuramaJayanti': 'Парашурама Джаянти',
+      'sitaNavami': 'Сита Навами',
+      'narasimhaJayanti': 'Нарасимха Джаянти',
+      'buddhaPurnima': 'Будда Пурнима',
+      'vatSavitri': 'Ват Савитри',
+      'gangaDussehra': 'Ганга Дуссехра',
+      'rathYatra': 'Ратха-ятра',
+      'hariyaliTeej': 'Харияли Тидж',
+      'nagPanchami': 'Нага Панчами',
+      'hartalikaTeej': 'Харталика Тидж',
+      'radhaAshtami': 'Радхаштами',
+      'anantChaturdashi': 'Ананта Чатурдаши',
+      'onam': 'Онам',
+      'pitruAmavasya': 'Сарва Питру Амавасья',
+      'christmas': 'Рождество',
+      'goodFriday': 'Страстная пятница',
+      'easter': 'Пасха',
+      'eidAlFitr': 'Ид аль-Фитр',
+      'eidAlAdha': 'Ид аль-Адха',
+      'muharram': 'Мухаррам',
+      'miladUnNabi': 'Мавлид ан-Наби',
+      'parsiNewYear': 'Парсийский Новый год',
+      'republicDay': 'День Республики Индии',
+      'independenceDay': 'День независимости Индии',
+      'gandhiJayanti': 'Ганди Джаянти',
       'other': 'Праздник',
     });
     return '$_temp0';
@@ -1355,11 +1445,58 @@ class AppL10nRu extends AppL10n {
   String get observancesNone => 'В ближайшие недели ничего нет';
 
   @override
-  String get festivalReminders => 'Напоминания об Экадаши и праздниках';
+  String get festivalReminders => 'Напоминание о праздниках';
 
   @override
   String get festivalRemindersHint =>
-      'Уведомление утром в дни Экадаши и праздников';
+      'Дивали, Навратри и другие праздники: накануне вечером и утром в сам день';
+
+  @override
+  String get vratPurnima => 'Пурнима';
+
+  @override
+  String get vratAmavasya => 'Амавасья';
+
+  @override
+  String get vratPradosh => 'Прадош-врат';
+
+  @override
+  String get vratSankashti => 'Санкашти-чатуртхи';
+
+  @override
+  String get vratShivaratri => 'Масик-шиваратри';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String get filterLabel => 'Показать';
+
+  @override
+  String get filterEkadashi => 'Экадаши';
+
+  @override
+  String get filterFestivals => 'Праздники';
+
+  @override
+  String get dateReminders => 'Напоминания панчанга';
+
+  @override
+  String get dateRemindersHint =>
+      'Панчанг — индуистский календарь. Уведомление накануне вечером и утром в дни Экадаши, Пурнимы, Амавасьи, Прадоша и других.';
+
+  @override
+  String get ekadashiReminders => 'Напоминание об Экадаши';
+
+  @override
+  String get ekadashiRemindersHint =>
+      'Уведомление в каждый Экадаши, два раза в месяц';
+
+  @override
+  String get dailyJaapReminder => 'Ежедневное напоминание о джапе';
+
+  @override
+  String get playMusicWhileChanting => 'Музыка во время джапы';
 
   @override
   String festivalNotificationBody(String name) {
@@ -1405,4 +1542,139 @@ class AppL10nRu extends AppL10n {
   @override
   String get diagnosticsNoMail =>
       'Почтовое приложение не найдено. Попробуйте поделиться файлом.';
+
+  @override
+  String get supportTitle => 'Поддержать разработчика';
+
+  @override
+  String get supportRowHint => 'Сохраните JaapMitra бесплатным для всех';
+
+  @override
+  String get supportThankYou => 'Спасибо ♥';
+
+  @override
+  String get supportHeroTitle => 'Сохраните JaapMitra бесплатным';
+
+  @override
+  String get supportHeroBody =>
+      'JaapMitra сделан одним независимым разработчиком. В нём нет рекламы, и ничего не заблокировано. Если он помогает вашей практике, вы можете помочь сохранить всё так.';
+
+  @override
+  String get supportThanksBody => 'Это действительно имеет значение.';
+
+  @override
+  String get supportTiersTitle => 'Станьте сторонником';
+
+  @override
+  String get supportTiersSubtitle =>
+      'Помогает оплачивать долгосрочную разработку и новые функции.';
+
+  @override
+  String get supportTierSmall => 'Сторонник';
+
+  @override
+  String get supportTierLarge => 'Большой сторонник';
+
+  @override
+  String get supportTierLifetime => 'Сторонник навсегда';
+
+  @override
+  String get supportWeeklyNote => 'Каждую неделю · отмена в любой момент';
+
+  @override
+  String get supportMonthlyNote => 'Каждый месяц · отмена в любой момент';
+
+  @override
+  String get supportLifetimeNote => 'Разовый платёж';
+
+  @override
+  String get supportBestValue => 'САМОЕ ВЫГОДНОЕ';
+
+  @override
+  String supportPerWeek(String price) {
+    return '$price / неделя';
+  }
+
+  @override
+  String supportPerMonth(String price) {
+    return '$price / месяц';
+  }
+
+  @override
+  String supportCtaWeekly(String price) {
+    return 'Поддержать за $price / неделя';
+  }
+
+  @override
+  String supportCtaMonthly(String price) {
+    return 'Поддержать за $price / месяц';
+  }
+
+  @override
+  String supportCtaLifetime(String price) {
+    return 'Поддержать за $price, один раз';
+  }
+
+  @override
+  String get supportTipsTitle => 'Оставить чаевые';
+
+  @override
+  String get supportTipsSubtitle =>
+      'Разовая благодарность. Можно повторять сколько угодно.';
+
+  @override
+  String get supportTipCoffee => 'Кофе';
+
+  @override
+  String get supportTipGift => 'Подарок';
+
+  @override
+  String get supportTipGenerous => 'Щедрые чаевые';
+
+  @override
+  String get supportUnlocksNothing =>
+      'Поддержка полностью добровольна и ничего не открывает. Все функции остаются бесплатными для всех.';
+
+  @override
+  String get supportRenewalTermsApple =>
+      'Еженедельная и ежемесячная поддержка продлевается автоматически до отмены. Оплата списывается с вашего Apple ID при подтверждении. Отмените не позднее чем за 24 часа до продления в настройках аккаунта App Store.';
+
+  @override
+  String get supportRenewalTermsGoogle =>
+      'Еженедельная и ежемесячная поддержка продлевается автоматически до отмены. Оплата списывается с вашего аккаунта Google Play при подтверждении. Отмените не позднее чем за 24 часа до продления в подписках Google Play.';
+
+  @override
+  String get supportRestored => 'Ваша поддержка восстановлена ♥';
+
+  @override
+  String get supportNothingToRestore => 'Нет покупок для восстановления';
+
+  @override
+  String get supportManage => 'Управление поддержкой';
+
+  @override
+  String get supportThanksToast => 'Спасибо, что поддерживаете JaapMitra ♥';
+
+  @override
+  String get supportPendingToast => 'Ваша покупка ожидает подтверждения';
+
+  @override
+  String get supportFailedToast =>
+      'Не удалось завершить покупку. Попробуйте ещё раз.';
+
+  @override
+  String get supportUnavailable =>
+      'Покупки сейчас недоступны. Проверьте соединение и попробуйте ещё раз.';
+
+  @override
+  String get supportRestore => 'Восстановить покупки';
+
+  @override
+  String get followUs => 'Подписывайтесь на нас';
+
+  @override
+  String get socialWebsite => 'Сайт';
+
+  @override
+  String get socialDeveloper => 'Разработчик';
 }

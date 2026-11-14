@@ -14,3 +14,11 @@ final upcomingObservancesProvider = Provider<List<Observance>>((ref) {
       .watch(observanceCalendarProvider)
       .upcoming(ref.watch(clockProvider)());
 });
+
+/// Ekadashi and festivals for the coming year, soonest first, for the Dates
+/// tab.
+final yearOfObservancesProvider = Provider<List<Observance>>((ref) {
+  return ref
+      .watch(observanceCalendarProvider)
+      .upcoming(ref.watch(clockProvider)(), withinDays: 365);
+});

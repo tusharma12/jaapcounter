@@ -15,6 +15,12 @@ class AppL10nTa extends AppL10n {
   String get tagline => 'பக்தியின் துணை, ஒவ்வொரு நாளும்';
 
   @override
+  String get brandName => 'ஜாப்மித்ரா';
+
+  @override
+  String get brandTagline => 'பக்தியின் துணை';
+
+  @override
   String get navJaap => 'ஜபம்';
 
   @override
@@ -22,6 +28,9 @@ class AppL10nTa extends AppL10n {
 
   @override
   String get navStories => 'கதைகள்';
+
+  @override
+  String get navDates => 'பண்டிகை நாட்கள்';
 
   @override
   String get navSettings => 'அமைப்புகள்';
@@ -98,7 +107,7 @@ class AppL10nTa extends AppL10n {
   }
 
   @override
-  String get resetCurrentMala => 'நடப்பு மாலையை மீட்டமை';
+  String get resetCurrentMala => 'இன்றைய மாலையை மீட்டமை';
 
   @override
   String get resetCurrentMalaBody =>
@@ -596,7 +605,7 @@ class AppL10nTa extends AppL10n {
       'தெளிவான, அமைதியான கவுன்ட்டருடன் தியான முறைக்குள் செல்லுங்கள்.';
 
   @override
-  String get onbLookTitle => 'உங்களுக்கேற்றதாக மாற்றுங்கள்';
+  String get onbLookTitle => 'தனிப்பயனாக்கம் எல்லாவற்றையும் எளிதாக்கும்';
 
   @override
   String get onbLookBody =>
@@ -621,6 +630,9 @@ class AppL10nTa extends AppL10n {
 
   @override
   String get blackout => 'இருள்';
+
+  @override
+  String get meditate => 'தியானம்';
 
   @override
   String get timer => 'நேரம்';
@@ -677,6 +689,9 @@ class AppL10nTa extends AppL10n {
 
   @override
   String get music => 'இசை';
+
+  @override
+  String get chooseMusic => 'இசையைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get playMusic => 'இசையை இயக்கு';
@@ -761,6 +776,9 @@ class AppL10nTa extends AppL10n {
 
   @override
   String get chooseTheme => 'தீம் தேர்ந்தெடு';
+
+  @override
+  String get seeMore => 'மேலும் பார்க்க';
 
   @override
   String get themeAuto => 'தானியங்கு';
@@ -959,6 +977,24 @@ class AppL10nTa extends AppL10n {
   String get malasPerDay => 'நாளொன்றுக்கு மாலைகள்';
 
   @override
+  String get goalBeginner => 'தொடக்கம்';
+
+  @override
+  String get goalSteady => 'சீரான';
+
+  @override
+  String get goalTraditional => 'பாரம்பரிய';
+
+  @override
+  String get goalDevoted => 'அர்ப்பணிப்பு';
+
+  @override
+  String get customGoal => 'சொந்த இலக்கு';
+
+  @override
+  String get setJaapCount => 'ஜப எண்ணிக்கையால் அமைக்கவும்';
+
+  @override
   String goalMalasPerDay(int malas, String jaap) {
     String _temp0 = intl.Intl.pluralLogic(
       malas,
@@ -982,6 +1018,13 @@ class AppL10nTa extends AppL10n {
   @override
   String get onbGoalBody =>
       'சிறிதாகத் தொடங்குங்கள்: பெரிய எண்ணிக்கையை விட, தவறாத பயிற்சியே முக்கியம். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.';
+
+  @override
+  String get onbRemindersTitle => 'நினைவூட்டல்கள்';
+
+  @override
+  String get onbRemindersBody =>
+      'தினமும் ஜபம் செய்ய ஒரு மென்மையான நினைவூட்டல், ஏகாதசி மற்றும் பண்டிகைகளுக்கு முன் அறிவிப்பு.';
 
   @override
   String get shareProgress => 'என் முன்னேற்றத்தைப் பகிர்';
@@ -1230,6 +1273,53 @@ class AppL10nTa extends AppL10n {
       'rakshaBandhan': 'ரக்ஷா பந்தன்',
       'krishnaJanmashtami': 'கிருஷ்ண ஜெயந்தி',
       'ganeshChaturthi': 'விநாயகர் சதுர்த்தி',
+      'karvaChauth': 'கர்வா சௌத்',
+      'ahoiAshtami': 'அஹோய் அஷ்டமி',
+      'dhanteras': 'தன்தேரஸ்',
+      'narakChaturdashi': 'நரக சதுர்த்தசி',
+      'govardhanPuja': 'கோவர்தன பூஜை',
+      'bhaiDooj': 'பாய் தூஜ்',
+      'chhathPuja': 'சட் பூஜை',
+      'sharadPurnima': 'சரத் பௌர்ணமி',
+      'durgaAshtami': 'துர்கா அஷ்டமி',
+      'devDiwali': 'தேவ் தீபாவளி',
+      'gitaJayanti': 'கீதா ஜயந்தி',
+      'dattatreyaJayanti': 'தத்தாத்ரேய ஜயந்தி',
+      'lohri': 'லோஹ்ரி',
+      'pongal': 'பொங்கல்',
+      'maghBihu': 'மாக் பிஹு',
+      'guruGobindSinghJayanti': 'குரு கோவிந்த் சிங் ஜயந்தி',
+      'guruRavidasJayanti': 'குரு ரவிதாஸ் ஜயந்தி',
+      'holikaDahan': 'ஹோலிகா தகனம்',
+      'ugadi': 'யுகாதி',
+      'baisakhi': 'பைசாகி',
+      'vishu': 'விஷு',
+      'akshayaTritiya': 'அட்சய திருதியை',
+      'parashuramaJayanti': 'பரசுராம ஜயந்தி',
+      'sitaNavami': 'சீதா நவமி',
+      'narasimhaJayanti': 'நரசிம்ம ஜயந்தி',
+      'buddhaPurnima': 'புத்த பௌர்ணமி',
+      'vatSavitri': 'வட சாவித்திரி',
+      'gangaDussehra': 'கங்கா தசரா',
+      'rathYatra': 'ரத யாத்திரை',
+      'hariyaliTeej': 'ஹரியாலி தீஜ்',
+      'nagPanchami': 'நாக பஞ்சமி',
+      'hartalikaTeej': 'ஹர்தாலிகா தீஜ்',
+      'radhaAshtami': 'ராதா அஷ்டமி',
+      'anantChaturdashi': 'அனந்த சதுர்த்தசி',
+      'onam': 'ஓணம்',
+      'pitruAmavasya': 'மஹாளய அமாவாசை',
+      'christmas': 'கிறிஸ்துமஸ்',
+      'goodFriday': 'புனித வெள்ளி',
+      'easter': 'ஈஸ்டர்',
+      'eidAlFitr': 'ரம்ஜான்',
+      'eidAlAdha': 'பக்ரீத்',
+      'muharram': 'முஹர்ரம்',
+      'miladUnNabi': 'மீலாது நபி',
+      'parsiNewYear': 'பார்சி புத்தாண்டு',
+      'republicDay': 'குடியரசு தினம்',
+      'independenceDay': 'சுதந்திர தினம்',
+      'gandhiJayanti': 'காந்தி ஜயந்தி',
       'other': 'பண்டிகை',
     });
     return '$_temp0';
@@ -1283,11 +1373,58 @@ class AppL10nTa extends AppL10n {
   String get observancesNone => 'அடுத்த சில வாரங்களில் எதுவும் இல்லை';
 
   @override
-  String get festivalReminders => 'ஏகாதசி, பண்டிகை நினைவூட்டல்கள்';
+  String get festivalReminders => 'பண்டிகை நினைவூட்டல்';
 
   @override
   String get festivalRemindersHint =>
-      'ஏகாதசி, பண்டிகை நாட்களில் காலையில் ஒரு குறிப்பு';
+      'தீபாவளி, நவராத்திரி மற்றும் பிற பண்டிகைகள்: முந்தைய மாலையும் அன்று காலையும்';
+
+  @override
+  String get vratPurnima => 'பௌர்ணமி';
+
+  @override
+  String get vratAmavasya => 'அமாவாசை';
+
+  @override
+  String get vratPradosh => 'பிரதோஷம்';
+
+  @override
+  String get vratSankashti => 'சங்கடஹர சதுர்த்தி';
+
+  @override
+  String get vratShivaratri => 'மாத சிவராத்திரி';
+
+  @override
+  String get filterAll => 'அனைத்தும்';
+
+  @override
+  String get filterLabel => 'காட்டு';
+
+  @override
+  String get filterEkadashi => 'ஏகாதசி';
+
+  @override
+  String get filterFestivals => 'பண்டிகைகள்';
+
+  @override
+  String get dateReminders => 'பஞ்சாங்க நினைவூட்டல்கள்';
+
+  @override
+  String get dateRemindersHint =>
+      'பஞ்சாங்கம் என்பது இந்து நாட்காட்டி. ஏகாதசி, பௌர்ணமி, அமாவாசை, பிரதோஷம் மற்றும் பிறவற்றுக்கு முந்தைய மாலையும் அன்று காலையும் ஒரு குறிப்பு.';
+
+  @override
+  String get ekadashiReminders => 'ஏகாதசி நினைவூட்டல்';
+
+  @override
+  String get ekadashiRemindersHint =>
+      'ஒவ்வொரு ஏகாதசியிலும் ஒரு குறிப்பு, மாதம் இருமுறை';
+
+  @override
+  String get dailyJaapReminder => 'தினசரி ஜப நினைவூட்டல்';
+
+  @override
+  String get playMusicWhileChanting => 'ஜபம் செய்யும்போது இசை இசைக்கவும்';
 
   @override
   String festivalNotificationBody(String name) {
@@ -1333,4 +1470,144 @@ class AppL10nTa extends AppL10n {
   @override
   String get diagnosticsNoMail =>
       'மின்னஞ்சல் செயலி எதுவும் இல்லை. கோப்பாகப் பகிர்ந்து பாருங்கள்.';
+
+  @override
+  String get supportTitle => 'டெவலப்பரை ஆதரிக்கவும்';
+
+  @override
+  String get supportRowHint =>
+      'ஜாப்மித்ராவை அனைவருக்கும் இலவசமாக வைத்திருங்கள்';
+
+  @override
+  String get supportThankYou => 'நன்றி ♥';
+
+  @override
+  String get supportHeroTitle => 'ஜாப்மித்ராவை இலவசமாக வைத்திருங்கள்';
+
+  @override
+  String get supportHeroBody =>
+      'ஜாப்மித்ரா ஒரு சுயாதீன டெவலப்பரால் உருவாக்கப்பட்டது. விளம்பரங்கள் இல்லை, எதுவும் பூட்டப்படவில்லை. இது உங்கள் சாதனைக்கு உதவினால், இப்படியே இருக்க நீங்கள் உதவலாம்.';
+
+  @override
+  String get supportThanksBody => 'இது உண்மையிலேயே மாற்றத்தை ஏற்படுத்துகிறது.';
+
+  @override
+  String get supportTiersTitle => 'ஆதரவாளராகுங்கள்';
+
+  @override
+  String get supportTiersSubtitle =>
+      'நீண்டகால மேம்பாட்டுக்கும் புதிய அம்சங்களுக்கும் உதவுகிறது.';
+
+  @override
+  String get supportTierSmall => 'ஆதரவாளர்';
+
+  @override
+  String get supportTierLarge => 'பெரிய ஆதரவாளர்';
+
+  @override
+  String get supportTierLifetime => 'வாழ்நாள் ஆதரவாளர்';
+
+  @override
+  String get supportWeeklyNote =>
+      'வாராந்திரம் · எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்';
+
+  @override
+  String get supportMonthlyNote =>
+      'மாதாந்திரம் · எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்';
+
+  @override
+  String get supportLifetimeNote => 'ஒருமுறை கட்டணம்';
+
+  @override
+  String get supportBestValue => 'சிறந்த மதிப்பு';
+
+  @override
+  String supportPerWeek(String price) {
+    return '$price / வாரம்';
+  }
+
+  @override
+  String supportPerMonth(String price) {
+    return '$price / மாதம்';
+  }
+
+  @override
+  String supportCtaWeekly(String price) {
+    return 'வாரம் $price ஆதரவு';
+  }
+
+  @override
+  String supportCtaMonthly(String price) {
+    return 'மாதம் $price ஆதரவு';
+  }
+
+  @override
+  String supportCtaLifetime(String price) {
+    return '$price ஆதரவு, ஒருமுறை';
+  }
+
+  @override
+  String get supportTipsTitle => 'டிப் கொடுங்கள்';
+
+  @override
+  String get supportTipsSubtitle =>
+      'ஒருமுறை நன்றி. எத்தனை முறை வேண்டுமானாலும் கொடுக்கலாம்.';
+
+  @override
+  String get supportTipCoffee => 'காபி டிப்';
+
+  @override
+  String get supportTipGift => 'பரிசு டிப்';
+
+  @override
+  String get supportTipGenerous => 'தாராள டிப்';
+
+  @override
+  String get supportUnlocksNothing =>
+      'ஆதரவு முற்றிலும் விருப்பமானது, எதையும் திறக்காது. ஒவ்வொரு அம்சமும் அனைவருக்கும் இலவசமாகவே இருக்கும்.';
+
+  @override
+  String get supportRenewalTermsApple =>
+      'வாராந்திர மற்றும் மாதாந்திர ஆதரவு ரத்து செய்யும் வரை தானாகப் புதுப்பிக்கப்படும். உறுதிப்படுத்தும்போது உங்கள் Apple ID-இல் கட்டணம் வசூலிக்கப்படும். புதுப்பிப்பதற்கு குறைந்தது 24 மணி நேரம் முன்பு உங்கள் App Store கணக்கு அமைப்புகளில் ரத்து செய்யுங்கள்.';
+
+  @override
+  String get supportRenewalTermsGoogle =>
+      'வாராந்திர மற்றும் மாதாந்திர ஆதரவு ரத்து செய்யும் வரை தானாகப் புதுப்பிக்கப்படும். உறுதிப்படுத்தும்போது உங்கள் Google Play கணக்கில் கட்டணம் வசூலிக்கப்படும். புதுப்பிப்பதற்கு குறைந்தது 24 மணி நேரம் முன்பு Google Play சந்தாக்களில் ரத்து செய்யுங்கள்.';
+
+  @override
+  String get supportRestored => 'உங்கள் ஆதரவு மீட்டெடுக்கப்பட்டது ♥';
+
+  @override
+  String get supportNothingToRestore =>
+      'மீட்டெடுக்க வாங்குதல்கள் எதுவும் இல்லை';
+
+  @override
+  String get supportManage => 'ஆதரவை நிர்வகி';
+
+  @override
+  String get supportThanksToast => 'ஜாப்மித்ராவை ஆதரித்ததற்கு நன்றி ♥';
+
+  @override
+  String get supportPendingToast =>
+      'உங்கள் வாங்குதல் ஒப்புதலுக்காகக் காத்திருக்கிறது';
+
+  @override
+  String get supportFailedToast =>
+      'வாங்குதலை முடிக்க இயலவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get supportUnavailable =>
+      'இப்போது வாங்குதல்கள் கிடைக்கவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get supportRestore => 'வாங்குதல்களை மீட்டெடு';
+
+  @override
+  String get followUs => 'எங்களைப் பின்தொடருங்கள்';
+
+  @override
+  String get socialWebsite => 'இணையதளம்';
+
+  @override
+  String get socialDeveloper => 'டெவலப்பர்';
 }

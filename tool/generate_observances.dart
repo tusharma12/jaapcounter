@@ -50,7 +50,44 @@ void main() {
           "${end == null ? '' : ", end: '$end'"}),",
     ));
   }
-  rows.sort((a, b) => a.$1.compareTo(b.$1));
+  // Monthly vrat days. A generic day that coincides with a named festival
+  // (Guru or Kartik Purnima, Sarva Pitru Amavasya, Maha Shivaratri) is left
+  // to the festival.
+  final festivalDays = {
+    for (final f in (data['festivals']! as List).cast<Map<String, Object?>>())
+      '${f['id']}@${f['start']}',
+  };
+  bool coveredByFestival(String kind, String date) => festivalDays.any(
+    (key) =>
+        key.endsWith('@$date') &&
+        key.contains(kind == 'shivaratri' ? 'shivaratri' : kind),
+  );
+  for (final kind in [
+    'purnima',
+    'amavasya',
+    'pradosh',
+    'sankashti',
+    'shivaratri',
+  ]) {
+    for (final e in (data[kind]! as List).cast<Map<String, Object?>>()) {
+      final date = e['date']! as String;
+      if ((kind == 'purnima' || kind == 'amavasya' || kind == 'shivaratri') &&
+          coveredByFestival(kind, date)) {
+        continue;
+      }
+      rows.add((
+        date,
+        "  Observance(id: '$kind', kind: ObservanceKind.$kind, start: '$date'),",
+      ));
+    }
+  }
+  // By date, then in the order added (Ekadashi, festivals, then the vrat
+  // days), so two on one day always come out the same way round.
+  final order = {for (final (i, row) in rows.indexed) row: i};
+  rows.sort((a, b) {
+    final byDate = a.$1.compareTo(b.$1);
+    return byDate != 0 ? byDate : order[a]!.compareTo(order[b]!);
+  });
   for (final row in rows) {
     out.writeln(row.$2);
   }

@@ -19,13 +19,6 @@ abstract final class AppLanguages {
   /// their original script rather than in Roman letters.
   static const Set<String> devanagari = {'hi', 'mr'};
 
-  /// The stories are written in English and Hindi. Marathi readers get the
-  /// Hindi telling, in the script they read; everyone else, English.
-  static String storyLanguage(String code) => switch (code) {
-    'hi' || 'mr' => 'hi',
-    _ => code,
-  };
-
   /// The speech recogniser's locale for dictating a mantra.
   static String dictationLocale(String code) => switch (code) {
     'en' => 'en_US',

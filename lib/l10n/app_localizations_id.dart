@@ -15,6 +15,12 @@ class AppL10nId extends AppL10n {
   String get tagline => 'Teman Bhakti, Setiap Hari';
 
   @override
+  String get brandName => 'JaapMitra';
+
+  @override
+  String get brandTagline => 'Teman Bhakti';
+
+  @override
   String get navJaap => 'Japa';
 
   @override
@@ -22,6 +28,9 @@ class AppL10nId extends AppL10n {
 
   @override
   String get navStories => 'Kisah';
+
+  @override
+  String get navDates => 'Tanggal Hari Raya';
 
   @override
   String get navSettings => 'Pengaturan';
@@ -98,7 +107,7 @@ class AppL10nId extends AppL10n {
   }
 
   @override
-  String get resetCurrentMala => 'Ulangi mala ini';
+  String get resetCurrentMala => 'Ulangi mala hari ini';
 
   @override
   String get resetCurrentMalaBody =>
@@ -595,7 +604,7 @@ class AppL10nId extends AppL10n {
       'Masuk ke mode meditasi dengan penghitung yang bersih dan tenang.';
 
   @override
-  String get onbLookTitle => 'Sesuaikan sesuka Anda';
+  String get onbLookTitle => 'Penyesuaian membuat semuanya mudah';
 
   @override
   String get onbLookBody =>
@@ -620,6 +629,9 @@ class AppL10nId extends AppL10n {
 
   @override
   String get blackout => 'Gelap';
+
+  @override
+  String get meditate => 'Meditasi';
 
   @override
   String get timer => 'Timer';
@@ -676,6 +688,9 @@ class AppL10nId extends AppL10n {
 
   @override
   String get music => 'Musik';
+
+  @override
+  String get chooseMusic => 'Pilih musik';
 
   @override
   String get playMusic => 'Putar musik';
@@ -760,6 +775,9 @@ class AppL10nId extends AppL10n {
 
   @override
   String get chooseTheme => 'Pilih Tema';
+
+  @override
+  String get seeMore => 'Lihat lainnya';
 
   @override
   String get themeAuto => 'Otomatis';
@@ -957,6 +975,24 @@ class AppL10nId extends AppL10n {
   String get malasPerDay => 'Mala per hari';
 
   @override
+  String get goalBeginner => 'Pemula';
+
+  @override
+  String get goalSteady => 'Rutin';
+
+  @override
+  String get goalTraditional => 'Tradisional';
+
+  @override
+  String get goalDevoted => 'Tekun';
+
+  @override
+  String get customGoal => 'Target sendiri';
+
+  @override
+  String get setJaapCount => 'Atur dengan jumlah japa';
+
+  @override
   String goalMalasPerDay(int malas, String jaap) {
     String _temp0 = intl.Intl.pluralLogic(
       malas,
@@ -980,6 +1016,13 @@ class AppL10nId extends AppL10n {
   @override
   String get onbGoalBody =>
       'Mulailah dari yang kecil: latihan yang konsisten lebih penting daripada angka besar. Anda bisa mengubahnya kapan saja.';
+
+  @override
+  String get onbRemindersTitle => 'Pengingat';
+
+  @override
+  String get onbRemindersBody =>
+      'Pengingat lembut untuk japa setiap hari, dan catatan sebelum Ekadashi dan hari raya.';
 
   @override
   String get shareProgress => 'Bagikan kemajuan saya';
@@ -1228,6 +1271,53 @@ class AppL10nId extends AppL10n {
       'rakshaBandhan': 'Raksha Bandhan',
       'krishnaJanmashtami': 'Krishna Janmashtami',
       'ganeshChaturthi': 'Ganesh Chaturthi',
+      'karvaChauth': 'Karva Chauth',
+      'ahoiAshtami': 'Ahoi Ashtami',
+      'dhanteras': 'Dhanteras',
+      'narakChaturdashi': 'Narak Chaturdashi',
+      'govardhanPuja': 'Govardhan Puja',
+      'bhaiDooj': 'Bhai Dooj',
+      'chhathPuja': 'Chhath Puja',
+      'sharadPurnima': 'Sharad Purnima',
+      'durgaAshtami': 'Durga Ashtami',
+      'devDiwali': 'Dev Diwali',
+      'gitaJayanti': 'Gita Jayanti',
+      'dattatreyaJayanti': 'Dattatreya Jayanti',
+      'lohri': 'Lohri',
+      'pongal': 'Pongal',
+      'maghBihu': 'Magh Bihu',
+      'guruGobindSinghJayanti': 'Guru Gobind Singh Jayanti',
+      'guruRavidasJayanti': 'Guru Ravidas Jayanti',
+      'holikaDahan': 'Holika Dahan',
+      'ugadi': 'Ugadi',
+      'baisakhi': 'Baisakhi',
+      'vishu': 'Vishu',
+      'akshayaTritiya': 'Akshaya Tritiya',
+      'parashuramaJayanti': 'Parashurama Jayanti',
+      'sitaNavami': 'Sita Navami',
+      'narasimhaJayanti': 'Narasimha Jayanti',
+      'buddhaPurnima': 'Waisak (Buddha Purnima)',
+      'vatSavitri': 'Vat Savitri',
+      'gangaDussehra': 'Ganga Dussehra',
+      'rathYatra': 'Rath Yatra',
+      'hariyaliTeej': 'Hariyali Teej',
+      'nagPanchami': 'Nag Panchami',
+      'hartalikaTeej': 'Hartalika Teej',
+      'radhaAshtami': 'Radha Ashtami',
+      'anantChaturdashi': 'Anant Chaturdashi',
+      'onam': 'Onam',
+      'pitruAmavasya': 'Sarva Pitru Amavasya',
+      'christmas': 'Natal',
+      'goodFriday': 'Jumat Agung',
+      'easter': 'Paskah',
+      'eidAlFitr': 'Idulfitri',
+      'eidAlAdha': 'Iduladha',
+      'muharram': 'Muharam',
+      'miladUnNabi': 'Maulid Nabi',
+      'parsiNewYear': 'Tahun Baru Parsi',
+      'republicDay': 'Hari Republik India',
+      'independenceDay': 'Hari Kemerdekaan India',
+      'gandhiJayanti': 'Gandhi Jayanti',
       'other': 'Hari raya',
     });
     return '$_temp0';
@@ -1281,11 +1371,58 @@ class AppL10nId extends AppL10n {
   String get observancesNone => 'Tidak ada dalam beberapa minggu ke depan';
 
   @override
-  String get festivalReminders => 'Pengingat Ekadashi dan hari raya';
+  String get festivalReminders => 'Pengingat hari raya';
 
   @override
   String get festivalRemindersHint =>
-      'Pemberitahuan pada pagi hari Ekadashi dan hari raya';
+      'Diwali, Navratri, dan hari raya lainnya: malam sebelumnya dan pagi harinya';
+
+  @override
+  String get vratPurnima => 'Purnima';
+
+  @override
+  String get vratAmavasya => 'Amavasya';
+
+  @override
+  String get vratPradosh => 'Pradosh Vrat';
+
+  @override
+  String get vratSankashti => 'Sankashti Chaturthi';
+
+  @override
+  String get vratShivaratri => 'Masik Shivaratri';
+
+  @override
+  String get filterAll => 'Semua';
+
+  @override
+  String get filterLabel => 'Tampilkan';
+
+  @override
+  String get filterEkadashi => 'Ekadashi';
+
+  @override
+  String get filterFestivals => 'Hari raya';
+
+  @override
+  String get dateReminders => 'Pengingat Panchang';
+
+  @override
+  String get dateRemindersHint =>
+      'Panchang adalah kalender Hindu. Pemberitahuan pada malam sebelumnya dan pagi hari Ekadashi, Purnima, Amavasya, Pradosh, dan lainnya.';
+
+  @override
+  String get ekadashiReminders => 'Pengingat Ekadashi';
+
+  @override
+  String get ekadashiRemindersHint =>
+      'Pemberitahuan setiap Ekadashi, dua kali sebulan';
+
+  @override
+  String get dailyJaapReminder => 'Pengingat japa harian';
+
+  @override
+  String get playMusicWhileChanting => 'Putar musik saat berjapa';
 
   @override
   String festivalNotificationBody(String name) {
@@ -1330,4 +1467,139 @@ class AppL10nId extends AppL10n {
   @override
   String get diagnosticsNoMail =>
       'Aplikasi email tidak ditemukan. Coba bagikan sebagai file.';
+
+  @override
+  String get supportTitle => 'Dukung pengembang';
+
+  @override
+  String get supportRowHint => 'Jaga JaapMitra tetap gratis untuk semua';
+
+  @override
+  String get supportThankYou => 'Terima kasih ♥';
+
+  @override
+  String get supportHeroTitle => 'Jaga JaapMitra tetap gratis';
+
+  @override
+  String get supportHeroBody =>
+      'JaapMitra dibuat oleh satu pengembang independen. Tanpa iklan dan tidak ada yang dikunci. Jika membantu latihan Anda, Anda bisa ikut menjaganya tetap begitu.';
+
+  @override
+  String get supportThanksBody => 'Ini benar-benar berarti.';
+
+  @override
+  String get supportTiersTitle => 'Jadi pendukung';
+
+  @override
+  String get supportTiersSubtitle =>
+      'Membantu biaya pengembangan jangka panjang dan fitur baru.';
+
+  @override
+  String get supportTierSmall => 'Pendukung';
+
+  @override
+  String get supportTierLarge => 'Pendukung besar';
+
+  @override
+  String get supportTierLifetime => 'Pendukung seumur hidup';
+
+  @override
+  String get supportWeeklyNote => 'Mingguan · batalkan kapan saja';
+
+  @override
+  String get supportMonthlyNote => 'Bulanan · batalkan kapan saja';
+
+  @override
+  String get supportLifetimeNote => 'Sekali bayar';
+
+  @override
+  String get supportBestValue => 'PALING HEMAT';
+
+  @override
+  String supportPerWeek(String price) {
+    return '$price / minggu';
+  }
+
+  @override
+  String supportPerMonth(String price) {
+    return '$price / bulan';
+  }
+
+  @override
+  String supportCtaWeekly(String price) {
+    return 'Dukung $price / minggu';
+  }
+
+  @override
+  String supportCtaMonthly(String price) {
+    return 'Dukung $price / bulan';
+  }
+
+  @override
+  String supportCtaLifetime(String price) {
+    return 'Dukung $price, sekali';
+  }
+
+  @override
+  String get supportTipsTitle => 'Beri tip';
+
+  @override
+  String get supportTipsSubtitle =>
+      'Ucapan terima kasih sekali saja. Beri sesering yang Anda mau.';
+
+  @override
+  String get supportTipCoffee => 'Tip kopi';
+
+  @override
+  String get supportTipGift => 'Tip hadiah';
+
+  @override
+  String get supportTipGenerous => 'Tip murah hati';
+
+  @override
+  String get supportUnlocksNothing =>
+      'Dukungan sepenuhnya opsional dan tidak membuka apa pun. Semua fitur tetap gratis untuk semua orang.';
+
+  @override
+  String get supportRenewalTermsApple =>
+      'Dukungan mingguan dan bulanan diperpanjang otomatis hingga dibatalkan. Pembayaran ditagihkan ke Apple ID Anda saat konfirmasi. Batalkan minimal 24 jam sebelum perpanjangan di pengaturan akun App Store Anda.';
+
+  @override
+  String get supportRenewalTermsGoogle =>
+      'Dukungan mingguan dan bulanan diperpanjang otomatis hingga dibatalkan. Pembayaran ditagihkan ke akun Google Play Anda saat konfirmasi. Batalkan minimal 24 jam sebelum perpanjangan di langganan Google Play.';
+
+  @override
+  String get supportRestored => 'Dukungan Anda telah dipulihkan ♥';
+
+  @override
+  String get supportNothingToRestore => 'Tidak ada pembelian untuk dipulihkan';
+
+  @override
+  String get supportManage => 'Kelola dukungan';
+
+  @override
+  String get supportThanksToast => 'Terima kasih telah mendukung JaapMitra ♥';
+
+  @override
+  String get supportPendingToast => 'Pembelian Anda menunggu persetujuan';
+
+  @override
+  String get supportFailedToast =>
+      'Pembelian tidak dapat diselesaikan. Silakan coba lagi.';
+
+  @override
+  String get supportUnavailable =>
+      'Pembelian tidak tersedia saat ini. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get supportRestore => 'Pulihkan pembelian';
+
+  @override
+  String get followUs => 'Ikuti kami';
+
+  @override
+  String get socialWebsite => 'Situs web';
+
+  @override
+  String get socialDeveloper => 'Pengembang';
 }

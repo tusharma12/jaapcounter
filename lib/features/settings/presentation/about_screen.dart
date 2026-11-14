@@ -6,6 +6,7 @@ import '../../../app/theme/app_dimens.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../backup/presentation/backup_controllers.dart';
+import '../../support/presentation/social_links_row.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -51,6 +52,10 @@ class AboutScreen extends ConsumerWidget {
                   Text(l10n.tagline, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: Insets.xxl),
                   Text(l10n.aboutBody, style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: Insets.xxl),
+                  Text(l10n.followUs, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: Insets.sm),
+                  const SocialLinksRow(),
                   const Spacer(),
                   if (version != null)
                     Text(
