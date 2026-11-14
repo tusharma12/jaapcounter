@@ -140,6 +140,12 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setFestivalReminders(bool enabled) =>
       _save(state.copyWith(festivalReminders: enabled));
 
+  Future<void> setObservanceReminderMinutes(int minutes) =>
+      _save(state.copyWith(observanceReminderMinutes: minutes));
+
+  Future<void> setObservanceEveReminder(bool enabled) =>
+      _save(state.copyWith(observanceEveReminder: enabled));
+
   Future<void> setLockScreenCounter(bool enabled) =>
       _save(state.copyWith(lockScreenCounter: enabled));
 

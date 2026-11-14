@@ -1281,11 +1281,30 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'A note at 6 am on Ekadashi and festival days';
+      'A note on the morning of Ekadashi and festival days';
 
   @override
   String festivalNotificationBody(String name) {
     return 'Today is $name. A blessed day for Naam Jap.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'On the day';
+
+  @override
+  String get observanceEveReminder => 'Also the evening before';
+
+  @override
+  String get observanceEveReminderHint => 'At 7 pm, to prepare for the fast';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'Tomorrow is $name. Prepare for a day of Naam Jap.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'Next: $name, $date';
   }
 
   @override

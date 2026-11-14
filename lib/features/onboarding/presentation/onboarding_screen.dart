@@ -26,6 +26,9 @@ import '../../sadhana/presentation/daily_goal_picker.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../reminders/presentation/reminder_controllers.dart';
 import '../../reminders/presentation/reminders_screen.dart';
+import '../../festivals/presentation/observance_names.dart';
+import '../../festivals/presentation/observance_providers.dart';
+import '../../festivals/presentation/observances_card.dart';
 import '../../../core/constants/app_languages.dart';
 
 /// One welcome, one tour of the features, then three that make the app the user's own:
@@ -48,6 +51,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     hour: RemindersController.defaultMinutes ~/ 60,
     minute: RemindersController.defaultMinutes % 60,
   );
+
+  /// Notes on the morning of Ekadashi and festivals, on unless switched off.
+  bool _observanceReminders = true;
 
   @override
   void didChangeDependencies() {
@@ -81,6 +87,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             reminder.hour * 60 + reminder.minute,
             reminderCopy,
           );
+    }
+    if (_observanceReminders) {
+      await ref
+          .read(remindersProvider.notifier)
+          .setObservanceReminders(true, reminderCopy);
     }
     await ref.read(settingsProvider.notifier).completeOnboarding();
     if (mounted) context.go('/jaap');
@@ -137,6 +148,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         onChanged: (goal) => setState(() => _goal = goal),
         reminder: _reminder,
         onReminderChanged: (time) => setState(() => _reminder = time),
+        observanceReminders: _observanceReminders,
+        onObservanceRemindersChanged: (on) =>
+            setState(() => _observanceReminders = on),
       ),
     ];
 
@@ -701,14 +715,17 @@ class _MantraPage extends ConsumerWidget {
   }
 }
 
-/// How much to chant each day, in malas or in Jaap.
-class _GoalPage extends StatelessWidget {
+/// How much to chant each day, in malas or in Jaap, and the reminders that
+/// keep the practice going.
+class _GoalPage extends ConsumerWidget {
   const _GoalPage({
     required this.goal,
     required this.malaSize,
     required this.onChanged,
     required this.reminder,
     required this.onReminderChanged,
+    required this.observanceReminders,
+    required this.onObservanceRemindersChanged,
   });
 
   final int goal;
@@ -719,11 +736,16 @@ class _GoalPage extends StatelessWidget {
   final TimeOfDay? reminder;
   final ValueChanged<TimeOfDay?> onReminderChanged;
 
+  /// Whether Ekadashi and festival notes will be switched on.
+  final bool observanceReminders;
+  final ValueChanged<bool> onObservanceRemindersChanged;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final palette = context.palette;
     final time = reminder;
+    final next = ref.watch(upcomingObservancesProvider).firstOrNull;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: Insets.page),
       child: Column(
@@ -796,6 +818,34 @@ class _GoalPage extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: Insets.sm),
+          Material(
+            key: const ValueKey('onboarding-observance-reminders'),
+            color: palette.card,
+            borderRadius: BorderRadius.circular(Radii.md),
+            clipBehavior: Clip.antiAlias,
+            child: SwitchListTile(
+              secondary: Icon(
+                Icons.nightlight_outlined,
+                color: palette.saffron,
+              ),
+              title: Text(
+                l10n.festivalReminders,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              subtitle: Text(
+                next == null
+                    ? l10n.festivalRemindersHint
+                    : l10n.nextObservance(
+                        observanceName(l10n, next),
+                        observanceDates(context, next),
+                      ),
+              ),
+              value: observanceReminders,
+              onChanged: onObservanceRemindersChanged,
+            ),
+          ),
+          const SizedBox(height: Insets.xl),
         ],
       ),
     );

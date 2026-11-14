@@ -1285,11 +1285,30 @@ class AppL10nId extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'Pemberitahuan pukul 06.00 pada hari Ekadashi dan hari raya';
+      'Pemberitahuan pada pagi hari Ekadashi dan hari raya';
 
   @override
   String festivalNotificationBody(String name) {
     return 'Hari ini $name. Hari yang suci untuk japa.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'Pada harinya';
+
+  @override
+  String get observanceEveReminder => 'Juga malam sebelumnya';
+
+  @override
+  String get observanceEveReminderHint => 'Pukul 19.00, untuk bersiap berpuasa';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'Besok $name. Bersiaplah untuk hari japa.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'Berikutnya: $name, $date';
   }
 
   @override

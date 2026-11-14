@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import 'dart:ui' show Color;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -63,7 +64,9 @@ class NotificationService {
 
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // Status bar icons must be one colour, so a white silhouette of the
+        // grandfather; the full-colour art rides along as the large icon.
+        android: AndroidInitializationSettings('ic_stat_jaapmitra'),
         iOS: DarwinInitializationSettings(
           // Permission is requested when the user first turns a reminder on,
           // not on a cold first launch.
@@ -171,6 +174,9 @@ class NotificationService {
             channelDescription: channelDescription,
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
+            icon: 'ic_stat_jaapmitra',
+            largeIcon: DrawableResourceAndroidBitmap('jaapmitra_icon'),
+            color: Color(0xFFF5A623),
           ),
           iOS: DarwinNotificationDetails(),
         ),

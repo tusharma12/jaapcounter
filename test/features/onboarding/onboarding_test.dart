@@ -127,6 +127,8 @@ void main() {
     expect(find.text('Your daily goal'), findsOneWidget);
     // A daily reminder is offered on the goal page, at 7:00 PM by default.
     expect(find.text('7:00 PM'), findsOneWidget);
+    // Ekadashi and festival notes are offered too, on by default.
+    expect(find.text('Ekadashi and festival reminders'), findsOneWidget);
     await tester.tap(find.text('11 malas'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Start Jap'));
@@ -140,6 +142,12 @@ void main() {
     final jaap = notifications.synced.where((r) => r.date == null).toList();
     expect(jaap, hasLength(1));
     expect((jaap.single.hour, jaap.single.minute), (19, 0));
+    expect(settings.festivalReminders, isTrue);
+    expect(
+      notifications.synced.where((r) => r.date != null),
+      isNotEmpty,
+      reason: 'the coming Ekadashis and festivals are scheduled',
+    );
   });
 
   group('the mantra page', () {
@@ -310,5 +318,57 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Your Digital Jap Mala'), findsOneWidget);
     });
+  });
+
+  testWidgets('Ekadashi reminders can be left off in onboarding', (
+    tester,
+  ) async {
+    await usePhoneSurface(tester);
+    final notifications = _FakeNotifications();
+    final container = await _container(notifications);
+    final router = GoRouter(
+      initialLocation: '/onboarding',
+      routes: [
+        GoRoute(
+          path: '/onboarding',
+          builder: (_, _) => const OnboardingScreen(),
+        ),
+        GoRoute(path: '/jaap', builder: (_, _) => const Text('counter')),
+      ],
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          theme: AppTheme.light(),
+          routerConfig: router,
+          localizationsDelegates: const [
+            AppL10n.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppL10n.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+
+    final row = find.byKey(const ValueKey('onboarding-observance-reminders'));
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: row, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start Jap'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(settingsProvider).festivalReminders, isFalse);
+    expect(notifications.synced.where((r) => r.date != null), isEmpty);
   });
 }

@@ -20,7 +20,7 @@
             android:layout_width="18dp"
             android:layout_height="18dp"
             android:layout_marginEnd="6dp"
-            android:src="@mipmap/ic_launcher"
+            android:src="@drawable/jaapmitra_icon"
             android:contentDescription="@null" />
 
         <TextView

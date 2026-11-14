@@ -150,9 +150,9 @@ void main() {
     });
 
     test('the next observances are scheduled once, at 6 am', () async {
-      await container
-          .read(settingsProvider.notifier)
-          .setFestivalReminders(true);
+      final settings = container.read(settingsProvider.notifier);
+      await settings.setFestivalReminders(true);
+      await settings.setObservanceEveReminder(false);
       await reschedule();
 
       final first = notifications.synced.first;
@@ -164,6 +164,48 @@ void main() {
       expect(first.body, contains('Indira Ekadashi'));
       expect(first.date, DateTime(2026, 10, 6));
       expect((first.hour, first.minute), (6, 0));
+      expect(
+        notifications.synced.map((r) => r.id).toSet(),
+        hasLength(notifications.synced.length),
+        reason: 'ids never collide',
+      );
+    });
+
+    test('the evening before is on unless switched off', () async {
+      await container
+          .read(settingsProvider.notifier)
+          .setFestivalReminders(true);
+      await reschedule();
+
+      expect(
+        notifications.synced
+            .where((r) => r.title == 'Indira Ekadashi')
+            .map((r) => r.date),
+        [DateTime(2026, 10, 5), DateTime(2026, 10, 6)],
+      );
+    });
+
+    test('come at the chosen time, and the evening before if asked', () async {
+      final settings = container.read(settingsProvider.notifier);
+      await settings.setFestivalReminders(true);
+      await settings.setObservanceReminderMinutes(5 * 60 + 30);
+      await settings.setObservanceEveReminder(true);
+      await reschedule();
+
+      final indira = notifications.synced
+          .where((r) => r.title == 'Indira Ekadashi')
+          .toList();
+      expect(indira, hasLength(2));
+      final (eve, day) = (indira.first, indira.last);
+      expect(eve.date, DateTime(2026, 10, 5));
+      expect((eve.hour, eve.minute), (19, 0));
+      expect(eve.body, startsWith('Tomorrow is Indira Ekadashi'));
+      expect(day.date, DateTime(2026, 10, 6));
+      expect((day.hour, day.minute), (5, 30));
+      expect(
+        notifications.synced,
+        hasLength(RemindersController.observancesAhead * 2),
+      );
       expect(
         notifications.synced.map((r) => r.id).toSet(),
         hasLength(notifications.synced.length),

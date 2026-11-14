@@ -1262,11 +1262,30 @@ class AppL10nGu extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'એકાદશી અને તહેવારના દિવસે સવારે 6 વાગ્યે એક સૂચના';
+      'એકાદશી અને તહેવારના દિવસે સવારે એક સૂચના';
 
   @override
   String festivalNotificationBody(String name) {
     return 'આજે $name છે. નામ જાપ માટે શુભ દિવસ.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'એ જ દિવસે';
+
+  @override
+  String get observanceEveReminder => 'આગલી સાંજે પણ';
+
+  @override
+  String get observanceEveReminderHint => 'સાંજે 7 વાગ્યે, ઉપવાસની તૈયારી માટે';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'આવતીકાલે $name છે. નામ જાપના દિવસની તૈયારી કરો.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'આગળ: $name, $date';
   }
 
   @override

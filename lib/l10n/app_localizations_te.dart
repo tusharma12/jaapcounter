@@ -1282,12 +1282,31 @@ class AppL10nTe extends AppL10n {
   String get festivalReminders => 'ఏకాదశి, పండుగ రిమైండర్‌లు';
 
   @override
-  String get festivalRemindersHint =>
-      'ఏకాదశి, పండుగ రోజుల్లో ఉదయం 6 గంటలకు ఒక సందేశం';
+  String get festivalRemindersHint => 'ఏకాదశి, పండుగ రోజుల్లో ఉదయం ఒక సందేశం';
 
   @override
   String festivalNotificationBody(String name) {
     return 'ఈ రోజు $name. నామ జపానికి శుభ దినం.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'అదే రోజు';
+
+  @override
+  String get observanceEveReminder => 'ముందు రోజు సాయంత్రం కూడా';
+
+  @override
+  String get observanceEveReminderHint =>
+      'సాయంత్రం 7 గంటలకు, ఉపవాసానికి సిద్ధం కావడానికి';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'రేపు $name. నామ జప దినానికి సిద్ధం కండి.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'తదుపరి: $name, $date';
   }
 
   @override

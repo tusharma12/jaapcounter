@@ -1269,11 +1269,30 @@ class AppL10nTh extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'แจ้งเตือนเวลา 6 โมงเช้าในวันเอกาทศีและวันเทศกาล';
+      'แจ้งเตือนตอนเช้าในวันเอกาทศีและวันเทศกาล';
 
   @override
   String festivalNotificationBody(String name) {
     return 'วันนี้คือวัน$name วันมงคลสำหรับการสวดมนต์';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'ในวันนั้น';
+
+  @override
+  String get observanceEveReminder => 'แจ้งเตือนเย็นวันก่อนด้วย';
+
+  @override
+  String get observanceEveReminderHint => 'เวลา 1 ทุ่ม เพื่อเตรียมตัวถือศีลอด';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'พรุ่งนี้คือวัน$name เตรียมตัวสำหรับวันสวดมนต์';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'ถัดไป: $name, $date';
   }
 
   @override

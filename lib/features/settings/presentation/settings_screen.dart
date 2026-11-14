@@ -154,16 +154,12 @@ class SettingsScreen extends ConsumerWidget {
                   subtitle: l10n.festivalRemindersHint,
                   icon: Icons.nightlight_outlined,
                   value: settings.festivalReminders,
-                  onChanged: (on) async {
-                    final reminders = ref.read(remindersProvider.notifier);
-                    if (on) await reminders.requestPermission();
-                    await controller.setFestivalReminders(on);
-                    if (context.mounted) {
-                      await reminders.reschedule(
+                  onChanged: (on) => ref
+                      .read(remindersProvider.notifier)
+                      .setObservanceReminders(
+                        on,
                         RemindersScreen.copyFrom(AppL10n.of(context)),
-                      );
-                    }
-                  },
+                      ),
                 ),
               ],
             ),

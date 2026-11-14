@@ -54,9 +54,7 @@ void main() {
     expect(container.read(activeMantraProvider)!.id, 'builtin.radha');
   });
 
-  testWidgets('each language starts on its own default mantra', (
-    tester,
-  ) async {
+  testWidgets('each language starts on its own default mantra', (tester) async {
     await container.read(mantraListProvider.future);
     const expected = {
       'pa': 'builtin.waheguru',

@@ -6,6 +6,7 @@ import '../../../core/services/notification_service.dart';
 import '../../../core/utils/day_key.dart';
 import '../../festivals/domain/observance.dart';
 import '../../festivals/presentation/observance_providers.dart';
+import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../domain/reminder.dart';
 
@@ -22,12 +23,16 @@ class ReminderCopy {
     required this.goalBody,
     this.observanceName,
     this.observanceBody,
+    this.observanceEveBody,
   });
 
   /// An observance's name and its notification line, for Ekadashi and
   /// festival reminders. Absent, none are scheduled.
   final String Function(Observance)? observanceName;
   final String Function(String name)? observanceBody;
+
+  /// The line for the note the evening before. Absent, none is scheduled.
+  final String Function(String name)? observanceEveBody;
 
   final String jaapTitle;
   final String jaapBody;
@@ -98,8 +103,12 @@ class RemindersController extends AsyncNotifier<List<Reminder>> {
   /// First id for observance notifications; ordinary reminders stay below.
   static const int observanceIdBase = 0x10000000;
 
-  /// Ekadashi and festival notifications scheduled ahead. Kept well under
-  /// iOS's limit of 64 pending notifications, and topped up on every launch.
+  /// First id for the notes the evening before an observance.
+  static const int observanceEveIdBase = observanceIdBase + 0x1000;
+
+  /// Ekadashi and festival days scheduled ahead. Even with a note the
+  /// evening before each, this stays well under iOS's limit of 64 pending
+  /// notifications, and it is topped up on every launch.
   static const int observancesAhead = 12;
 
   /// Rewrites the platform schedule from the stored reminders. Called after
@@ -124,23 +133,46 @@ class RemindersController extends AsyncNotifier<List<Reminder>> {
     final name = copy.observanceName;
     final body = copy.observanceBody;
     if (name == null || body == null) return const [];
-    if (!ref.read(settingsProvider).festivalReminders) return const [];
+    final settings = ref.read(settingsProvider);
+    if (!settings.festivalReminders) return const [];
     final upcoming = ref
         .read(observanceCalendarProvider)
         .upcoming(ref.read(clockProvider)(), withinDays: 120)
-        .take(observancesAhead);
-    var i = 0;
+        .take(observancesAhead)
+        .toList();
+    final at = settings.observanceReminderMinutes;
+    final eveBody = copy.observanceEveBody;
+    const eve = AppSettings.observanceEveMinutes;
     return [
-      for (final observance in upcoming)
+      for (final (i, observance) in upcoming.indexed) ...[
+        if (settings.observanceEveReminder && eveBody != null)
+          ScheduledReminder(
+            id: observanceEveIdBase + i,
+            hour: eve ~/ 60,
+            minute: eve % 60,
+            title: name(observance),
+            body: eveBody(name(observance)),
+            date: DayKeys.parse(DayKeys.addDays(observance.start, -1)),
+          ),
         ScheduledReminder(
-          id: observanceIdBase + i++,
-          hour: 6,
-          minute: 0,
+          id: observanceIdBase + i,
+          hour: at ~/ 60,
+          minute: at % 60,
           title: name(observance),
           body: body(name(observance)),
           date: DayKeys.parse(observance.start),
         ),
+      ],
     ];
+  }
+
+  /// Turns the Ekadashi and festival notes on or off, asking for permission
+  /// when they come on, and reschedules.
+  Future<bool> setObservanceReminders(bool enabled, ReminderCopy copy) async {
+    final granted = enabled ? await requestPermission() : true;
+    await ref.read(settingsProvider.notifier).setFestivalReminders(enabled);
+    await reschedule(copy);
+    return granted;
   }
 
   /// True when the platform let us post notifications.

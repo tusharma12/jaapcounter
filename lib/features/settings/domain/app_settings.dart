@@ -26,6 +26,8 @@ class AppSettings {
     this.beadMarkerInterval = 0,
     this.graceDaysEnabled = true,
     this.festivalReminders = false,
+    this.observanceReminderMinutes = defaultObservanceReminderMinutes,
+    this.observanceEveReminder = true,
     this.lockScreenCounter = false,
     this.usageStats = true,
   });
@@ -34,6 +36,12 @@ class AppSettings {
   static const List<int> beadMarkerIntervals = [0, 27, 54];
 
   static const double defaultBackgroundDim = 0.45;
+
+  /// Ekadashi and festival notes come at 6:00 AM unless the user moves them.
+  static const int defaultObservanceReminderMinutes = 6 * 60;
+
+  /// The note the evening before an observance comes at 7:00 PM.
+  static const int observanceEveMinutes = 19 * 60;
   static const double minBackgroundDim = 0.0;
   static const double maxBackgroundDim = 0.85;
 
@@ -86,6 +94,13 @@ class AppSettings {
   /// A notification on the morning of Ekadashi and other observances.
   final bool festivalReminders;
 
+  /// Minutes after midnight for the note on the day itself.
+  final int observanceReminderMinutes;
+
+  /// A second note the evening before, to prepare for a fast. On unless an
+  /// existing user had the festival notes without it.
+  final bool observanceEveReminder;
+
   /// A +1 button on the lock screen, kept in step with the counter. A
   /// per-device choice, so it is not part of a backup.
   final bool lockScreenCounter;
@@ -122,6 +137,8 @@ class AppSettings {
     int? beadMarkerInterval,
     bool? graceDaysEnabled,
     bool? festivalReminders,
+    int? observanceReminderMinutes,
+    bool? observanceEveReminder,
     bool? lockScreenCounter,
     bool? usageStats,
   }) {
@@ -151,6 +168,10 @@ class AppSettings {
       beadMarkerInterval: beadMarkerInterval ?? this.beadMarkerInterval,
       graceDaysEnabled: graceDaysEnabled ?? this.graceDaysEnabled,
       festivalReminders: festivalReminders ?? this.festivalReminders,
+      observanceReminderMinutes:
+          observanceReminderMinutes ?? this.observanceReminderMinutes,
+      observanceEveReminder:
+          observanceEveReminder ?? this.observanceEveReminder,
       lockScreenCounter: lockScreenCounter ?? this.lockScreenCounter,
       usageStats: usageStats ?? this.usageStats,
     );
@@ -199,6 +220,10 @@ class AppSettings {
       beadMarkerInterval: _validInterval(read<int>('beadMarkerInterval')),
       graceDaysEnabled: read<bool>('graceDaysEnabled'),
       festivalReminders: read<bool>('festivalReminders'),
+      observanceReminderMinutes: validMinutes(
+        read<int>('observanceReminderMinutes'),
+      ),
+      observanceEveReminder: read<bool>('observanceEveReminder'),
     );
   }
 
@@ -220,7 +245,13 @@ class AppSettings {
     'beadMarkerInterval': beadMarkerInterval,
     'graceDaysEnabled': graceDaysEnabled,
     'festivalReminders': festivalReminders,
+    'observanceReminderMinutes': observanceReminderMinutes,
+    'observanceEveReminder': observanceEveReminder,
   };
+
+  /// [value] when it is a time of day, else null.
+  static int? validMinutes(int? value) =>
+      value != null && value >= 0 && value < 24 * 60 ? value : null;
 
   static int? _validInterval(int? value) =>
       beadMarkerIntervals.contains(value) ? value : null;
@@ -246,6 +277,8 @@ class AppSettings {
       other.beadMarkerInterval == beadMarkerInterval &&
       other.graceDaysEnabled == graceDaysEnabled &&
       other.festivalReminders == festivalReminders &&
+      other.observanceReminderMinutes == observanceReminderMinutes &&
+      other.observanceEveReminder == observanceEveReminder &&
       other.lockScreenCounter == lockScreenCounter &&
       other.usageStats == usageStats;
 
@@ -269,6 +302,8 @@ class AppSettings {
     beadMarkerInterval,
     graceDaysEnabled,
     festivalReminders,
+    observanceReminderMinutes,
+    observanceEveReminder,
     lockScreenCounter,
     usageStats,
   ]);

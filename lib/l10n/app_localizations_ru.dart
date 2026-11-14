@@ -1359,11 +1359,31 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'Уведомление в 6 утра в дни Экадаши и праздников';
+      'Уведомление утром в дни Экадаши и праздников';
 
   @override
   String festivalNotificationBody(String name) {
     return 'Сегодня $name. Благоприятный день для нама-джапы.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'В сам день';
+
+  @override
+  String get observanceEveReminder => 'Также накануне вечером';
+
+  @override
+  String get observanceEveReminderHint =>
+      'В 19:00, чтобы подготовиться к посту';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'Завтра $name. Подготовьтесь ко дню нама-джапы.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'Далее: $name, $date';
   }
 
   @override

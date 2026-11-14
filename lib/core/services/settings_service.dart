@@ -34,6 +34,8 @@ class SettingsService {
   static const _kBeadMarker = 'settings.beadMarkerInterval';
   static const _kGraceDays = 'settings.graceDays';
   static const _kFestivalReminders = 'settings.festivalReminders';
+  static const _kObservanceMinutes = 'settings.observanceReminderMinutes';
+  static const _kObservanceEve = 'settings.observanceEveReminder';
   static const _kLockScreenCounter = 'settings.lockScreenCounter';
   static const _kUsageStats = 'settings.usageStats';
   static const _kFavouriteStories = 'stories.favourites';
@@ -82,6 +84,14 @@ class SettingsService {
       },
       graceDaysEnabled: _prefs.getBool(_kGraceDays) ?? true,
       festivalReminders: _prefs.getBool(_kFestivalReminders) ?? false,
+      observanceReminderMinutes:
+          AppSettings.validMinutes(_prefs.getInt(_kObservanceMinutes)) ??
+          AppSettings.defaultObservanceReminderMinutes,
+      // Someone who already had the festival notes on keeps them as they
+      // were; everyone else gets the note the evening before too.
+      observanceEveReminder:
+          _prefs.getBool(_kObservanceEve) ??
+          !(_prefs.getBool(_kFestivalReminders) ?? false),
       lockScreenCounter: _prefs.getBool(_kLockScreenCounter) ?? false,
       usageStats: _prefs.getBool(_kUsageStats) ?? true,
     );
@@ -119,6 +129,11 @@ class SettingsService {
     await _prefs.setInt(_kBeadMarker, settings.beadMarkerInterval);
     await _prefs.setBool(_kGraceDays, settings.graceDaysEnabled);
     await _prefs.setBool(_kFestivalReminders, settings.festivalReminders);
+    await _prefs.setInt(
+      _kObservanceMinutes,
+      settings.observanceReminderMinutes,
+    );
+    await _prefs.setBool(_kObservanceEve, settings.observanceEveReminder);
     await _prefs.setBool(_kLockScreenCounter, settings.lockScreenCounter);
     await _prefs.setBool(_kUsageStats, settings.usageStats);
   }

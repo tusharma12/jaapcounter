@@ -1287,11 +1287,31 @@ class AppL10nTa extends AppL10n {
 
   @override
   String get festivalRemindersHint =>
-      'ஏகாதசி, பண்டிகை நாட்களில் காலை 6 மணிக்கு ஒரு குறிப்பு';
+      'ஏகாதசி, பண்டிகை நாட்களில் காலையில் ஒரு குறிப்பு';
 
   @override
   String festivalNotificationBody(String name) {
     return 'இன்று $name. நாம ஜபத்திற்கு உகந்த புனித நாள்.';
+  }
+
+  @override
+  String get observanceReminderOnTheDay => 'அன்றைய தினம்';
+
+  @override
+  String get observanceEveReminder => 'முந்தைய மாலையிலும்';
+
+  @override
+  String get observanceEveReminderHint =>
+      'மாலை 7 மணிக்கு, விரதத்திற்குத் தயாராக';
+
+  @override
+  String festivalEveNotificationBody(String name) {
+    return 'நாளை $name. நாம ஜப நாளுக்குத் தயாராகுங்கள்.';
+  }
+
+  @override
+  String nextObservance(String name, String date) {
+    return 'அடுத்தது: $name, $date';
   }
 
   @override

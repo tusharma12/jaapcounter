@@ -2158,7 +2158,7 @@ abstract class AppL10n {
   /// No description provided for @festivalRemindersHint.
   ///
   /// In en, this message translates to:
-  /// **'A note at 6 am on Ekadashi and festival days'**
+  /// **'A note on the morning of Ekadashi and festival days'**
   String get festivalRemindersHint;
 
   /// No description provided for @festivalNotificationBody.
@@ -2166,6 +2166,36 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Today is {name}. A blessed day for Naam Jap.'**
   String festivalNotificationBody(String name);
+
+  /// No description provided for @observanceReminderOnTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get observanceReminderOnTheDay;
+
+  /// No description provided for @observanceEveReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Also the evening before'**
+  String get observanceEveReminder;
+
+  /// No description provided for @observanceEveReminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At 7 pm, to prepare for the fast'**
+  String get observanceEveReminderHint;
+
+  /// No description provided for @festivalEveNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is {name}. Prepare for a day of Naam Jap.'**
+  String festivalEveNotificationBody(String name);
+
+  /// No description provided for @nextObservance.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}, {date}'**
+  String nextObservance(String name, String date);
 
   /// No description provided for @sendDiagnostics.
   ///

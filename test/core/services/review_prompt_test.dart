@@ -10,18 +10,14 @@ void main() {
   final now = DateTime(2026, 10, 16, 9);
 
   group('when a rating is due', () {
-    bool due({
-      int asked = 0,
-      DateTime? last,
-      int days = 0,
-      int beads = 0,
-    }) => ReviewPrompt.due(
-      timesAsked: asked,
-      lastAsked: last,
-      now: now,
-      activeDays: days,
-      lifetimeBeads: beads,
-    );
+    bool due({int asked = 0, DateTime? last, int days = 0, int beads = 0}) =>
+        ReviewPrompt.due(
+          timesAsked: asked,
+          lastAsked: last,
+          now: now,
+          activeDays: days,
+          lifetimeBeads: beads,
+        );
 
     test('not for a new user', () {
       expect(due(days: 1, beads: 300), isFalse);
