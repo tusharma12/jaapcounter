@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// What "Support the developer" sells. None of it unlocks anything: the app
 /// is free, and a supporter sees the same app as everyone else.
 ///
@@ -8,6 +10,11 @@
 /// Launch prices, in US dollars: weekly $1.99, monthly $7.99, lifetime
 /// $38.99; tips $1.99, $4.99 and $8.99.
 abstract final class SupportProducts {
+  /// Whether "Support the developer" is offered on this platform. Off on
+  /// Android until the Play products exist; the code stays, so turning it on
+  /// is this one line.
+  static bool get offered => defaultTargetPlatform != TargetPlatform.android;
+
   static const String _base = 'com.naamjapcounter.smaran';
 
   /// The ongoing tiers: two subscriptions and a one-time purchase.

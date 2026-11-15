@@ -45,7 +45,7 @@ class UserMusicStore {
   /// removed in favour of this one place, so the folder is cleared.
   static const String _legacyFolder = 'mantra_audio';
 
-  static const Set<String> allowedExtensions = {'mp3', 'm4a', 'aac', 'wav'};
+  static const Set<String> allowedExtensions = {'mp3', 'm4a', 'aac', 'wav', 'flac'};
 
   /// A fresh name for a new file, keeping [extension] so the player can tell
   /// the format.

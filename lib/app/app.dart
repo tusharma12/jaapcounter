@@ -11,6 +11,7 @@ import '../features/meditation/presentation/music_playback.dart';
 import '../features/reminders/presentation/reminder_controllers.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/settings/presentation/settings_controller.dart';
+import '../features/support/data/support_products.dart';
 import '../features/support/data/demo_purchase_gateway.dart';
 import '../features/support/presentation/support_controller.dart';
 import '../l10n/app_localizations.dart';
@@ -205,7 +206,7 @@ class _AppLifecycleState extends ConsumerState<_AppLifecycle>
         await reminders.reschedule(RemindersScreen.copyFrom(l10n));
         // Listens for purchases from here on, so one approved later or left
         // unfinished is still thanked and completed.
-        ref.read(supportProvider);
+        if (SupportProducts.offered) ref.read(supportProvider);
       });
     }
     return widget.child;

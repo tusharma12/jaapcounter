@@ -25,6 +25,7 @@ import '../../reminders/presentation/reminder_controllers.dart';
 import '../../reminders/presentation/reminders_screen.dart';
 import '../../sadhana/presentation/daily_goal_picker.dart';
 import '../../sadhana/presentation/sadhana_controllers.dart';
+import '../../support/data/support_products.dart';
 import '../../support/presentation/social_links_row.dart';
 import '../../support/presentation/support_controller.dart';
 import '../../jaap/presentation/widgets/hardware_count_keys.dart';
@@ -103,7 +104,7 @@ class SettingsScreen extends ConsumerWidget {
         ),
         children: [
           // First thing on the main page: supporting the developer.
-          if (section == null) ...[
+          if (section == null && SupportProducts.offered) ...[
             const _SupportRow(),
             const SizedBox(height: Insets.lg),
           ],

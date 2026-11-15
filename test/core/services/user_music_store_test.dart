@@ -36,6 +36,7 @@ void main() {
     test('an odd extension falls back to m4a', () {
       expect(UserMusicStore.newFileName('.exe'), endsWith('.m4a'));
       expect(UserMusicStore.newFileName('.WAV'), endsWith('.wav'));
+      expect(UserMusicStore.newFileName('.flac'), endsWith('.flac'));
     });
 
     test('paths always resolve into our own folder', () async {

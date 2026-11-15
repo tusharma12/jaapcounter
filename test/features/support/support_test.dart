@@ -145,21 +145,39 @@ void main() {
     expect(tester.getTopLeft(find.text('Instagram')).dy, greaterThan(icon.dy));
   });
 
-  testWidgets('Settings leads with Support the developer', (tester) async {
-    await usePhoneSurface(tester);
-    final container = await createTestContainer();
-    await pumpScreen(tester, container, const SettingsScreen());
-    await tester.pumpAndSettle();
+  testWidgets(
+    'Settings leads with Support the developer',
+    (tester) async {
+      await usePhoneSurface(tester);
+      final container = await createTestContainer();
+      await pumpScreen(tester, container, const SettingsScreen());
+      await tester.pumpAndSettle();
 
-    final support = find.byKey(const ValueKey('settings-support'));
-    expect(find.text('Support the developer'), findsOneWidget);
-    expect(find.text('Keep JaapMitra free for everyone'), findsOneWidget);
-    expect(
-      tester.getTopLeft(support).dy,
-      lessThan(tester.getTopLeft(find.text('JAAP')).dy),
-      reason: 'above every group',
-    );
-  });
+      final support = find.byKey(const ValueKey('settings-support'));
+      expect(find.text('Support the developer'), findsOneWidget);
+      expect(find.text('Keep JaapMitra free for everyone'), findsOneWidget);
+      expect(
+        tester.getTopLeft(support).dy,
+        lessThan(tester.getTopLeft(find.text('JAAP')).dy),
+        reason: 'above every group',
+      );
+    },
+    variant: const TargetPlatformVariant({TargetPlatform.iOS}),
+  );
+
+  testWidgets(
+    'Android hides Support the developer for now',
+    (tester) async {
+      await usePhoneSurface(tester);
+      final container = await createTestContainer();
+      await pumpScreen(tester, container, const SettingsScreen());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('settings-support')), findsNothing);
+      expect(find.text('Support the developer'), findsNothing);
+    },
+    variant: const TargetPlatformVariant({TargetPlatform.android}),
+  );
 
   testWidgets('a lapsed subscription stops counting as support', (
     tester,

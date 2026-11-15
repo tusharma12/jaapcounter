@@ -3,4 +3,3 @@ Smarter reminders: the streak reminder only comes if you haven't chanted yet tha
 Progress is easier to read, with milestones at the top.
 New share card styles.
 Set your daily goal from Settings or the menu.
-You can now support JaapMitra if you wish. The app stays free.

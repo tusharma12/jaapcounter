@@ -1498,6 +1498,22 @@ final _v2Shots = <_V2Shot>[
     },
   ),
   _V2Shot(
+    file: '03_dates',
+    headline: [('Never Miss\n', false), ('Ekadashi & Festivals', true)],
+    headlineScale: 0.85,
+    sub: 'Reminders for Ekadashi, Purnima and festivals.',
+    chips: [
+      (Icons.notifications_active_rounded, 'Reminder the evening before'),
+    ],
+    capture: (tester, c, router) async {
+      final settings = c.read(settingsProvider.notifier);
+      await settings.setDateReminders(true);
+      await settings.setFestivalDateReminders(true);
+      router.go('/dates');
+      await _settle(tester);
+    },
+  ),
+  _V2Shot(
     file: '03_blackout',
     look: _V2Look.black,
     darkStatusBar: true,
@@ -3126,6 +3142,48 @@ const _hyHabitSub = {
 
 /// Headline (`*` marks the highlight) and sub-line per shot and language.
 const _hyHead = <String, Map<String, (String, String)>>{
+  '03_dates': {
+    'hi': (
+      'कभी न छूटे\n*एकादशी और त्योहार*',
+      'एकादशी, पूर्णिमा और त्योहारों के रिमाइंडर।',
+    ),
+    'mr': (
+      'कधीही चुकवू नका\n*एकादशी आणि सण*',
+      'एकादशी, पौर्णिमा आणि सणांचे रिमाइंडर.',
+    ),
+    'gu': (
+      'ક્યારેય ન ચૂકો\n*એકાદશી અને તહેવાર*',
+      'એકાદશી, પૂનમ અને તહેવારોના રિમાઇન્ડર',
+    ),
+    'pa': (
+      'ਕਦੇ ਨਾ ਖੁੰਝੋ\n*ਏਕਾਦਸ਼ੀ ਅਤੇ ਤਿਉਹਾਰ*',
+      'ਏਕਾਦਸ਼ੀ, ਪੂਰਨਮਾਸ਼ੀ ਅਤੇ ਤਿਉਹਾਰਾਂ ਦੇ ਰਿਮਾਈਂਡਰ।',
+    ),
+    'ta': (
+      'தவறவிடாதீர்கள்\n*ஏகாதசி & பண்டிகைகள்*',
+      'ஏகாதசி, பௌர்ணமி, பண்டிகை நினைவூட்டல்கள்.',
+    ),
+    'te': (
+      'ఎప్పుడూ మిస్ కాకండి\n*ఏకాదశి & పండుగలు*',
+      'ఏకాదశి, పౌర్ణమి, పండుగల రిమైండర్లు.',
+    ),
+    'ru': (
+      'Не пропускайте\n*Экадаши и праздники*',
+      'Напоминания об экадаши, пурниме и праздниках.',
+    ),
+    'id': (
+      'Jangan Lewatkan\n*Ekadashi & Hari Raya*',
+      'Pengingat Ekadashi, Purnima, dan hari raya.',
+    ),
+    'ms': (
+      'Jangan Terlepas\n*Ekadashi & Perayaan*',
+      'Peringatan Ekadashi, Purnima dan perayaan.',
+    ),
+    'th': (
+      'ไม่พลาด\n*เอกาทศีและเทศกาล*',
+      'แจ้งเตือนวันเอกาทศี วันเพ็ญ และเทศกาล',
+    ),
+  },
   '03_blackout': {
     'hi': ('बिना रुकावट\n*जप करें*', 'शांत जप के लिए पूरी तरह काली स्क्रीन।'),
     'mr': ('व्यत्ययाशिवाय\n*जप करा*', 'शांत जपासाठी पूर्ण काळी स्क्रीन.'),
@@ -3151,10 +3209,7 @@ const _hyHead = <String, Map<String, (String, String)>>{
       'Japa Tanpa\n*Gangguan*',
       'Skrin gelap sepenuhnya untuk japa yang tenang.',
     ),
-    'th': (
-      'สวดมนต์\n*ไร้สิ่งรบกวน*',
-      'หน้าจอมืดสนิท เพื่อการสวดอย่างสงบ',
-    ),
+    'th': ('สวดมนต์\n*ไร้สิ่งรบกวน*', 'หน้าจอมืดสนิท เพื่อการสวดอย่างสงบ'),
   },
   '04_auto_jaap': {
     'hi': ('जप को\n*बहने दें*', 'अपनी गति से, बिना हाथ लगाए जप।'),
@@ -3163,22 +3218,13 @@ const _hyHead = <String, Map<String, (String, String)>>{
     'pa': ('ਜਪ ਨੂੰ\n*ਵਹਿਣ ਦਿਓ*', 'ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ, ਬਿਨਾਂ ਹੱਥ ਲਾਏ ਜਪ।'),
     'ta': ('ஜபம்\n*தானாக ஓடட்டும்*', 'உங்கள் வேகத்தில், கை படாமல் ஜபம்.'),
     'te': ('జపాన్ని\n*సాగనివ్వండి*', 'మీ వేగంలో, చేయి తాకకుండా జపం.'),
-    'ru': (
-      'Пусть джапа\n*течёт сама*',
-      'Повторяйте без рук, в своём темпе.',
-    ),
-    'id': (
-      'Biarkan Japa\n*Mengalir*',
-      'Japa tanpa tangan, sesuai tempo Anda.',
-    ),
+    'ru': ('Пусть джапа\n*течёт сама*', 'Повторяйте без рук, в своём темпе.'),
+    'id': ('Biarkan Japa\n*Mengalir*', 'Japa tanpa tangan, sesuai tempo Anda.'),
     'ms': (
       'Biarkan Japa\n*Mengalir*',
       'Japa tanpa tangan, mengikut rentak anda.',
     ),
-    'th': (
-      'ให้การสวด\n*ไหลลื่น*',
-      'สวดโดยไม่ต้องใช้มือ ตามจังหวะของคุณ',
-    ),
+    'th': ('ให้การสวด\n*ไหลลื่น*', 'สวดโดยไม่ต้องใช้มือ ตามจังหวะของคุณ'),
   },
   '05_music': {
     'hi': ('हर जप को\n*शांत बनाएं*', 'सुकून भरी ध्वनियों और संगीत के साथ जप।'),
@@ -3187,10 +3233,7 @@ const _hyHead = <String, Map<String, (String, String)>>{
     'pa': ('ਹਰ ਜਪ ਨੂੰ\n*ਸ਼ਾਂਤ ਬਣਾਓ*', 'ਸੁਖਦ ਧੁਨਾਂ ਅਤੇ ਸੰਗੀਤ ਨਾਲ ਜਪ।'),
     'ta': ('ஒவ்வொரு ஜபமும்\n*அமைதியாக*', 'இதமான ஒலிகள், இசையுடன் ஜபம்.'),
     'te': ('ప్రతి జపం\n*ప్రశాంతంగా*', 'హాయైన శబ్దాలు, సంగీతంతో జపం.'),
-    'ru': (
-      'Каждая джапа —\n*в покое*',
-      'Джапа под спокойные звуки и музыку.',
-    ),
+    'ru': ('Каждая джапа —\n*в покое*', 'Джапа под спокойные звуки и музыку.'),
     'id': (
       'Setiap Japa\n*Lebih Damai*',
       'Japa dengan suara dan musik yang menenangkan.',
@@ -3199,10 +3242,7 @@ const _hyHead = <String, Map<String, (String, String)>>{
       'Setiap Japa\n*Lebih Tenang*',
       'Japa diiringi bunyi dan muzik yang menenangkan.',
     ),
-    'th': (
-      'ทุกการสวด\n*สงบใจ*',
-      'สวดพร้อมเสียงและดนตรีผ่อนคลาย',
-    ),
+    'th': ('ทุกการสวด\n*สงบใจ*', 'สวดพร้อมเสียงและดนตรีผ่อนคลาย'),
   },
   '06_mantras': {
     'hi': ('आपका प्रिय नाम।\n*सब एक जगह।*', 'राम, राधा, कृष्ण, शिव और भी।'),
@@ -3271,10 +3311,7 @@ const _hyHead = <String, Map<String, (String, String)>>{
       'Mala Digital\n*108 Biji*',
       'Rasai getaran lembut pada setiap biji.',
     ),
-    'th': (
-      'ลูกประคำดิจิทัล\n*108 เม็ด*',
-      'สัมผัสการสั่นเบาๆ ทุกเม็ด',
-    ),
+    'th': ('ลูกประคำดิจิทัล\n*108 เม็ด*', 'สัมผัสการสั่นเบาๆ ทุกเม็ด'),
   },
   '08_language': {
     'hi': (
@@ -3322,7 +3359,18 @@ const _hyHead = <String, Map<String, (String, String)>>{
 
 /// The small words on chips and cards, keyed by their English.
 final _hyUi = <String, Map<String, String>>{
-  for (final code in ['hi', 'mr', 'gu', 'pa', 'ta', 'te', 'ru', 'id', 'ms', 'th'])
+  for (final code in [
+    'hi',
+    'mr',
+    'gu',
+    'pa',
+    'ta',
+    'te',
+    'ru',
+    'id',
+    'ms',
+    'th',
+  ])
     code: {
       '22 days in a row': _cardCopy[code]!['streakTitle']!,
       "TODAY'S JAAP": _cardCopy[code]!['todayEyebrow']!,
@@ -3330,8 +3378,22 @@ final _hyUi = <String, Map<String, String>>{
       'Volume buttons count': _cardCopy[code]!['vol']!,
       'NOW PLAYING': _cardCopy[code]!['nowPlaying']!,
       'Haptic on every bead': _cardCopy[code]!['haptic']!,
+      'Reminder the evening before': _hyDatesChip[code]!,
       ..._hyWords[code]!,
     },
+};
+
+const _hyDatesChip = {
+  'hi': 'एक शाम पहले रिमाइंडर',
+  'mr': 'आदल्या संध्याकाळी रिमाइंडर',
+  'gu': 'આગલી સાંજે રિમાઇન્ડર',
+  'pa': 'ਇੱਕ ਸ਼ਾਮ ਪਹਿਲਾਂ ਰਿਮਾਈਂਡਰ',
+  'ta': 'முந்தைய மாலை நினைவூட்டல்',
+  'te': 'ముందు రోజు సాయంత్రం రిమైండర్',
+  'ru': 'Напоминание накануне вечером',
+  'id': 'Pengingat malam sebelumnya',
+  'ms': 'Peringatan malam sebelumnya',
+  'th': 'แจ้งเตือนตอนเย็นวันก่อน',
 };
 
 const _hyWords = <String, Map<String, String>>{
@@ -3441,6 +3503,7 @@ const _hyWords = <String, Map<String, String>>{
 const _hybrid = [
   ('01_jaap', true),
   ('02_habit', false),
+  ('03_dates', true),
   ('03_blackout', false),
   ('04_auto_jaap', true),
   ('05_music', false),
@@ -3646,7 +3709,10 @@ const _headlines = <String, Map<String, (String, String)>>{
       'कहीं भी टैप करें, माला भरती जाएगी',
     ),
     'mr': ('नामजप करा\n*राधा, राम, शिव*', 'कुठेही टॅप करा, माळ भरत जाते'),
-    'gu': ('નામ જપ કરો\n*કૃષ્ણ, રામ, શિવ*', 'ગમે ત્યાં ટૅપ કરો, માળા ભરાતી જાય'),
+    'gu': (
+      'નામ જપ કરો\n*કૃષ્ણ, રામ, શિવ*',
+      'ગમે ત્યાં ટૅપ કરો, માળા ભરાતી જાય',
+    ),
     'pa': (
       'ਨਾਮ ਜਪੋ\n*ਵਾਹਿਗੁਰੂ, ਰਾਮ, ਰਾਧਾ*',
       'ਕਿਤੇ ਵੀ ਟੈਪ ਕਰੋ, ਮਾਲਾ ਭਰਦੀ ਜਾਂਦੀ ਹੈ',
@@ -4126,7 +4192,12 @@ void main() {
         for (final (name, canvas) in _duoCanvases)
           (canvas, '$root/appstore_assets/iphone-duo/${loc.iosDir}/$name'),
       ];
-      for (final (file, phone) in _hybrid) {
+      for (final (index, (file, phone)) in _hybrid.indexed) {
+        // Files are numbered by place in the gallery, so a new shot can
+        // slot in without renaming the others in the code.
+        final name =
+            '${(index + 1).toString().padLeft(2, '0')}'
+            '${file.substring(2)}';
         late _V2Look look;
         late Widget Function(Size) build;
         if (phone) {
@@ -4163,25 +4234,27 @@ void main() {
               _GfxCanvas(shot: shot, size: size, companion: companion);
         }
         for (final (canvas, dir) in sizes) {
+          // Google Play takes at most 8 phone screenshots.
+          if (dir == playDir && file == '08_language') continue;
           await _renderTo(
             tester,
             _fitted(look, canvas, build),
             canvas,
-            '$dir/$file.png',
+            '$dir/$name.png',
           );
         }
       }
       _v2Auto?.stop();
       await tester.pump(const Duration(seconds: 30));
 
-      // 09_brand: the icon, the name and the companion. Not on Google Play,
+      // The brand shot, last: the icon, the name and the companion. Not on Google Play,
       // which takes at most 8 phone screenshots.
       for (final (canvas, path) in [
-        (const Size(440, 956), '$iosDir/09_brand.png'),
+        (const Size(440, 956), '$iosDir/${_hybrid.length + 1}_brand.png'),
         for (final (name, canvas) in _duoCanvases)
           (
             canvas,
-            '$root/appstore_assets/iphone-duo/${loc.iosDir}/$name/09_brand.png',
+            '$root/appstore_assets/iphone-duo/${loc.iosDir}/$name/${_hybrid.length + 1}_brand.png',
           ),
       ]) {
         await _renderTo(
