@@ -38,8 +38,8 @@ abstract final class AppConstants {
   static const String developerHandle = 'codivolabs.com';
   static const String androidStoreUrl =
       'https://play.google.com/store/apps/details?id=com.naamjapcounter.smaran';
-  static const String iosStoreUrl =
-      'https://apps.apple.com/in/app/naam-jap-counter-smaran/id6816732989';
+  /// No country or name in the path: Apple opens each user's own store.
+  static const String iosStoreUrl = 'https://apps.apple.com/app/id6816732989';
 
   /// Opens the App Store's review box directly.
   static const String iosReviewUrl = '$iosStoreUrl?action=write-review';
