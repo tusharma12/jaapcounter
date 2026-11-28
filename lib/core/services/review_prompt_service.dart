@@ -5,12 +5,12 @@ import '../../features/jaap/data/jaap_repository.dart';
 import 'app_logger.dart';
 
 /// When to ask for a store rating: only once the app has proved useful - two
-/// days of Jaap, or 1000 beads - and then again now and then, at most
+/// days of Jaap, or three full malas (324 beads) - and then again now and then, at most
 /// [maxAsks] times and [gap] apart. iOS shows the box at most three times a
 /// year and often stays silent, so one try is too few.
 abstract final class ReviewPrompt {
   static const int daysNeeded = 2;
-  static const int beadsNeeded = 1000;
+  static const int beadsNeeded = 324;
   static const int maxAsks = 3;
   static const Duration gap = Duration(days: 120);
 

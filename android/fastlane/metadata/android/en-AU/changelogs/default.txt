@@ -1,5 +1,1 @@
-More festivals: Christmas, Eid, Guru Nanak Jayanti, Republic Day and many more Indian festivals now appear in Dates, with an easier filter.
-Smarter reminders: the streak reminder only comes if you haven't chanted yet that day, and a goal reminder can nudge you to finish.
-Progress is easier to read, with milestones at the top.
-New share card styles.
-Set your daily goal from Settings or the menu.
+Small improvements and fixes to make your daily Jaap smoother.

@@ -20,13 +20,13 @@ void main() {
         );
 
     test('not for a new user', () {
-      expect(due(days: 1, beads: 300), isFalse);
-      expect(due(days: 1, beads: 999), isFalse);
+      expect(due(days: 1, beads: 108), isFalse);
+      expect(due(days: 1, beads: 323), isFalse);
     });
 
     test('after two days of Jaap', () => expect(due(days: 2), isTrue));
 
-    test('or after 1000 beads', () => expect(due(beads: 1000), isTrue));
+    test('or after three malas', () => expect(due(beads: 324), isTrue));
 
     test('not again within the gap', () {
       final recent = now.subtract(const Duration(days: 119));
@@ -111,9 +111,9 @@ void main() {
       expect(requests, ReviewPrompt.maxAsks);
     });
 
-    test('asks after 1000 beads on a single day', () async {
+    test('asks after three malas on a single day', () async {
       await setUpService();
-      await chantOn([3], beads: 1000);
+      await chantOn([3], beads: 324);
 
       expect(await service.maybeAsk(), isTrue);
     });
@@ -132,7 +132,7 @@ void main() {
 
     test('a store that cannot show the box does not throw', () async {
       await setUpService(failing: true);
-      await chantOn([3], beads: 1000);
+      await chantOn([3], beads: 324);
 
       await service.maybeAsk();
       expect(service.timesAsked, 1, reason: 'the try still counts');

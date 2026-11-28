@@ -1458,6 +1458,7 @@ class _V2Shot {
   final Future<void> Function(WidgetTester, ProviderContainer, GoRouter)
   capture;
   final _V2Look look;
+
   final String? badge;
   final bool darkStatusBar;
   final _V2Extra extra;
@@ -1478,10 +1479,11 @@ AutoJaapController? _v2Auto;
 final _v2Shots = <_V2Shot>[
   _V2Shot(
     file: '01_jaap',
-    badge: 'Ad‑free  •  No subscriptions',
-    headline: [('Naam Jaap for\n', false), ('Radha, Ram & Shiv', true)],
+    badge: 'JaapMitra  •  Ad‑free  •  No subscriptions',
+    // Radha is the most searched name; this is the phrase people type.
+    headline: [('Radha Naam Jaap\n', true), ('Counter', false)],
     sub: '',
-    extra: _V2Extra.companion,
+    // No grandfather: the icon is being A/B tested, so shot 1 shows no mascot.
     capture: (tester, c, router) async {},
   ),
   _V2Shot(
@@ -1517,7 +1519,7 @@ final _v2Shots = <_V2Shot>[
     file: '03_blackout',
     look: _V2Look.black,
     darkStatusBar: true,
-    headline: [('Chant Without\n', false), ('Distractions', true)],
+    headline: [('Focus Mode\n', false), ('No Distractions', true)],
     chips: [
       (Icons.touch_app_rounded, 'Tap anywhere'),
       (Icons.volume_up_rounded, 'Volume buttons count'),
@@ -2035,6 +2037,16 @@ class _GfxShot {
 /// test.
 late ui.Image _gIcon;
 
+/// Radha and Krishna (screenshots/art/radha_krishna.png), over the mantra
+/// list on 06 for [_deityMantras].
+late ui.Image _gDeity;
+const _deityMantras = {
+  'builtin.radha',
+  'builtin.shri-krishna',
+  'builtin.hare-krishna',
+  'builtin.hare-rama',
+};
+
 /// One grid for every graphic, as fractions of the area under the headline
 /// (and of the width, for the ring): where the mantra's name sits, where the
 /// ring starts and how big it is, and how far bottom chips and cards sit
@@ -2351,7 +2363,7 @@ final _gfxShots = <_GfxShot>[
   _GfxShot(
     file: '03_blackout',
     look: _V2Look.black,
-    headline: [('Chant Without\n', false), ('Distractions', true)],
+    headline: [('Focus Mode\n', false), ('No Distractions', true)],
     sub: 'A completely dark screen for peaceful Jaap.',
     art: (w, h, companion) => Stack(
       clipBehavior: Clip.none,
@@ -2736,6 +2748,20 @@ final _gfxShots = <_GfxShot>[
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // Radha and Krishna head the list where the main mantra is
+                // theirs; Waheguru, Shiva and Ganesha languages skip it.
+                if (_deityMantras.contains(_hyMain))
+                  Container(
+                    margin: EdgeInsets.only(bottom: w * 0.04),
+                    height: w * 0.5,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: _gCardDeco(w),
+                    child: RawImage(
+                      image: _gDeity,
+                      fit: BoxFit.cover,
+                      width: w * 0.86,
+                    ),
+                  ),
                 Container(
                   margin: EdgeInsets.only(bottom: w * 0.04),
                   padding: EdgeInsets.symmetric(
@@ -3110,7 +3136,13 @@ String _tr(String english) => _hyUi[_hyCode]?[english] ?? english;
   return (
     copy == null ? headline : _spans(copy.$1),
     copy?.$2 ?? sub,
-    badge == null ? null : _hyBadge[_hyCode] ?? badge,
+    // The badge carries the app's name, which stays in Latin letters.
+    badge == null
+        ? null
+        : switch (_hyBadge[_hyCode]) {
+            final local? => 'JaapMitra  •  $local',
+            null => badge,
+          },
   );
 }
 
@@ -3185,31 +3217,31 @@ const _hyHead = <String, Map<String, (String, String)>>{
     ),
   },
   '03_blackout': {
-    'hi': ('बिना रुकावट\n*जप करें*', 'शांत जप के लिए पूरी तरह काली स्क्रीन।'),
-    'mr': ('व्यत्ययाशिवाय\n*जप करा*', 'शांत जपासाठी पूर्ण काळी स्क्रीन.'),
-    'gu': ('ખલેલ વગર\n*જપ કરો*', 'શાંત જપ માટે સંપૂર્ણ કાળી સ્ક્રીન.'),
-    'pa': ('ਬਿਨਾਂ ਰੁਕਾਵਟ\n*ਜਪ ਕਰੋ*', 'ਸ਼ਾਂਤ ਜਪ ਲਈ ਪੂਰੀ ਕਾਲੀ ਸਕ੍ਰੀਨ।'),
+    'hi': ('फ़ोकस मोड\n*बिना रुकावट जप*', 'शांत जप के लिए पूरी तरह काली स्क्रीन।'),
+    'mr': ('फोकस मोड\n*व्यत्ययाशिवाय जप*', 'शांत जपासाठी पूर्ण काळी स्क्रीन.'),
+    'gu': ('ફોકસ મોડ\n*ખલેલ વગર જપ*', 'શાંત જપ માટે સંપૂર્ણ કાળી સ્ક્રીન.'),
+    'pa': ('ਫੋਕਸ ਮੋਡ\n*ਬਿਨਾਂ ਰੁਕਾਵਟ ਜਪ*', 'ਸ਼ਾਂਤ ਜਪ ਲਈ ਪੂਰੀ ਕਾਲੀ ਸਕ੍ਰੀਨ।'),
     'ta': (
-      'இடையூறு இல்லாமல்\n*ஜபம்*',
+      'ஃபோகஸ் மோட்\n*அமைதி ஜபம்*',
       'அமைதியான ஜபத்திற்கு முழு கருப்புத் திரை.',
     ),
     'te': (
-      'అంతరాయం లేకుండా\n*జపం*',
+      'ఫోకస్ మోడ్\n*అంతరాయం లేని జపం*',
       'ప్రశాంత జపానికి పూర్తిగా నల్లని స్క్రీన్.',
     ),
     'ru': (
-      'Джапа без\n*отвлечений*',
+      'Режим фокуса\n*Без отвлечений*',
       'Полностью тёмный экран для спокойной джапы.',
     ),
     'id': (
-      'Japa Tanpa\n*Gangguan*',
+      'Mode Fokus\n*Tanpa Gangguan*',
       'Layar gelap total untuk japa yang tenang.',
     ),
     'ms': (
-      'Japa Tanpa\n*Gangguan*',
+      'Mod Fokus\n*Tanpa Gangguan*',
       'Skrin gelap sepenuhnya untuk japa yang tenang.',
     ),
-    'th': ('สวดมนต์\n*ไร้สิ่งรบกวน*', 'หน้าจอมืดสนิท เพื่อการสวดอย่างสงบ'),
+    'th': ('โหมดโฟกัส\n*ไร้สิ่งรบกวน*', 'หน้าจอมืดสนิท เพื่อการสวดอย่างสงบ'),
   },
   '04_auto_jaap': {
     'hi': ('जप को\n*बहने दें*', 'अपनी गति से, बिना हाथ लगाए जप।'),
@@ -3705,10 +3737,10 @@ const _scriptFonts = {
 const _headlines = <String, Map<String, (String, String)>>{
   '01_counter': {
     'hi': (
-      'नाम जप करें\n*राधा, राम, शिव*',
+      '*राधा नाम जप*\nकाउंटर',
       'कहीं भी टैप करें, माला भरती जाएगी',
     ),
-    'mr': ('नामजप करा\n*राधा, राम, शिव*', 'कुठेही टॅप करा, माळ भरत जाते'),
+    'mr': ('*राधा नामजप*\nकाउंटर', 'कुठेही टॅप करा, माळ भरत जाते'),
     'gu': (
       'નામ જપ કરો\n*કૃષ્ણ, રામ, શિવ*',
       'ગમે ત્યાં ટૅપ કરો, માળા ભરાતી જાય',
@@ -4184,6 +4216,9 @@ void main() {
         );
         _gIcon = await decodeImageFromList(
           File('$root/appstore_assets/appicon-fullbleed.png').readAsBytesSync(),
+        );
+        _gDeity = await decodeImageFromList(
+          File('$root/screenshots/art/radha_krishna.png').readAsBytesSync(),
         );
       });
       final sizes = [
