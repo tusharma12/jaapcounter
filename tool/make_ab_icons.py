@@ -1,7 +1,7 @@
 """Builds the alternate iOS app icons used for App Store icon A/B tests.
 
-Each master in ALTERNATES (appstore_assets/ab_icons/<name>.png) is a rounded
-icon on a black backdrop. The backdrop is filled from the nearest artwork pixels so the
+Each master in appstore_assets/ab_icons/<name>.png is a rounded icon on a
+black backdrop. The backdrop is filled from the nearest artwork pixels so the
 icon is full-bleed (iOS applies its own mask), then written as a single-size
 1024 asset: ios/Runner/Assets.xcassets/AppIcon-<Name>.appiconset.
 
@@ -11,6 +11,7 @@ Connect needs to offer them as Product Page Optimization icon treatments.
 
   python3 tool/make_ab_icons.py
 """
+import glob
 import json
 import os
 
@@ -50,12 +51,8 @@ def full_bleed(src):
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
 
-# The Sadhu is the main icon now (appstore_assets/appicon.png), so only Radha
-# is an alternate.
-ALTERNATES = ['radha']
-
-for name in ALTERNATES:
-    path = f'{R}/appstore_assets/ab_icons/{name}.png'
+for path in sorted(glob.glob(f'{R}/appstore_assets/ab_icons/*.png')):
+    name = os.path.splitext(os.path.basename(path))[0]
     icon = full_bleed(Image.open(path).convert('RGB'))
     icon = icon.resize((1024, 1024), Image.LANCZOS)
     folder = f'{ASSETS}/AppIcon-{name.capitalize()}.appiconset'
