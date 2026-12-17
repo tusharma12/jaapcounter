@@ -51,7 +51,9 @@ class _MalaRingState extends State<MalaRing>
   @override
   void didUpdateWidget(MalaRing old) {
     super.didUpdateWidget(old);
-    if (widget.beads > old.beads) _pop.forward(from: 0);
+    if (widget.beads > old.beads && !Motion.reduced(context)) {
+      _pop.forward(from: 0);
+    }
   }
 
   @override

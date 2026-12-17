@@ -157,15 +157,19 @@ platform :android do
     )
   end
 
-  desc "Build and upload to production as a draft, with store listing and screenshots"
-  lane :release do
-    check_listing
+  desc "Build and upload to production as a draft, with store listing and screenshots; status:completed rolls it out, listing:false leaves the listing text and images alone"
+  lane :release do |options|
+    listing = options[:listing].to_s != "false"
+    check_listing if listing
     build_bundle
     upload_to_play_store(
       track: "production",
       aab: AAB,
-      release_status: "draft",
+      release_status: options[:status] || "draft",
       sync_image_upload: true,
+      skip_upload_metadata: !listing,
+      skip_upload_images: !listing,
+      skip_upload_screenshots: !listing,
     )
   end
 

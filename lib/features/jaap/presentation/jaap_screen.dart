@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -61,7 +62,39 @@ class _JaapScreenState extends ConsumerState<JaapScreen> {
     super.dispose();
   }
 
+  /// Spoken by VoiceOver or TalkBack, and only while one is running: the
+  /// counter is used with eyes closed, so the count has to be heard.
+  void _announce(String message) {
+    if (!mounted || !MediaQuery.accessibleNavigationOf(context)) return;
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        message,
+        Directionality.of(context),
+      ),
+    );
+  }
+
+  /// Each counted or undone bead is read out as its number alone, short
+  /// enough to keep up with steady chanting. A finished mala has its own
+  /// announcement, and Auto Jaap counts by itself, so neither is read.
+  void _announceCount(JaapState? before, JaapState after) {
+    if (before == null || ref.read(autoJaapProvider).running) return;
+    if (after.malaCompletions != before.malaCompletions) return;
+    final beads = after.position.beadsInCurrentMala;
+    if (beads == before.position.beadsInCurrentMala) return;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    _announce(Fmt.count(beads, locale));
+  }
+
   void _onMalaCompleted() {
+    final l10n = AppL10n.of(context);
+    final position = ref.read(jaapControllerProvider).value?.position;
+    if (position != null) {
+      _announce(
+        '${l10n.malaComplete}. ${l10n.malasCompleted(position.completedMalas)}',
+      );
+    }
     unawaited(
       ref
           .read(analyticsProvider)
@@ -235,6 +268,10 @@ class _JaapScreenState extends ConsumerState<JaapScreen> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(jaapControllerProvider);
+    ref.listen(jaapControllerProvider, (before, after) {
+      final next = after.value;
+      if (next != null) _announceCount(before?.value, next);
+    });
     final autoRunning = ref.watch(autoJaapProvider.select((s) => s.running));
 
     final visible =
@@ -368,7 +405,7 @@ class _CounterBody extends StatelessWidget {
       children: [
         // Behind everything. Its own switch alone decides, so the mantra can
         // fall even while the large text is hidden.
-        if (fallingMantra)
+        if (fallingMantra && !Motion.reduced(context))
           Positioned.fill(
             child: FallingMantra(mantra: state.mantra, count: state.lifetime),
           ),
@@ -386,6 +423,10 @@ class _CounterBody extends StatelessWidget {
                 onTapHint: autoRunning
                     ? l10n.autoJaapStopAction
                     : l10n.tapToCount,
+                // The children are excluded, the gesture detector's own tap
+                // action with them, so a screen reader's double tap is
+                // wired here.
+                onTap: onTap,
                 excludeSemantics: true,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

@@ -30,13 +30,15 @@ class MalaCompleteOverlay extends StatelessWidget {
     final palette = context.palette;
     final locale = Localizations.localeOf(context).toLanguageTag();
 
+    // Under reduced motion the card appears and goes, without sliding.
+    final duration = Motion.of(context, Motion.medium);
     return IgnorePointer(
       child: AnimatedSlide(
-        duration: Motion.medium,
+        duration: duration,
         curve: Curves.easeOutCubic,
         offset: visible ? Offset.zero : const Offset(0, -0.35),
         child: AnimatedOpacity(
-          duration: Motion.medium,
+          duration: duration,
           opacity: visible ? 1 : 0,
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: Insets.page),

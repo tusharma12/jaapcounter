@@ -132,29 +132,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   /// onboarding, so a skipped tour does not also skip choosing a mantra.
   void _skip() {
     if (_page < _firstPersonalPage) {
-      _controller.animateToPage(
-        _firstPersonalPage,
-        duration: Motion.medium,
-        curve: Curves.easeOutCubic,
-      );
+      _goTo(_firstPersonalPage);
       return;
     }
     _finish();
   }
 
-  void _back() {
-    _controller.previousPage(
+  /// Slides to [page], or jumps there when the system asks for less motion.
+  void _goTo(int page) {
+    if (Motion.reduced(context)) {
+      _controller.jumpToPage(page);
+      return;
+    }
+    _controller.animateToPage(
+      page,
       duration: Motion.medium,
       curve: Curves.easeOutCubic,
     );
   }
+
+  void _back() => _goTo(_page - 1);
 
   void _next(int total) {
     if (_page >= total - 1) {
       _finish();
       return;
     }
-    _controller.nextPage(duration: Motion.medium, curve: Curves.easeOutCubic);
+    _goTo(_page + 1);
   }
 
   @override
@@ -330,7 +334,10 @@ class _CompanionCounter extends StatelessWidget {
                 ),
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 27),
-                  duration: const Duration(milliseconds: 1800),
+                  duration: Motion.of(
+                    context,
+                    const Duration(milliseconds: 1800),
+                  ),
                   curve: Curves.easeOutCubic,
                   builder: (context, value, _) {
                     final beads = value.round();

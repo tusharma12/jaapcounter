@@ -16,6 +16,7 @@ import '../features/support/data/demo_purchase_gateway.dart';
 import '../features/support/presentation/support_controller.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
+import 'theme/app_dimens.dart';
 import 'theme/app_theme.dart';
 import 'theme/app_themes.dart';
 
@@ -230,6 +231,13 @@ class _AppSplashState extends State<_AppSplash>
     vsync: this,
     duration: const Duration(milliseconds: 1500),
   )..forward();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Under reduced motion there is no splash: the app is simply there.
+    if (Motion.reduced(context)) _controller.value = 1;
+  }
 
   @override
   void dispose() {

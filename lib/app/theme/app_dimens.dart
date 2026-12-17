@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 /// Layout tokens. Whitespace is generous and consistent everywhere.
 abstract final class Insets {
   static const double xs = 4;
@@ -25,6 +27,15 @@ abstract final class Motion {
   static const medium = Duration(milliseconds: 260);
   static const slow = Duration(milliseconds: 420);
   static const celebration = Duration(milliseconds: 1600);
+
+  /// The system's "Reduce Motion" (iOS) or "Remove animations" (Android)
+  /// is on: movement is dropped and changes simply appear.
+  static bool reduced(BuildContext context) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+  /// [duration], or none when motion is reduced.
+  static Duration of(BuildContext context, Duration duration) =>
+      reduced(context) ? Duration.zero : duration;
 }
 
 abstract final class Sizes {

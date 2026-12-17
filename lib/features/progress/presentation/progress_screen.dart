@@ -379,17 +379,33 @@ class _ChartCardState extends State<_ChartCard> {
     final selectedIndex = data.buckets.indexWhere((b) => b.start == selected);
 
     // What the selection line describes: a day, or a month on Yearly.
-    final (String label, int count) = switch (data.period) {
-      ProgressPeriod.yearly when selectedIndex >= 0 => (
-        Fmt.monthLabel(selected, locale),
-        data.buckets[selectedIndex].value,
-      ),
-      _ => (
-        DateFormat.MMMEd(locale).format(selected),
-        data.totalsByDay[DayKeys.of(selected)] ?? 0,
-      ),
+    String summaryFor(DateTime when, int index) {
+      final (String label, int count) = switch (data.period) {
+        ProgressPeriod.yearly when index >= 0 => (
+          Fmt.monthLabel(when, locale),
+          data.buckets[index].value,
+        ),
+        _ => (
+          DateFormat.MMMEd(locale).format(when),
+          data.totalsByDay[DayKeys.of(when)] ?? 0,
+        ),
+      };
+      final malas = NumberFormat('0.#', locale).format(data.malasFor(count));
+      return l10n.selectionSummary(label, Fmt.count(count, locale), malas);
+    }
+
+    final summary = summaryFor(selected, selectedIndex);
+    final title = switch (data.period) {
+      ProgressPeriod.daily => l10n.dailyJaap,
+      ProgressPeriod.weekly => l10n.weeklyJaap,
+      ProgressPeriod.monthly => l10n.monthlyJaap,
+      ProgressPeriod.yearly => l10n.yearlyJaap,
     };
-    final malas = NumberFormat('0.#', locale).format(data.malasFor(count));
+    // Days still to come hold nothing to read, so they are not stepped to.
+    bool canSelect(int i) =>
+        i >= 0 && i < data.buckets.length && !data.buckets[i].isFuture;
+    void select(int i) => setState(() => _selected = data.buckets[i].start);
+    String summaryAt(int i) => summaryFor(data.buckets[i].start, i);
 
     return AppCard(
       child: Column(
@@ -397,14 +413,7 @@ class _ChartCardState extends State<_ChartCard> {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(switch (data.period) {
-                  ProgressPeriod.daily => l10n.dailyJaap,
-                  ProgressPeriod.weekly => l10n.weeklyJaap,
-                  ProgressPeriod.monthly => l10n.monthlyJaap,
-                  ProgressPeriod.yearly => l10n.yearlyJaap,
-                }, style: theme.textTheme.titleMedium),
-              ),
+              Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
               Text(
                 Fmt.count(data.rangeTotal, locale),
                 style: theme.textTheme.titleMedium?.copyWith(
@@ -414,28 +423,51 @@ class _ChartCardState extends State<_ChartCard> {
             ],
           ),
           const SizedBox(height: Insets.lg),
-          JaapBarChart(
-            buckets: data.buckets,
-            selectedIndex: selectedIndex,
-            onSelect: (i) => setState(() => _selected = data.buckets[i].start),
+          // To a screen reader the chart is one adjustable control: swipe
+          // up or down to move between days (months on Yearly), and it reads
+          // the same line as the one shown under the bars.
+          Semantics(
+            label: title,
+            value: summary,
+            increasedValue: canSelect(selectedIndex + 1)
+                ? summaryAt(selectedIndex + 1)
+                : null,
+            decreasedValue: canSelect(selectedIndex - 1)
+                ? summaryAt(selectedIndex - 1)
+                : null,
+            onIncrease: canSelect(selectedIndex + 1)
+                ? () => select(selectedIndex + 1)
+                : null,
+            onDecrease: canSelect(selectedIndex - 1)
+                ? () => select(selectedIndex - 1)
+                : null,
+            excludeSemantics: true,
+            child: JaapBarChart(
+              buckets: data.buckets,
+              selectedIndex: selectedIndex,
+              onSelect: select,
+            ),
           ),
           const SizedBox(height: Insets.md),
-          Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Insets.lg,
-                vertical: Insets.sm,
-              ),
-              decoration: BoxDecoration(
-                color: palette.softSaffron,
-                borderRadius: BorderRadius.circular(Radii.pill),
-              ),
-              child: Text(
-                l10n.selectionSummary(label, Fmt.count(count, locale), malas),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: palette.primaryText,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+          // Already read as the chart's value.
+          ExcludeSemantics(
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Insets.lg,
+                  vertical: Insets.sm,
+                ),
+                decoration: BoxDecoration(
+                  color: palette.softSaffron,
+                  borderRadius: BorderRadius.circular(Radii.pill),
+                ),
+                child: Text(
+                  summary,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: palette.primaryText,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
             ),
